@@ -1,0 +1,7 @@
+{
+  "checkpoint": "outputs/2026-10-14/16-19-53/checkpoints/epoch_040.pt",
+  "valid/4ecb5d24-f5cc-402c-be28-9d0f7cb14b3a": 0.5700020790100098,
+  "valid/avg": 0.5700020790100098,
+  "test/4ecb5d24-f5cc-402c-be28-9d0f7cb14b3a": 0.5297043323516846,
+  "test/avg": 0.5297043323516846
+}
