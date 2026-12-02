@@ -1,133 +1,115 @@
-# IBL BWM split manifests (v1)
+# Held-out-region splits
 
-`s3://foundation-modeling-spiking/ibl-bwm/v1/splits/v1/`
+Code for loading the IBL Brain-Wide Map with a train/val/test split applied. Every split answers one question: **can the model handle a brain region it never trained on?** So every split hides whole regions (one exception, `L0_intra`, is noted below).
 
-The data is stored once under `ibl-bwm/v1/sessions/`. A split is a small file saying, for every unit, what that unit does in one training run. To use a split, load its manifest, pull only the sessions it needs, and keep or mask units by role. Design rationale: the *IBL BWM Split Design* doc.
+The data and split files live on S3, not in this repo:
 
-## Files
+```
+s3://foundation-modeling-spiking/ibl-bwm/v1/
+├── sessions/<eid>.h5      spikes, trials, behavior (459 sessions, ~320 GB)
+├── tables/                units, probes, sessions, session_exclusions.csv
+└── splits/v1/             SPLITS.json, units_index.parquet, <regime>/<name>.parquet (77 splits)
+```
 
-| Path | What it is |
+## Files in this folder
+
+| File | Purpose |
 | --- | --- |
-| `SPLITS.json` | Index of every manifest: id, description, parameters, unit counts per role, checks, provenance |
-| `units_index.parquet` | One row per unit (621,733): ids, Beryl/Cosmos region, mirrored CCF position (µm), QC flags, `is_target`, functional type |
-| `regions.csv` | One row per Beryl region: counts, test eligibility, k-fold role and fold, distance-ladder group |
-| `time_blocks.json` | The time-block rule shared by every split |
-| `<regime>/<name>.parquet` | One manifest per training run (76 in total) |
-| `ibl_splits.py` | Loader: `list_splits`, `load_split`, `session_roles`, `time_blocks`, `in_blocks` |
-| `make_splits.py` | Generator that wrote everything here except `random/` and `functional/` |
-| `make_splits_regionfix.py` | Generator for the region-level `random/` and `functional/` manifests (2026-12-02) |
-| `functional_regions.csv` | One row per eligible test region: profile cluster, OOD fold, ID-control folds |
-| `region_profiles.parquet` | Mean functional-feature vector (19 PCs) per Beryl region with ≥ 20 featurized targets |
-| `verify_splits.py` | Re-checks every rule below from the files alone |
-| `check_sessions.py` | Confirms every manifest key matches the session files on S3; writes `session_times.csv` (first and last spike per session) |
+| `bwm.py` | The loader. `load_split(...)`, `python -m bwm list`, `python -m bwm fetch` |
+| `ibl_splits.py` | Reads split files and builds time blocks; `bwm.py` imports the copy in the S3 cache |
+| `make_splits.py` | Generated the original v1 splits |
+| `make_splits_regionfix.py` | Regenerates the region-level `random` and `functional` splits |
+| `verify_splits.py` | Re-checks every split's rules from the files alone |
+| `session_exclusions.csv` | 14 sessions skipped by default (spike times ~0.45 s off from behavior) |
 
-Each manifest has exactly one row per unit, in the same order as `units_index.parquet`:
+## Quick start (EC2)
 
-| Column | Meaning |
-| --- | --- |
-| `eid`, `unit_index` | Session and row in that session's `units/` group: the key into `sessions/<eid>.h5` |
-| `role` | `train`, `val`, `test` or `drop` |
-| `test_group` | For val/test units: the held-out region, anchor, division, or `ood`/`id` (functional) |
-| `nn_train_um` | For val/test units: distance to the nearest training target unit, CCF µm, mirrored |
-| `nn_train_feat` | Functional splits only: the same distance in functional-feature PCA space, per neuron |
-| `nn_train_profile` | Functional splits only: distance from the unit's region profile to the nearest training-region profile |
+```bash
+source /data/users/<you>/.venv/bin/activate        # sets PYTHONPATH=/data/tools
+python -m bwm list                                  # every split
+python -m bwm fetch region_kfold/fold0 --dry-run    # how much would download
+```
 
-## Roles and time blocks
+```python
+from bwm import load_split
 
-| Role | Meaning |
-| --- | --- |
-| `train` | Model input and training target |
-| `val` | Held out. Scored for early stopping and hyperparameters only |
-| `test` | Held out. Scored once at evaluation |
-| `drop` | Absent from this run entirely: never an input, never a target, at training or evaluation |
+split = load_split("region_kfold/fold0")    # train_qc="all" by default
+for s in split:                             # one session at a time
+    times, units = s.train()                # train units, train blocks
+    times, units = s.context("test")        # model input when scoring test
+    times, units = s.targets("test")        # what gets scored
+```
 
-Only target units can be `val` or `test`. A target is an IBL good unit (label 1) with firing rate > 1 Hz, a CCF position, and a Beryl region that is not root/void (59,846 units). Non-target units in a held-out region are `drop`, so a held-out region is unseen in every sense.
+Each file is **one training run**. Never combine files: they give the same units different roles.
 
-Each session is also cut in time into 5-minute blocks cycling `train, test, train, val, test`. The blocks start at the session's first spike, and 10 s is trimmed from each block edge. `ibl_splits.time_blocks` builds them; the unit features were computed the same way.
+## How a split works
+
+```mermaid
+flowchart LR
+    A[(S3)] -->|downloaded on first use| B[(EC2 cache<br/>/data/cache/ibl-bwm/v1)]
+    B --> C["load_split(id)"]
+    C --> D["remove drop units<br/>and excluded sessions;<br/>train_qc on train units only"]
+    D --> E["for s in split:<br/>one session"]
+    E --> F["s.train()<br/>s.context(role)<br/>s.targets(role)"]
+```
+
+**Units.** A split file lists all 621,733 units, each with a role: `train`, `val`, `test` or `drop`. Only *targets* can be val or test: IBL-good units (label 1) firing > 1 Hz with a known region (59,846 units). Other units in a hidden region are `drop`, so the region is unseen in every sense.
+
+**Time.** Each session is also cut into 5-minute blocks, with 10 s trimmed from each edge:
+
+```
+time ──▶ | train | test | train | val | test | train | test | train | val | test | ...
+```
+
+Units and blocks combine like this:
 
 | | Train blocks | Val blocks | Test blocks |
 | --- | --- | --- | --- |
-| `train` units | Input and training loss | Input (context for val scoring) | Input (context for test scoring) |
-| `val` units | Descriptors only (Aim 1) | Scored | Not used |
-| `test` units | Descriptors only (Aim 1) | Not used | Scored |
+| `train` units | `s.train()`: training | `s.context("val")`: input | `s.context("test")`: input |
+| `val` units | `s.descriptor_spikes("val")`: descriptors only | `s.targets("val")`: scored | not used |
+| `test` units | `s.descriptor_spikes("test")`: descriptors only | not used | `s.targets("test")`: scored |
 
-## Quick start
+`train_qc` (`"all"`, `"ibl_good"`, `"ks2_good"`, `"target"`) filters train units only. Val and test units are fixed by the split.
 
-```python
-import h5py, numpy as np, ibl_splits as S
+## The splits
 
-m = S.load_split("region_kfold/fold0")
-for eid in S.sessions(m):
-    roles = S.session_roles(m, eid)          # unit_index arrays per role
-    with h5py.File(f"{eid}.h5") as f:        # downloaded from ibl-bwm/v1/sessions/
-        t = f["spikes/times"][:]
-        u = f["spikes/unit_index"][:]
-    blocks = S.time_blocks(t.min(), t.max())
-    train_spikes = np.isin(u, roles["train"]) & S.in_blocks(t, blocks, "train")
-```
+128 regions qualify to be quizzed (≥ 100 target units, ≥ 2 mice, ≥ 5 targets in each of ≥ 2 sessions): 116 test regions and 12 validation regions, the same 12 in every split. All other regions always train.
 
-Fit normalization statistics on `train` units in train blocks only.
-
-## Regimes
-
-| Regime | Manifests | Held out | Answers |
+| Regime | Files | What training never sees | Question |
 | --- | --- | --- | --- |
-| `random` | `seed0`–`seed4` | Whole regions drawn at random from the 116 test regions until test targets are 15% ± 0.5% of all targets; 12 val regions | Region transfer when the held-out regions are picked by chance |
-| `region_kfold` | `fold0`–`fold4` | 20–26 whole Beryl regions per fold (116 test regions, each tested once); 12 val regions in every fold | Main region-transfer number with error bars |
-| `region_kfold_breadth` | `fold{0-4}_keep{25,50,75}` | Same test/val as `region_kfold`, training limited to a nested, Cosmos-stratified subset of training regions | Does more region diversity help? |
-| `leave_cosmos_out` | 10, one per division | A whole Cosmos division | Far extreme of region transfer (stress test) |
-| `distance_ladder` | 39 | Anchor regions plus every unit within 250 / 500 / 1,000 / 2,000 µm; matched random-removal controls; `L0_intra` | Performance vs distance from training data |
-| `functional` | `foldA`–`foldC` | A cluster of functionally similar regions (OOD) plus target-matched random regions (ID control); 12 val regions | Transfer to regions whose activity is unlike anything in training |
+| `random` | `seed0`–`seed4` | Whole regions picked at random, until 15% (±0.5%) of targets are test; 17–26 regions | Baseline region transfer |
+| `region_kfold` | `fold0`–`fold4` | 20–26 regions per fold; every test region is tested once | **Main result** |
+| `region_kfold_breadth` | `fold{0-4}_keep{25,50,75}` | Same test set as the k-fold, trained on 25/50/75% of the other regions | Does region diversity help? |
+| `leave_cosmos_out` | one per division (10) | A whole brain division, e.g. all of thalamus | Hardest transfer |
+| `distance_ladder` | 39 | An anchor region plus every unit within 250–2,000 µm, with matched random-removal controls | Does performance fall with distance? |
+| `functional` | `foldA`–`foldC` | A cluster of regions with unusual activity (OOD) plus matched ordinary regions (ID) | Transfer to new kinds of activity |
 
-A region can be a test or val region only if it meets IBL's Brain-Wide Map rule (≥ 5 target units in each of ≥ 2 sessions), has target units from ≥ 2 mice, and has ≥ 100 target units in total: 128 of 209 IBL-eligible regions, covering all 10 Cosmos divisions. Every other region stays in training in every fold. `regions.csv` lists each region's status.
+Notes:
+- **Exception:** `distance_ladder/L0_intra` hides each anchor region in only half its sessions. It's the within-region reference point.
+- **Distances stored per held-out unit:** `nn_train_um` is the distance to the nearest training unit in µm. Functional splits also store `nn_train_profile`, the distance from the unit's region activity profile to the nearest training region's profile.
+- **Functional caveat:** all three OOD folds are hindbrain, cerebellum and midbrain regions, so functional and anatomical distance overlap. Analyze both together.
+- **Excluded sessions:** split files still include the 14 sessions in `session_exclusions.csv`; `load_split` skips them unless `include_excluded=True`.
 
-Distance-ladder groups (anchors in each group are > 2 mm apart; no run removes more than 25% of target units, see `params.pct_targets_removed_census_def`):
-
-| Group | Anchors | Radii (µm) |
-| --- | --- | --- |
-| `core_PO`, `core_CA1`, `core_SCm`, `core_CP` | one each | 250, 500, 1,000 + control |
-| `periph_A` | MV, MOs, PIR | 250, 500, 1,000 + control |
-| `periph_B` | IP, MOp, LHA | 250, 500, 1,000 + control |
-| `periph_C` | SIM, LSr, VISa | 250, 500, 1,000 + control |
-| `periph_D` | IRN, EPd | 250, 500, 1,000 + control |
-| `far_IRN`, `far_PIR`, `far_VISa` | one each | 2,000 + control |
-| `L0_intra` | all 15 anchors, each in half its sessions | — |
-
-A plain region holdout (radius 0) is already covered by `region_kfold`.
-
-Random and functional splits hold out whole regions (rebuilt 2026-12-02; the earlier unit-level versions are in `splits/_archive/v1_unit_level_2026-12-02/`).
-
-**Random:** per seed, eligible test regions are added in random order until test targets are 15% ± 0.5% of all targets (14.7–15.2% realized), the same test share as the unit-level version, so only *what* is held out changed. 17–26 regions per seed.
-
-**Functional:** each region's profile is the mean of its featurized targets' 19-PC functional coordinates (the space behind `func_type`). The 116 test-region profiles are Ward-clustered; the cut (7 clusters) is the largest merge-height gap among 6–12 clusters. A cluster becomes an OOD fold if its quiz neurons' regions are ≥ 1.2× farther from the nearest training-region profile than a target-matched random ID control drawn from regions outside every passing OOD cluster (medians weighted by targets), and it holds between 1,000 targets and 15% of targets. OOD and ID are scored by the same model, so OOD − ID isolates functional novelty.
-
-| Fold | OOD regions (cluster) | OOD vs ID profile distance | OOD vs ID anatomical `nn_train_um` |
-| --- | --- | --- | --- |
-| A | 15, mostly hindbrain (1) | 1.63 vs 1.01 | 288 vs 259 µm |
-| B | 8, medullary hindbrain (3) | 2.08 vs 1.01 | 341 vs 218 µm |
-| C | 9, cerebellum and midbrain (4) | 1.78 vs 0.92 | 585 vs 281 µm |
-
-Caveats: the passing clusters are all hindbrain, cerebellum and midbrain; the cortical and thalamic clusters exceed the 15% cap. Functional and anatomical distance are correlated, so analyse `nn_train_profile` and `nn_train_um` together. At the single-neuron level (`nn_train_feat`) OOD and ID differ little: functional novelty is a property of a region's mix of neurons, not of individual neurons.
-
-`func_type` (k-means, k = 8, on 77 calibration-block features) is still recorded in `units_index.parquet` for analysis.
-
-To build the region-seen/unseen × function-seen/unseen 2 × 2, score a model trained on `region_kfold/foldN` and split its test units by `func_type`, or the reverse.
-
-## Rules every loader must follow
-
-- A unit that is not `train` must not appear in the training batch, as context or as target.
-- Model selection uses `val` only. Test units are scored once.
-- Mice are not held out: a test region's mouse may contribute other regions to training.
-- Probe alignment QC is applied upstream: the dataset was built from IBL's `bwm_query` (2023_12 release), which only includes insertions with resolved alignments.
-
-## Provenance, checks and changes
-
-`SPLITS.json → provenance` records SHA-256 hashes of the generator, `features/unit_features.parquet` and the frozen fold assignment (`census_out_v2/folds_preview.csv`, from `split_census.py`), plus the seed and library versions. These manifests are frozen, with one recorded exception: on 2026-12-02 the random and functional regimes were rebuilt to hold out whole regions (see `SPLITS.json → changes`). Every other file is byte-identical to the original v1.
+## Checking and regenerating
 
 ```bash
-python verify_splits.py s3://foundation-modeling-spiking/ibl-bwm/v1/splits/v1 --profile bwm   # re-run all checks
+python verify_splits.py /data/cache/ibl-bwm/v1/splits/v1
+```
+This should print `77 manifests … all checks passed`.
+
+Splits are frozen. The one change so far: on 2026-12-02 the `random` and `functional` splits were rebuilt to hide whole regions. The old neuron-level versions are archived under `splits/_archive/` on S3. To regenerate them, run from the project data folder:
+
+```bash
 python make_splits.py --features features/unit_features.parquet \
-    --folds census_out_v2/folds_preview.csv --out splits/v2                     # regenerate
+    --folds census_out_v2/folds_preview.csv --out splits/v2
+python make_splits_regionfix.py --features features/unit_features.parquet \
+    --folds census_out_v2/folds_preview.csv --v1 splits/v1 --out splits/regionfix
 ```
 
-Regenerating on another machine can change the functional clusters slightly (floating point). The manifests here are the reference.
+The first command rebuilds every regime, but `random` and `functional` in their old neuron-level form. The second rebuilds the current region-level versions of those two.
+
+After changing splits on S3, refresh the EC2 cache by hand. `bwm.py` only downloads split files when the cache has none.
+
+```bash
+aws s3 sync s3://foundation-modeling-spiking/ibl-bwm/v1/splits/v1 /data/cache/ibl-bwm/v1/splits/v1 --delete
+```
