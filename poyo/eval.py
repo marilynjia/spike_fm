@@ -92,6 +92,7 @@ def main():
             base_ds,
             cfg.unit_encoder.hidden_dim,
             cfg.unit_encoder.get("waveforms", False),
+            cfg.unit_encoder.get("anatomy", False),
         )
     else:
         model = POYO.load_pretrained(args.checkpoint)

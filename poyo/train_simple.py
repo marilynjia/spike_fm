@@ -60,7 +60,9 @@ def main(cfg: DictConfig):
                 train_ds,
                 cfg.unit_encoder.hidden_dim,
                 cfg.unit_encoder.waveforms,
+                cfg.unit_encoder.get("anatomy", False),
             )
+            model.unit_emb.coord_jitter_mm = cfg.unit_encoder.get("coord_jitter_um", 0.0) / 1e3
         else:
             model = POYO.load_pretrained(cfg.init_from)
         start_epoch = torch.load(cfg.init_from, map_location="cpu", weights_only=False)["epoch"]
@@ -71,9 +73,28 @@ def main(cfg: DictConfig):
         if use_encoder:
             # unit embeddings come from unit features instead of a lookup table
             model.unit_emb = UnitFeatureEncoder.from_model(
-                model, train_ds, cfg.unit_encoder.hidden_dim, cfg.unit_encoder.waveforms
+                model,
+                train_ds,
+                cfg.unit_encoder.hidden_dim,
+                cfg.unit_encoder.waveforms,
+                cfg.unit_encoder.get("anatomy", False),
+                cfg.unit_encoder.get("coord_jitter_um", 0.0),
             )
-            logger.info("Unit embeddings: UnitFeatureEncoder")
+            logger.info(
+                f"Unit embeddings: UnitFeatureEncoder ({model.unit_emb.features.shape[1]} features, "
+                f"anatomy={cfg.unit_encoder.get('anatomy', False)}, "
+                f"jitter={cfg.unit_encoder.get('coord_jitter_um', 0.0)} um)"
+            )
+
+    if cfg.get("zero_identity"):
+        # Ablation: every spike gets the same (zero) unit embedding, so the model
+        # only sees spike times. The table is zeroed and frozen rather than removed,
+        # so checkpoints still load with POYO.load_pretrained.
+        if use_encoder:
+            raise ValueError("zero_identity and unit_encoder.enabled are mutually exclusive")
+        model.unit_emb.weight.data.zero_()
+        model.unit_emb.weight.requires_grad_(False)
+        logger.info("Unit embeddings: zeroed and frozen (identity ablation)")
     model = model.to(device)
     train_ds = PoyoDatasetWrapper(train_ds, model.tokenize)
     val_ds = PoyoDatasetWrapper(val_ds, model.tokenize)

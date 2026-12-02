@@ -16,14 +16,24 @@ import torch
 from hydra.utils import instantiate
 from torch import nn
 
-from poyo.unit_features import build_feature_table
+from poyo.unit_features import NUM_ANATOMY_FEATURES, build_feature_table
 
 
 class UnitFeatureEncoder(nn.Module):
-    def __init__(self, vocab, features, dim, hidden_dim=128):
+    """MLP on per-unit features.
+
+    If anatomy is on, the last NUM_ANATOMY_FEATURES feature columns are x, y, z in mm.
+    During training each unit's position is shifted by Gaussian noise with std
+    coord_jitter_um (one shift per unit per forward pass), so the MLP learns a
+    smooth function of location instead of using the exact position as a unit ID.
+    """
+
+    def __init__(self, vocab, features, dim, hidden_dim=128, anatomy=False, coord_jitter_um=0.0):
         super().__init__()
         self.vocab = OrderedDict(vocab)
         self.register_buffer("features", torch.as_tensor(features, dtype=torch.float32))
+        self.num_coords = NUM_ANATOMY_FEATURES if anatomy else 0
+        self.coord_jitter_mm = coord_jitter_um / 1e3
         self.mlp = nn.Sequential(
             nn.Linear(self.features.shape[1], hidden_dim),
             nn.GELU(),
@@ -31,11 +41,11 @@ class UnitFeatureEncoder(nn.Module):
         )
 
     @classmethod
-    def from_model(cls, model, dataset, hidden_dim=128, waveforms=False):
+    def from_model(cls, model, dataset, hidden_dim=128, waveforms=False, anatomy=False, coord_jitter_um=0.0):
         """Build from a POYO whose vocabularies were initialized on `dataset`."""
         vocab = model.unit_emb.vocab
-        features = build_feature_table(dataset, vocab, waveforms)
-        return cls(vocab, features, model.unit_emb.embedding_dim, hidden_dim)
+        features = build_feature_table(dataset, vocab, waveforms, anatomy)
+        return cls(vocab, features, model.unit_emb.embedding_dim, hidden_dim, anatomy, coord_jitter_um)
 
     def tokenizer(self, words):
         if isinstance(words, str):
@@ -46,10 +56,16 @@ class UnitFeatureEncoder(nn.Module):
         return False
 
     def forward(self, input):
-        return self.mlp(self.features[input])
+        x = self.features[input]
+        if self.training and self.num_coords and self.coord_jitter_mm > 0:
+            # one random shift per unit, shared by all of that unit's spikes
+            shift = torch.randn(len(self.features), self.num_coords, device=x.device)
+            x = torch.cat([x[..., : -self.num_coords],
+                           x[..., -self.num_coords :] + self.coord_jitter_mm * shift[input]], -1)
+        return self.mlp(x)
 
 
-def load_with_encoder(model_cfg, checkpoint, dataset, hidden_dim=128, waveforms=False):
+def load_with_encoder(model_cfg, checkpoint, dataset, hidden_dim=128, waveforms=False, anatomy=False):
     """Load a checkpoint trained with UnitFeatureEncoder.
 
     POYO.load_pretrained cannot do this: it rebuilds the lookup table, which has
@@ -60,6 +76,6 @@ def load_with_encoder(model_cfg, checkpoint, dataset, hidden_dim=128, waveforms=
     state_dict = ckpt["state_dict"]
     model = instantiate(model_cfg, dim_out=state_dict["readout.weight"].size(0))
     model.init_vocabs(dataset)
-    model.unit_emb = UnitFeatureEncoder.from_model(model, dataset, hidden_dim, waveforms)
+    model.unit_emb = UnitFeatureEncoder.from_model(model, dataset, hidden_dim, waveforms, anatomy)
     model.load_state_dict(state_dict)
     return model

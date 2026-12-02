@@ -1,16 +1,14 @@
-"""Unit identity features, computed from each unit's spike times (no binning)
-and, optionally, its mean waveform.
+"""For one IBL session (Data), compute unit identity embeddings from each unit's spike and waveform features.
 
-Spike features (NUM_SPIKE_FEATURES = 3 + ACG_BINS):
-    log firing rate      log1p(spikes / s)
-    ISI CV               std / mean of the inter-spike intervals (1 for a Poisson unit)
-    refractory fraction  fraction of inter-spike intervals shorter than 2 ms
+Spike train statistics
+    log firing rate      log1p(spikes per sec)
+    ISI CV2              stdev / mean of pairwise inter-spike intervals
+    refractory fraction  fraction of inter-spike intervals shorter than 2 ms ()
     autocorrelogram      log1p of the spike counts at lags 0-50 ms in 1 ms bins,
-                         divided by what a Poisson unit with the same rate would
-                         give (so a flat ACG is log1p(1) everywhere)
+                         divided by what a Poisson unit with the same rate, 
+                         following NeuroLens (2026)
 
-Waveform features (NUM_WAVEFORM_FEATURES = 4 + 64), from the peak channel of
-``units.waveform`` (40 channels x 128 samples at 30 kHz; only convert_sessions.py --aws-root stores it):
+Waveform features, from the peak channel of units.waveform (40 channels x 128 samples at 30 kHz)
     log amplitude        log1p of the peak-to-peak amplitude in microvolts
     trough-to-peak       ms from the trough to the following peak (narrow vs broad spikes)
     peak fraction        peak / (peak + |trough|)
@@ -18,35 +16,43 @@ Waveform features (NUM_WAVEFORM_FEATURES = 4 + 64), from the peak channel of
     shape                peak-channel trace divided by its largest |value|, averaged
                          over pairs of samples (128 -> 64)
 
-Features use the whole session.
+Population coupling
+    Calculated co-correlation. 
+
+Anatomical features
+    x, y, z     Position in mm from bregma.
 """
 
 import numpy as np
 
-ACG_BIN = 0.001  # s
+ACG_BIN = 0.001  # sec
 ACG_BINS = 50
-REFRACTORY = 0.002  # s
+REFRACTORY = 0.002  # sec
 NUM_SPIKE_FEATURES = 3 + ACG_BINS
 
 WAVEFORM_RATE = 30000  # Hz
 NUM_WAVEFORM_FEATURES = 4 + 64
 
+NUM_ANATOMY_FEATURES = 3  # x, y, z
+COORD_SCALE = 1e3  # meters -> mm
+
 
 def _isi_stats(times):
-    """ISI CV and the fraction of ISIs inside the refractory period."""
+    """Return ISI CV and the fraction of ISIs inside the refractory period."""
     isi = np.diff(times)
     if len(isi) < 2:
         return 0.0, 0.0
+
+    # ISI coefficient of variance 
     cv = isi.std() / max(isi.mean(), 1e-9)
+
+    # 
     refractory = (isi < REFRACTORY).mean()
     return cv, refractory
 
 
 def _autocorrelogram(times, rate):
-    """Spike counts at lags (0, ACG_BIN], (ACG_BIN, 2 ACG_BIN], ... relative to Poisson.
-
-    For each spike, searchsorted counts the spikes up to `lag` later; summing over
-    spikes and differencing across lags gives the count in each lag bin.
+    """Spike counts at lags (0, ACG_BIN], (ACG_BIN, 2 ACG_BIN].
     """
     if len(times) < 2 or rate == 0:
         return np.zeros(ACG_BINS)
@@ -60,7 +66,7 @@ def _autocorrelogram(times, rate):
     return counts / expected
 
 
-def waveform_features(waveform):
+def _waveform_features(waveform):
     """Feature vector (NUM_WAVEFORM_FEATURES,) of one mean waveform (channels, samples)."""
     w = np.nan_to_num(waveform)  # channels past the probe edge are NaN
     ptp = w.max(1) - w.min(1)
@@ -78,11 +84,31 @@ def waveform_features(waveform):
     scalars = [np.log1p(amplitude * 1e6), trough_to_peak, peak_fraction, spread]
     return np.concatenate([scalars, shape]).astype(np.float32)
 
+def _population_activity():
+
+    
+    return 
+
+def _coordinates(data, rid):
+    """(n_units, 3) unit positions in mm from bregma.
+    Filled in NaN's with session mean.
+    """
+    xyz = np.stack([np.asarray(getattr(data.units, k)[:], dtype=np.float64) for k in "xyz"], 1)
+    missing = np.isnan(xyz).any(1)
+
+    if missing.all():
+        raise ValueError(f"{rid} has no unit coordinates")
+    if missing.any():
+        print(f"  {rid}: {missing.sum()} units without coordinates, set to the session mean")
+        xyz[missing] = np.nanmean(xyz[~missing], 0)
+    
+    return xyz * COORD_SCALE
+
 
 def compute_unit_features(times, duration, waveform=None):
     """Feature vector of one unit: spike features, then waveform features if given.
-
-    Args:
+    
+    Input:
         times: sorted spike times of the unit, in seconds.
         duration: length of the recording, in seconds.
         waveform: mean waveform (channels, samples), or None.
@@ -92,22 +118,25 @@ def compute_unit_features(times, duration, waveform=None):
     acg = _autocorrelogram(times, rate)
     parts = [[np.log1p(rate), cv, refractory], np.log1p(acg)]
     if waveform is not None:
-        parts.append(waveform_features(waveform))
+        parts.append(_waveform_features(waveform))
     return np.concatenate(parts).astype(np.float32)
 
 
-def build_feature_table(dataset, vocab, waveforms=False):
-    """Features of every unit in `dataset`, one row per word of `vocab`.
+def build_feature_table(dataset, vocab, waveforms=False, anatomy=False):
+    """Features of every unit in `dataset`,
 
-    Row vocab[unit_id] holds that unit's features, z-scored across units. Row 0
-    is the padding word "NA" and stays zero.
+    Row vocab[unit_id] holds that unit's features, z-scored across units (except the
+    anatomical columns, kept in mm). Row 0 is the padding word "NA" and stays zero.
 
-    Args:
+    Input:
         dataset: a torch_brain spiking Dataset (e.g. IBLBWMDataset).
         vocab: dict unit_id -> row, i.e. POYO's ``model.unit_emb.vocab``.
         waveforms: also use ``units.waveform`` (files from convert_sessions.py --aws-root).
+        anatomy: append x, y, z (mm from bregma) as the last NUM_ANATOMY_FEATURES columns.
     """
     num_features = NUM_SPIKE_FEATURES + (NUM_WAVEFORM_FEATURES if waveforms else 0)
+    num_zscored = num_features
+    num_features += NUM_ANATOMY_FEATURES if anatomy else 0
     table = np.zeros((len(vocab), num_features), dtype=np.float32)
     filled = np.zeros(len(vocab), dtype=bool)
 
@@ -124,17 +153,20 @@ def build_feature_table(dataset, vocab, waveforms=False):
             if not hasattr(data.units, "waveform"):
                 raise ValueError(f"{rid} has no units.waveform; convert it with convert_sessions.py --aws-root")
             wf = np.asarray(data.units.waveform[:])
+        if anatomy:
+            xyz = _coordinates(data, rid)
 
-        # group spikes by unit; the stable sort keeps each unit's spikes in time order
+        # group spikes by unit
         order = np.argsort(unit_index, kind="stable")
         bounds = np.searchsorted(unit_index[order], np.arange(len(unit_ids) + 1))
         for i, uid in enumerate(unit_ids):
             row = vocab[uid]
             unit_times = times[order[bounds[i] : bounds[i + 1]]]
-            table[row] = compute_unit_features(unit_times, duration, wf[i])
+            table[row, :num_zscored] = compute_unit_features(unit_times, duration, wf[i])
+            if anatomy:
+                table[row, num_zscored:] = xyz[i]
             filled[row] = True
 
-    mu = table[filled].mean(0)
-    sd = table[filled].std(0) + 1e-6
-    table[filled] = (table[filled] - mu) / sd
+    z = table[filled, :num_zscored]
+    table[filled, :num_zscored] = (z - z.mean(0)) / (z.std(0) + 1e-6)
     return table

@@ -8,16 +8,23 @@ epochs: 100
 ckpt_every: 10  # save weights every N epochs (and at the end)
 init_from: null  # checkpoint to continue from; `epochs` then counts additional epochs
 
+zero_identity: false  # true: all unit embeddings fixed at zero (identity ablation)
+
 unit_encoder:
   enabled: false  # true: unit embeddings from unit_features.py instead of a lookup table
   hidden_dim: 128
   waveforms: true  # add waveform features; needs files from convert_sessions.py --aws-root
+  anatomy: false  # add unit x, y, z (mm from bregma) as features
+  coord_jitter_um: 100  # training-time noise on each unit's position (std, um); 0 = none
 batch_size: 64
 num_workers: 0  # h5 files are kept open, so no worker processes
 
 dataset:
   _target_: poyo.datasets.ibl_bwm.IBLBWMDataset
-  normalize_std: 0.855  # set from add_wheel_targets.py output
+  # one session for now: 19e66dc9 (UCLA006), team main split
+  recording_ids: [19e66dc9-bf9f-430b-9d6a-acfa85de6fb7]
+  # RMS of wheel_vel over 19e66dc9's train trials (normalize_mean is 0, so RMS gives unit variance)
+  normalize_std: 0.876
 
 wandb:
   mode: online
