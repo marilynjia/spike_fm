@@ -1,0 +1,15 @@
+results/
+mac_root/
+local_test/
+__pycache__/
+.venv/
+.DS_Store
+*.log
+*_shard*.txt
+*.pptx
+*.xlsx
+*.pem
+*accessKeys*
+*.h5
+*.parquet
+*.csv.gz
