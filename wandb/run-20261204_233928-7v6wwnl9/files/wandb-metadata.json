@@ -1,0 +1,50 @@
+{
+  "os": "Linux-6.12.113-138.209.amzn2023.x86_64-x86_64-with-glibc2.34",
+  "python": "CPython 3.13.16",
+  "startedAt": "2026-12-04T23:39:28.844470Z",
+  "args": [
+    "--config-name",
+    "train_ibl",
+    "epochs=2",
+    "+split=region_kfold/fold0",
+    "+session_times=splits/v1/session_times.csv",
+    "unit_encoder.enabled=true",
+    "+unit_encoder.population=true",
+    "unit_encoder.waveforms=true",
+    "dataset.normalize_std=1.349",
+    "dataset.recording_ids=[02fbb6da-3034-47d6-a61b-7d06c796a830,03063955-2523-47bd-ae57-f7489dd40f15]"
+  ],
+  "program": "-m poyo.train_simple",
+  "git": {
+    "remote": "git@github.com:marilynjia/spike_fm.git",
+    "commit": "83ed41f7cb269b963f391fdd6a80e5db81bd9147"
+  },
+  "email": "jia.marilyn@gmail.com",
+  "root": "/data/users/marilyn/spike_fm",
+  "host": "ip-172-31-10-109.us-west-1.compute.internal",
+  "executable": "/data/users/marilyn/spike_fm/.venv/bin/python",
+  "cpu_count": 4,
+  "cpu_count_logical": 8,
+  "gpu": "Tesla T4",
+  "gpu_count": 1,
+  "disk": {
+    "/": {
+      "total": "536791199744",
+      "used": "431622991872"
+    }
+  },
+  "memory": {
+    "total": "33261817856"
+  },
+  "gpu_nvidia": [
+    {
+      "name": "Tesla T4",
+      "memoryTotal": "16106127360",
+      "cudaCores": 2560,
+      "architecture": "Turing",
+      "uuid": "GPU-0213a3dc-1ded-81e3-9526-75e21d87d9e1"
+    }
+  ],
+  "cudaVersion": "13.2",
+  "writerId": "im5zvqvb7j4w3bts0n9vc8c2sd8du9xc"
+}

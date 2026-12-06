@@ -1,0 +1,14 @@
+{
+ "block_s": 300.0,
+ "edge_s": 10.0,
+ "pattern": [
+  "train",
+  "test",
+  "train",
+  "val",
+  "test"
+ ],
+ "t0": "first spike time in the session file",
+ "t1": "last spike time in the session file",
+ "rule": "block i covers [t0 + i*block_s, t0 + (i+1)*block_s); its role is pattern[i % 5]; edge_s is trimmed from both ends of every block; the last block is cut at t1"
+}

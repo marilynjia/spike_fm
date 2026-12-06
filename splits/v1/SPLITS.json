@@ -1,0 +1,6485 @@
+{
+ "version": "v1",
+ "created_utc": "2026-11-08T22:31:21Z",
+ "s3_prefix": "s3://foundation-modeling-spiking/ibl-bwm/v1/splits/v1/",
+ "roles": {
+  "train": "model input and training target, train time blocks",
+  "val": "held out; early stopping and hyperparameters, val time blocks",
+  "test": "held out; scored at evaluation, test time blocks",
+  "drop": "absent from the run, as input and as target"
+ },
+ "target_definition": "IBL good (label == 1), firing rate > 1 Hz, Beryl and Cosmos not root/void, CCF position present; probe alignment QC not applied (column absent from units table)",
+ "coordinates": "CCF um with ML mirrored to one hemisphere (x_um = |x|)",
+ "n_units": 621733,
+ "n_targets": 59846,
+ "n_sessions": 459,
+ "functional_types": {
+  "n_fit_units": 59802,
+  "n_features": 77,
+  "n_pcs": 19,
+  "variance_kept": 0.95,
+  "k": 8,
+  "type_sizes_fit": [
+   9250,
+   8975,
+   1907,
+   7652,
+   6947,
+   7851,
+   13362,
+   3858
+  ]
+ },
+ "time_blocks": {
+  "block_s": 300.0,
+  "edge_s": 10.0,
+  "pattern": [
+   "train",
+   "test",
+   "train",
+   "val",
+   "test"
+  ],
+  "t0": "first spike time in the session file",
+  "t1": "last spike time in the session file",
+  "rule": "block i covers [t0 + i*block_s, t0 + (i+1)*block_s); its role is pattern[i % 5]; edge_s is trimmed from both ends of every block; the last block is cut at t1"
+ },
+ "provenance": {
+  "generator": "make_splits.py",
+  "generator_sha256": "7855665a9bc8ca0b1dbd83dc37e102eb5ad32ed5cfab8be8a89cfac2eaff2bfc",
+  "features_sha256": "d3959f6892bf4711c194b741089c229cc6698f6a39bbddb5ee387255f5c02f6d",
+  "folds_sha256": "ec77ba2235a1ed7280bcd7a1fb6f2a70d8dbfb2e40222ec9ab215aee5431b79f",
+  "data_manifest_sha256": null,
+  "seed": 0,
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "scipy": "1.15.3",
+  "regionfix": {
+   "generator": "make_splits_regionfix.py",
+   "generator_sha256": "bc65c053104bfd28c7914a392a8d0173997c88dfa8ce8965011a37f99b0d11a8",
+   "features_sha256": "d3959f6892bf4711c194b741089c229cc6698f6a39bbddb5ee387255f5c02f6d",
+   "folds_sha256": "ec77ba2235a1ed7280bcd7a1fb6f2a70d8dbfb2e40222ec9ab215aee5431b79f"
+  }
+ },
+ "splits": [
+  {
+   "id": "random/seed0",
+   "regime": "random",
+   "path": "random/seed0.parquet",
+   "description": "Random whole regions: 22 of the 116 eligible test regions drawn until held-out test targets reach 15% of targets; 12 validation regions held out.",
+   "params": {
+    "seed": 0,
+    "test_regions": [
+     "AON",
+     "CEA",
+     "CUL4 5",
+     "DG",
+     "DN",
+     "LGd",
+     "LGv",
+     "LSc",
+     "MD",
+     "MOp",
+     "NLL",
+     "NTS",
+     "PAR",
+     "PPN",
+     "PRNr",
+     "RSPagl",
+     "RT",
+     "SPIV",
+     "VAL",
+     "VCO",
+     "VPL",
+     "ZI"
+    ],
+    "val_regions": [
+     "ACB",
+     "CENT3",
+     "COPY",
+     "CS",
+     "Eth",
+     "ORBvl",
+     "PRE",
+     "RN",
+     "SMT",
+     "SPVI",
+     "SSp-tr",
+     "VISl"
+    ],
+    "target_share": 0.1521,
+    "share_goal": 0.15,
+    "share_band": 0.005
+   },
+   "counts": {
+    "train": {
+     "units": 509824,
+     "targets": 46900
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 9105,
+     "targets": 9105
+    },
+    "drop": {
+     "units": 98963,
+     "targets": 0
+    }
+   },
+   "pct_targets_held_out": 21.63,
+   "test_nn_um": {
+    "median": 275.2,
+    "p10": 97.5,
+    "p90": 483.2
+   },
+   "checks": {
+    "test_regions_absent_from_train_and_val": true,
+    "val_regions_absent_from_train": true,
+    "share_in_band": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "random/seed1",
+   "regime": "random",
+   "path": "random/seed1.parquet",
+   "description": "Random whole regions: 22 of the 116 eligible test regions drawn until held-out test targets reach 15% of targets; 12 validation regions held out.",
+   "params": {
+    "seed": 1,
+    "test_regions": [
+     "ACAv",
+     "AUDd",
+     "BLA",
+     "BMA",
+     "DP",
+     "EPd",
+     "LD",
+     "LHA",
+     "LSr",
+     "MOs",
+     "MV",
+     "NTS",
+     "ORBl",
+     "PL",
+     "PRM",
+     "PRNc",
+     "PYR",
+     "SSp-m",
+     "SUB",
+     "SUV",
+     "VM",
+     "VPM"
+    ],
+    "val_regions": [
+     "ACB",
+     "CENT3",
+     "COPY",
+     "CS",
+     "Eth",
+     "ORBvl",
+     "PRE",
+     "RN",
+     "SMT",
+     "SPVI",
+     "SSp-tr",
+     "VISl"
+    ],
+    "target_share": 0.1466,
+    "share_goal": 0.15,
+    "share_band": 0.005
+   },
+   "counts": {
+    "train": {
+     "units": 522654,
+     "targets": 47231
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 8774,
+     "targets": 8774
+    },
+    "drop": {
+     "units": 86464,
+     "targets": 0
+    }
+   },
+   "pct_targets_held_out": 21.08,
+   "test_nn_um": {
+    "median": 198.7,
+    "p10": 65.5,
+    "p90": 397.2
+   },
+   "checks": {
+    "test_regions_absent_from_train_and_val": true,
+    "val_regions_absent_from_train": true,
+    "share_in_band": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "random/seed2",
+   "regime": "random",
+   "path": "random/seed2.parquet",
+   "description": "Random whole regions: 26 of the 116 eligible test regions drawn until held-out test targets reach 15% of targets; 12 validation regions held out.",
+   "params": {
+    "seed": 2,
+    "test_regions": [
+     "ACAd",
+     "AON",
+     "AUDp",
+     "CUL4 5",
+     "DP",
+     "ENTm",
+     "IRN",
+     "LAV",
+     "LHA",
+     "LSr",
+     "LSv",
+     "MOB",
+     "NLL",
+     "POL",
+     "POST",
+     "PRNr",
+     "PSV",
+     "PoT",
+     "SI",
+     "SIM",
+     "SNr",
+     "SPVO",
+     "TEa",
+     "TTd",
+     "VCO",
+     "VISpm"
+    ],
+    "val_regions": [
+     "ACB",
+     "CENT3",
+     "COPY",
+     "CS",
+     "Eth",
+     "ORBvl",
+     "PRE",
+     "RN",
+     "SMT",
+     "SPVI",
+     "SSp-tr",
+     "VISl"
+    ],
+    "target_share": 0.1479,
+    "share_goal": 0.15,
+    "share_band": 0.005
+   },
+   "counts": {
+    "train": {
+     "units": 518773,
+     "targets": 47153
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 8852,
+     "targets": 8852
+    },
+    "drop": {
+     "units": 90267,
+     "targets": 0
+    }
+   },
+   "pct_targets_held_out": 21.21,
+   "test_nn_um": {
+    "median": 294.0,
+    "p10": 80.8,
+    "p90": 619.1
+   },
+   "checks": {
+    "test_regions_absent_from_train_and_val": true,
+    "val_regions_absent_from_train": true,
+    "share_in_band": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "random/seed3",
+   "regime": "random",
+   "path": "random/seed3.parquet",
+   "description": "Random whole regions: 21 of the 116 eligible test regions drawn until held-out test targets reach 15% of targets; 12 validation regions held out.",
+   "params": {
+    "seed": 3,
+    "test_regions": [
+     "ACAv",
+     "AM",
+     "AUDv",
+     "BLA",
+     "DCO",
+     "ENTl",
+     "IRN",
+     "LAV",
+     "LD",
+     "LHA",
+     "MG",
+     "MV",
+     "ORBl",
+     "PARN",
+     "PB",
+     "PF",
+     "PO",
+     "PPN",
+     "PRNc",
+     "SSp-bfd",
+     "VISp"
+    ],
+    "val_regions": [
+     "ACB",
+     "CENT3",
+     "COPY",
+     "CS",
+     "Eth",
+     "ORBvl",
+     "PRE",
+     "RN",
+     "SMT",
+     "SPVI",
+     "SSp-tr",
+     "VISl"
+    ],
+    "target_share": 0.1494,
+    "share_goal": 0.15,
+    "share_band": 0.005
+   },
+   "counts": {
+    "train": {
+     "units": 522212,
+     "targets": 47065
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 8940,
+     "targets": 8940
+    },
+    "drop": {
+     "units": 86740,
+     "targets": 0
+    }
+   },
+   "pct_targets_held_out": 21.36,
+   "test_nn_um": {
+    "median": 211.1,
+    "p10": 71.0,
+    "p90": 420.0
+   },
+   "checks": {
+    "test_regions_absent_from_train_and_val": true,
+    "val_regions_absent_from_train": true,
+    "share_in_band": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "random/seed4",
+   "regime": "random",
+   "path": "random/seed4.parquet",
+   "description": "Random whole regions: 17 of the 116 eligible test regions drawn until held-out test targets reach 15% of targets; 12 validation regions held out.",
+   "params": {
+    "seed": 4,
+    "test_regions": [
+     "AUDd",
+     "CEA",
+     "CENT2",
+     "CP",
+     "IC",
+     "LP",
+     "MDRN",
+     "NLL",
+     "ORBl",
+     "PB",
+     "RSPd",
+     "SIM",
+     "SSs",
+     "SUV",
+     "VISam",
+     "VISpm",
+     "ZI"
+    ],
+    "val_regions": [
+     "ACB",
+     "CENT3",
+     "COPY",
+     "CS",
+     "Eth",
+     "ORBvl",
+     "PRE",
+     "RN",
+     "SMT",
+     "SPVI",
+     "SSp-tr",
+     "VISl"
+    ],
+    "target_share": 0.1493,
+    "share_goal": 0.15,
+    "share_band": 0.005
+   },
+   "counts": {
+    "train": {
+     "units": 513211,
+     "targets": 47070
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 8935,
+     "targets": 8935
+    },
+    "drop": {
+     "units": 95746,
+     "targets": 0
+    }
+   },
+   "pct_targets_held_out": 21.35,
+   "test_nn_um": {
+    "median": 278.1,
+    "p10": 92.0,
+    "p90": 561.4
+   },
+   "checks": {
+    "test_regions_absent_from_train_and_val": true,
+    "val_regions_absent_from_train": true,
+    "share_in_band": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "region_kfold/fold0",
+   "regime": "region_kfold",
+   "path": "region_kfold/fold0.parquet",
+   "description": "Region k-fold 0: all units of 20 Beryl regions held out; 12 validation regions held out.",
+   "params": {
+    "fold": 0,
+    "test_regions": [
+     "BMA",
+     "CA1",
+     "CEA",
+     "CUL4 5",
+     "GPe",
+     "IRN",
+     "LSc",
+     "MDRN",
+     "ORBm",
+     "PAG",
+     "PL",
+     "PO",
+     "PSV",
+     "RSPv",
+     "SCs",
+     "SSp-bfd",
+     "SSp-ul",
+     "SUV",
+     "TEa",
+     "TTd"
+    ],
+    "val_regions": [
+     "ACB",
+     "CENT3",
+     "COPY",
+     "CS",
+     "Eth",
+     "ORBvl",
+     "PRE",
+     "RN",
+     "SMT",
+     "SPVI",
+     "SSp-tr",
+     "VISl"
+    ]
+   },
+   "counts": {
+    "train": {
+     "units": 502679,
+     "targets": 46184
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 9821,
+     "targets": 9821
+    },
+    "drop": {
+     "units": 105392,
+     "targets": 0
+    }
+   },
+   "pct_targets_held_out": 22.83,
+   "test_nn_um": {
+    "median": 225.3,
+    "p10": 75.2,
+    "p90": 440.4
+   },
+   "checks": {
+    "test_regions_absent_from_train_and_val": true,
+    "val_regions_absent_from_train": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "region_kfold/fold1",
+   "regime": "region_kfold",
+   "path": "region_kfold/fold1.parquet",
+   "description": "Region k-fold 1: all units of 23 Beryl regions held out; 12 validation regions held out.",
+   "params": {
+    "fold": 1,
+    "test_regions": [
+     "AM",
+     "AUDd",
+     "BLA",
+     "DG",
+     "DN",
+     "IC",
+     "LAV",
+     "LP",
+     "LSv",
+     "MOB",
+     "MOp",
+     "MV",
+     "ORBl",
+     "PAR",
+     "PB",
+     "PGRN",
+     "PPN",
+     "RSPagl",
+     "SF",
+     "SI",
+     "SIM",
+     "SNr",
+     "ZI"
+    ],
+    "val_regions": [
+     "ACB",
+     "CENT3",
+     "COPY",
+     "CS",
+     "Eth",
+     "ORBvl",
+     "PRE",
+     "RN",
+     "SMT",
+     "SPVI",
+     "SSp-tr",
+     "VISl"
+    ]
+   },
+   "counts": {
+    "train": {
+     "units": 509225,
+     "targets": 46907
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 9098,
+     "targets": 9098
+    },
+    "drop": {
+     "units": 99569,
+     "targets": 0
+    }
+   },
+   "pct_targets_held_out": 21.62,
+   "test_nn_um": {
+    "median": 224.8,
+    "p10": 77.5,
+    "p90": 458.4
+   },
+   "checks": {
+    "test_regions_absent_from_train_and_val": true,
+    "val_regions_absent_from_train": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "region_kfold/fold2",
+   "regime": "region_kfold",
+   "path": "region_kfold/fold2.parquet",
+   "description": "Region k-fold 2: all units of 26 Beryl regions held out; 12 validation regions held out.",
+   "params": {
+    "fold": 2,
+    "test_regions": [
+     "ACAd",
+     "ACAv",
+     "BST",
+     "CENT2",
+     "EPv",
+     "GRN",
+     "ILA",
+     "LHA",
+     "MEA",
+     "MOs",
+     "MRN",
+     "MS",
+     "NLL",
+     "PFL",
+     "PIR",
+     "POL",
+     "POST",
+     "PYR",
+     "SGN",
+     "SPIV",
+     "SPVO",
+     "SSp-ll",
+     "SUB",
+     "UVU",
+     "VAL",
+     "VPM"
+    ],
+    "val_regions": [
+     "ACB",
+     "CENT3",
+     "COPY",
+     "CS",
+     "Eth",
+     "ORBvl",
+     "PRE",
+     "RN",
+     "SMT",
+     "SPVI",
+     "SSp-tr",
+     "VISl"
+    ]
+   },
+   "counts": {
+    "train": {
+     "units": 500359,
+     "targets": 45194
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 10811,
+     "targets": 10811
+    },
+    "drop": {
+     "units": 106722,
+     "targets": 0
+    }
+   },
+   "pct_targets_held_out": 24.48,
+   "test_nn_um": {
+    "median": 241.6,
+    "p10": 79.6,
+    "p90": 484.0
+   },
+   "checks": {
+    "test_regions_absent_from_train_and_val": true,
+    "val_regions_absent_from_train": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "region_kfold/fold3",
+   "regime": "region_kfold",
+   "path": "region_kfold/fold3.parquet",
+   "description": "Region k-fold 3: all units of 23 Beryl regions held out; 12 validation regions held out.",
+   "params": {
+    "fold": 3,
+    "test_regions": [
+     "AIv",
+     "AON",
+     "AUDp",
+     "AUDv",
+     "CA3",
+     "CP",
+     "DCO",
+     "IP",
+     "LGv",
+     "MD",
+     "NOD",
+     "PARN",
+     "PRM",
+     "PRNc",
+     "PoT",
+     "ProS",
+     "RSPd",
+     "RT",
+     "SCm",
+     "SSp-m",
+     "VCO",
+     "VISa",
+     "VPL"
+    ],
+    "val_regions": [
+     "ACB",
+     "CENT3",
+     "COPY",
+     "CS",
+     "Eth",
+     "ORBvl",
+     "PRE",
+     "RN",
+     "SMT",
+     "SPVI",
+     "SSp-tr",
+     "VISl"
+    ]
+   },
+   "counts": {
+    "train": {
+     "units": 489200,
+     "targets": 44487
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 11518,
+     "targets": 11518
+    },
+    "drop": {
+     "units": 117174,
+     "targets": 0
+    }
+   },
+   "pct_targets_held_out": 25.66,
+   "test_nn_um": {
+    "median": 280.8,
+    "p10": 93.7,
+    "p90": 544.5
+   },
+   "checks": {
+    "test_regions_absent_from_train_and_val": true,
+    "val_regions_absent_from_train": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "region_kfold/fold4",
+   "regime": "region_kfold",
+   "path": "region_kfold/fold4.parquet",
+   "description": "Region k-fold 4: all units of 24 Beryl regions held out; 12 validation regions held out.",
+   "params": {
+    "fold": 4,
+    "test_regions": [
+     "AId",
+     "ANcr1",
+     "ANcr2",
+     "APN",
+     "AV",
+     "DEC",
+     "DP",
+     "ENTl",
+     "ENTm",
+     "EPd",
+     "LD",
+     "LGd",
+     "LSr",
+     "MG",
+     "NTS",
+     "PF",
+     "PRNr",
+     "SSs",
+     "TRN",
+     "V",
+     "VISam",
+     "VISp",
+     "VISpm",
+     "VM"
+    ],
+    "val_regions": [
+     "ACB",
+     "CENT3",
+     "COPY",
+     "CS",
+     "Eth",
+     "ORBvl",
+     "PRE",
+     "RN",
+     "SMT",
+     "SPVI",
+     "SSp-tr",
+     "VISl"
+    ]
+   },
+   "counts": {
+    "train": {
+     "units": 509804,
+     "targets": 46015
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 9990,
+     "targets": 9990
+    },
+    "drop": {
+     "units": 98098,
+     "targets": 0
+    }
+   },
+   "pct_targets_held_out": 23.11,
+   "test_nn_um": {
+    "median": 249.8,
+    "p10": 80.1,
+    "p90": 570.6
+   },
+   "checks": {
+    "test_regions_absent_from_train_and_val": true,
+    "val_regions_absent_from_train": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "region_kfold_breadth/fold0_keep25",
+   "regime": "region_kfold_breadth",
+   "path": "region_kfold_breadth/fold0_keep25.parquet",
+   "description": "Region k-fold 0 with training restricted to 25% of training regions (nested, Cosmos-stratified); test and validation sets identical to region_kfold/fold0.",
+   "params": {
+    "fold": 0,
+    "keep_pct": 25,
+    "n_train_regions_kept": 67,
+    "n_train_regions_total": 247,
+    "dropped_regions": [
+     "ACAv",
+     "AD",
+     "ADP",
+     "AId",
+     "AIp",
+     "AIv",
+     "AM",
+     "AMB",
+     "AOB",
+     "AP",
+     "APN",
+     "AT",
+     "AUDd",
+     "AUDp",
+     "AUDpo",
+     "AUDv",
+     "AV",
+     "CA2",
+     "CA3",
+     "CLA",
+     "CM",
+     "COAa",
+     "CP",
+     "CU",
+     "CUN",
+     "DCO",
+     "DEC",
+     "DG",
+     "DMH",
+     "DN",
+     "DP",
+     "DR",
+     "DT",
+     "DTN",
+     "ECU",
+     "ENTl",
+     "ENTm",
+     "EPd",
+     "EPv",
+     "FC",
+     "FL",
+     "FN",
+     "FOTU",
+     "FRP",
+     "FS",
+     "GPi",
+     "GR",
+     "GRN",
+     "GU",
+     "HATA",
+     "I5",
+     "IA",
+     "IAD",
+     "IAM",
+     "IC",
+     "ICB",
+     "IF",
+     "IG",
+     "IGL",
+     "III",
+     "ILA",
+     "IMD",
+     "IO",
+     "IP",
+     "IPN",
+     "ISN",
+     "IntG",
+     "LAV",
+     "LGd",
+     "LGv",
+     "LH",
+     "LHA",
+     "LING",
+     "LM",
+     "LP",
+     "LPO",
+     "LSv",
+     "MARN",
+     "MD",
+     "MEA",
+     "MEPO",
+     "MG",
+     "MH",
+     "MOB",
+     "MOp",
+     "MOs",
+     "MPN",
+     "MPO",
+     "MPT",
+     "MRN",
+     "MS",
+     "MT",
+     "MV",
+     "NDB",
+     "NI",
+     "NLL",
+     "NOT",
+     "NPC",
+     "OP",
+     "OT",
+     "PA",
+     "PAA",
+     "PARN",
+     "PAS",
+     "PBG",
+     "PC5",
+     "PCG",
+     "PDTg",
+     "PERI",
+     "PFL",
+     "PG",
+     "PGRN",
+     "PH",
+     "PIL",
+     "PIR",
+     "PMv",
+     "POST",
+     "PPN",
+     "PR",
+     "PRM",
+     "PRNc",
+     "PRNr",
+     "PS",
+     "PSTN",
+     "PT",
+     "PVH",
+     "PVHd",
+     "PVp",
+     "PYR",
+     "Pa5",
+     "PoT",
+     "RH",
+     "RL",
+     "RO",
+     "RPF",
+     "RR",
+     "RSPagl",
+     "RT",
+     "SCm",
+     "SF",
+     "SFO",
+     "SGN",
+     "SH",
+     "SI",
+     "SNr",
+     "SOC",
+     "SPF",
+     "SPIV",
+     "SPVO",
+     "SSp-ll",
+     "SSp-un",
+     "SSs",
+     "STN",
+     "SUM",
+     "SUT",
+     "TRN",
+     "TTv",
+     "TU",
+     "UVU",
+     "VAL",
+     "VCO",
+     "VII",
+     "VISC",
+     "VISa",
+     "VISam",
+     "VISpl",
+     "VISpm",
+     "VISpor",
+     "VISrl",
+     "VMH",
+     "VPL",
+     "VPLpc",
+     "VPM",
+     "VPMpc",
+     "VTA",
+     "VTN",
+     "VeCB",
+     "XII",
+     "Xi",
+     "y"
+    ]
+   },
+   "counts": {
+    "train": {
+     "units": 195606,
+     "targets": 10772
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 9821,
+     "targets": 9821
+    },
+    "drop": {
+     "units": 412465,
+     "targets": 35412
+    }
+   },
+   "pct_targets_held_out": 82.0,
+   "test_nn_um": {
+    "median": 432.0,
+    "p10": 179.0,
+    "p90": 857.3
+   },
+   "checks": {
+    "test_regions_absent_from_train_and_val": true,
+    "dropped_regions_absent": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "region_kfold_breadth/fold0_keep50",
+   "regime": "region_kfold_breadth",
+   "path": "region_kfold_breadth/fold0_keep50.parquet",
+   "description": "Region k-fold 0 with training restricted to 50% of training regions (nested, Cosmos-stratified); test and validation sets identical to region_kfold/fold0.",
+   "params": {
+    "fold": 0,
+    "keep_pct": 50,
+    "n_train_regions_kept": 126,
+    "n_train_regions_total": 247,
+    "dropped_regions": [
+     "ACAv",
+     "AD",
+     "ADP",
+     "AId",
+     "AIp",
+     "AIv",
+     "AM",
+     "AOB",
+     "AP",
+     "APN",
+     "AT",
+     "AUDp",
+     "AUDpo",
+     "AUDv",
+     "AV",
+     "CA2",
+     "CLA",
+     "CM",
+     "CU",
+     "CUN",
+     "DCO",
+     "DEC",
+     "DG",
+     "DMH",
+     "DN",
+     "DP",
+     "DR",
+     "DT",
+     "DTN",
+     "ECU",
+     "ENTl",
+     "ENTm",
+     "EPv",
+     "FC",
+     "FN",
+     "FOTU",
+     "FRP",
+     "FS",
+     "GPi",
+     "GR",
+     "GRN",
+     "GU",
+     "I5",
+     "ICB",
+     "IF",
+     "IGL",
+     "III",
+     "ILA",
+     "IMD",
+     "ISN",
+     "IntG",
+     "LAV",
+     "LGv",
+     "LHA",
+     "LING",
+     "LM",
+     "LP",
+     "LSv",
+     "MARN",
+     "MOp",
+     "MPN",
+     "MPO",
+     "MS",
+     "MT",
+     "MV",
+     "NDB",
+     "NLL",
+     "NOT",
+     "NPC",
+     "OP",
+     "OT",
+     "PA",
+     "PAA",
+     "PARN",
+     "PAS",
+     "PBG",
+     "PC5",
+     "PFL",
+     "PG",
+     "PH",
+     "PIL",
+     "PIR",
+     "POST",
+     "PR",
+     "PRM",
+     "PRNr",
+     "PSTN",
+     "PT",
+     "PVHd",
+     "PVp",
+     "Pa5",
+     "RPF",
+     "RR",
+     "RSPagl",
+     "RT",
+     "SCm",
+     "SGN",
+     "SH",
+     "SI",
+     "SPF",
+     "SPIV",
+     "SUM",
+     "SUT",
+     "TTv",
+     "TU",
+     "UVU",
+     "VAL",
+     "VCO",
+     "VII",
+     "VISC",
+     "VISa",
+     "VISpl",
+     "VISpm",
+     "VISpor",
+     "VMH",
+     "VPL",
+     "VPLpc",
+     "VPM",
+     "VPMpc",
+     "VTA",
+     "XII"
+    ]
+   },
+   "counts": {
+    "train": {
+     "units": 317622,
+     "targets": 24044
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 9821,
+     "targets": 9821
+    },
+    "drop": {
+     "units": 290449,
+     "targets": 22140
+    }
+   },
+   "pct_targets_held_out": 59.82,
+   "test_nn_um": {
+    "median": 315.3,
+    "p10": 121.6,
+    "p90": 531.1
+   },
+   "checks": {
+    "test_regions_absent_from_train_and_val": true,
+    "dropped_regions_absent": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "region_kfold_breadth/fold0_keep75",
+   "regime": "region_kfold_breadth",
+   "path": "region_kfold_breadth/fold0_keep75.parquet",
+   "description": "Region k-fold 0 with training restricted to 75% of training regions (nested, Cosmos-stratified); test and validation sets identical to region_kfold/fold0.",
+   "params": {
+    "fold": 0,
+    "keep_pct": 75,
+    "n_train_regions_kept": 189,
+    "n_train_regions_total": 247,
+    "dropped_regions": [
+     "ADP",
+     "AIp",
+     "AM",
+     "AOB",
+     "AT",
+     "AUDpo",
+     "AV",
+     "CA2",
+     "CM",
+     "CUN",
+     "DEC",
+     "DMH",
+     "DT",
+     "DTN",
+     "ECU",
+     "ENTm",
+     "EPv",
+     "GPi",
+     "GR",
+     "ICB",
+     "IF",
+     "IGL",
+     "ILA",
+     "ISN",
+     "LAV",
+     "LGv",
+     "LHA",
+     "LING",
+     "LP",
+     "MOp",
+     "MPO",
+     "MS",
+     "OP",
+     "PAA",
+     "PARN",
+     "PFL",
+     "POST",
+     "PRM",
+     "PRNr",
+     "PVHd",
+     "Pa5",
+     "RPF",
+     "RR",
+     "SGN",
+     "SH",
+     "SI",
+     "SPF",
+     "SPIV",
+     "SUM",
+     "SUT",
+     "VISC",
+     "VISa",
+     "VISpl",
+     "VISpm",
+     "VPL",
+     "VPM",
+     "VTA",
+     "XII"
+    ]
+   },
+   "counts": {
+    "train": {
+     "units": 418063,
+     "targets": 34768
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 9821,
+     "targets": 9821
+    },
+    "drop": {
+     "units": 190008,
+     "targets": 11416
+    }
+   },
+   "pct_targets_held_out": 41.9,
+   "test_nn_um": {
+    "median": 263.9,
+    "p10": 98.6,
+    "p90": 490.0
+   },
+   "checks": {
+    "test_regions_absent_from_train_and_val": true,
+    "dropped_regions_absent": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "region_kfold_breadth/fold1_keep25",
+   "regime": "region_kfold_breadth",
+   "path": "region_kfold_breadth/fold1_keep25.parquet",
+   "description": "Region k-fold 1 with training restricted to 25% of training regions (nested, Cosmos-stratified); test and validation sets identical to region_kfold/fold1.",
+   "params": {
+    "fold": 1,
+    "keep_pct": 25,
+    "n_train_regions_kept": 64,
+    "n_train_regions_total": 244,
+    "dropped_regions": [
+     "ACAd",
+     "ACAv",
+     "AD",
+     "AHN",
+     "AId",
+     "AIp",
+     "AIv",
+     "ANcr1",
+     "ANcr2",
+     "AOB",
+     "AON",
+     "AP",
+     "APN",
+     "APr",
+     "AT",
+     "AUDpo",
+     "AUDv",
+     "AV",
+     "BMA",
+     "CA1",
+     "CA2",
+     "CA3",
+     "CLI",
+     "COAa",
+     "COAp",
+     "CP",
+     "CU",
+     "CUL4 5",
+     "CUN",
+     "DCO",
+     "DEC",
+     "DMX",
+     "DR",
+     "DTN",
+     "ECT",
+     "ECU",
+     "ENTm",
+     "EPv",
+     "EW",
+     "FC",
+     "FL",
+     "FN",
+     "FRP",
+     "FS",
+     "GPe",
+     "GPi",
+     "GRN",
+     "GU",
+     "HATA",
+     "I5",
+     "IA",
+     "IAD",
+     "IAM",
+     "ICB",
+     "IF",
+     "IG",
+     "III",
+     "ILA",
+     "IMD",
+     "IO",
+     "IP",
+     "IPN",
+     "ISN",
+     "IntG",
+     "LA",
+     "LC",
+     "LD",
+     "LDT",
+     "LGd",
+     "LGv",
+     "LHA",
+     "LIN",
+     "LPO",
+     "LSc",
+     "LSr",
+     "MARN",
+     "MD",
+     "MDRN",
+     "MEA",
+     "MG",
+     "MH",
+     "MM",
+     "MOs",
+     "MPN",
+     "MPO",
+     "MPT",
+     "MRN",
+     "MT",
+     "NB",
+     "NDB",
+     "NI",
+     "NOD",
+     "NOT",
+     "OT",
+     "P5",
+     "PA",
+     "PAA",
+     "PARN",
+     "PAS",
+     "PBG",
+     "PC5",
+     "PCG",
+     "PDTg",
+     "PERI",
+     "PF",
+     "PG",
+     "PH",
+     "PIL",
+     "PIR",
+     "PMd",
+     "PMv",
+     "PO",
+     "POL",
+     "POST",
+     "PPT",
+     "PR",
+     "PRM",
+     "PRP",
+     "PS",
+     "PSTN",
+     "PVHd",
+     "PVT",
+     "PYR",
+     "Pa4",
+     "PeF",
+     "PoT",
+     "RH",
+     "RL",
+     "RO",
+     "RPF",
+     "RR",
+     "RSPd",
+     "RSPv",
+     "RT",
+     "SCm",
+     "SFO",
+     "SGN",
+     "SH",
+     "SNc",
+     "SOC",
+     "SPA",
+     "SPF",
+     "SPIV",
+     "SPVC",
+     "SSp-bfd",
+     "SSp-ll",
+     "SSp-n",
+     "SSp-ul",
+     "SSs",
+     "STN",
+     "SUM",
+     "SUT",
+     "SUV",
+     "SubG",
+     "TEa",
+     "TRN",
+     "TRS",
+     "TTv",
+     "TU",
+     "UVU",
+     "V",
+     "VAL",
+     "VCO",
+     "VII",
+     "VISC",
+     "VISa",
+     "VISal",
+     "VISp",
+     "VISpl",
+     "VISrl",
+     "VLPO",
+     "VMH",
+     "VPL",
+     "VPLpc",
+     "VPM",
+     "VPMpc",
+     "VTN",
+     "VeCB",
+     "XII",
+     "x"
+    ]
+   },
+   "counts": {
+    "train": {
+     "units": 183444,
+     "targets": 9298
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 9098,
+     "targets": 9098
+    },
+    "drop": {
+     "units": 425350,
+     "targets": 37609
+    }
+   },
+   "pct_targets_held_out": 84.46,
+   "test_nn_um": {
+    "median": 649.3,
+    "p10": 285.7,
+    "p90": 1231.9
+   },
+   "checks": {
+    "test_regions_absent_from_train_and_val": true,
+    "dropped_regions_absent": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "region_kfold_breadth/fold1_keep50",
+   "regime": "region_kfold_breadth",
+   "path": "region_kfold_breadth/fold1_keep50.parquet",
+   "description": "Region k-fold 1 with training restricted to 50% of training regions (nested, Cosmos-stratified); test and validation sets identical to region_kfold/fold1.",
+   "params": {
+    "fold": 1,
+    "keep_pct": 50,
+    "n_train_regions_kept": 123,
+    "n_train_regions_total": 244,
+    "dropped_regions": [
+     "ACAv",
+     "AD",
+     "AHN",
+     "AId",
+     "AIp",
+     "AIv",
+     "ANcr1",
+     "ANcr2",
+     "AON",
+     "APN",
+     "APr",
+     "AUDpo",
+     "AUDv",
+     "AV",
+     "BMA",
+     "CA1",
+     "CA3",
+     "CLI",
+     "COAa",
+     "CP",
+     "CUL4 5",
+     "CUN",
+     "DCO",
+     "DMX",
+     "DTN",
+     "ENTm",
+     "EPv",
+     "EW",
+     "FC",
+     "FL",
+     "FN",
+     "FRP",
+     "FS",
+     "GPe",
+     "GPi",
+     "GRN",
+     "GU",
+     "I5",
+     "IA",
+     "IAD",
+     "ICB",
+     "IF",
+     "III",
+     "IMD",
+     "ISN",
+     "IntG",
+     "LA",
+     "LC",
+     "LDT",
+     "LGd",
+     "LPO",
+     "LSc",
+     "MARN",
+     "MD",
+     "MEA",
+     "MG",
+     "MH",
+     "MM",
+     "MOs",
+     "MPN",
+     "MPO",
+     "MPT",
+     "MT",
+     "NB",
+     "NDB",
+     "NOT",
+     "P5",
+     "PAA",
+     "PARN",
+     "PAS",
+     "PC5",
+     "PCG",
+     "PDTg",
+     "PF",
+     "PG",
+     "PH",
+     "PIR",
+     "PMv",
+     "PO",
+     "POL",
+     "POST",
+     "PR",
+     "PRM",
+     "PRP",
+     "PVHd",
+     "PVT",
+     "PYR",
+     "Pa4",
+     "PeF",
+     "RH",
+     "RL",
+     "RO",
+     "RR",
+     "RT",
+     "SFO",
+     "SNc",
+     "SOC",
+     "SPF",
+     "SPVC",
+     "SSp-bfd",
+     "SSp-ll",
+     "SSp-n",
+     "SSp-ul",
+     "TEa",
+     "TTv",
+     "TU",
+     "V",
+     "VAL",
+     "VCO",
+     "VII",
+     "VISC",
+     "VISa",
+     "VISp",
+     "VISpl",
+     "VLPO",
+     "VMH",
+     "VPM",
+     "VPMpc",
+     "VTN",
+     "VeCB",
+     "XII"
+    ]
+   },
+   "counts": {
+    "train": {
+     "units": 282848,
+     "targets": 21068
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 9098,
+     "targets": 9098
+    },
+    "drop": {
+     "units": 325946,
+     "targets": 25839
+    }
+   },
+   "pct_targets_held_out": 64.8,
+   "test_nn_um": {
+    "median": 391.7,
+    "p10": 125.6,
+    "p90": 987.2
+   },
+   "checks": {
+    "test_regions_absent_from_train_and_val": true,
+    "dropped_regions_absent": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "region_kfold_breadth/fold1_keep75",
+   "regime": "region_kfold_breadth",
+   "path": "region_kfold_breadth/fold1_keep75.parquet",
+   "description": "Region k-fold 1 with training restricted to 75% of training regions (nested, Cosmos-stratified); test and validation sets identical to region_kfold/fold1.",
+   "params": {
+    "fold": 1,
+    "keep_pct": 75,
+    "n_train_regions_kept": 186,
+    "n_train_regions_total": 244,
+    "dropped_regions": [
+     "AIv",
+     "APN",
+     "AUDpo",
+     "CA3",
+     "COAa",
+     "CP",
+     "CUL4 5",
+     "DMX",
+     "EW",
+     "FC",
+     "FN",
+     "GPi",
+     "GRN",
+     "GU",
+     "I5",
+     "IF",
+     "III",
+     "IMD",
+     "IntG",
+     "LA",
+     "LGd",
+     "MARN",
+     "MEA",
+     "MG",
+     "MM",
+     "MOs",
+     "MPN",
+     "MT",
+     "NB",
+     "NDB",
+     "P5",
+     "PARN",
+     "PCG",
+     "PF",
+     "PO",
+     "POL",
+     "POST",
+     "PRM",
+     "PRP",
+     "Pa4",
+     "RO",
+     "RT",
+     "SFO",
+     "SPF",
+     "SPVC",
+     "SSp-ll",
+     "SSp-n",
+     "SSp-ul",
+     "TEa",
+     "TTv",
+     "TU",
+     "VII",
+     "VISp",
+     "VLPO",
+     "VMH",
+     "VPM",
+     "VeCB",
+     "XII"
+    ]
+   },
+   "counts": {
+    "train": {
+     "units": 369722,
+     "targets": 30876
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 9098,
+     "targets": 9098
+    },
+    "drop": {
+     "units": 239072,
+     "targets": 16031
+    }
+   },
+   "pct_targets_held_out": 48.41,
+   "test_nn_um": {
+    "median": 321.7,
+    "p10": 112.1,
+    "p90": 715.7
+   },
+   "checks": {
+    "test_regions_absent_from_train_and_val": true,
+    "dropped_regions_absent": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "region_kfold_breadth/fold2_keep25",
+   "regime": "region_kfold_breadth",
+   "path": "region_kfold_breadth/fold2_keep25.parquet",
+   "description": "Region k-fold 2 with training restricted to 25% of training regions (nested, Cosmos-stratified); test and validation sets identical to region_kfold/fold2.",
+   "params": {
+    "fold": 2,
+    "keep_pct": 25,
+    "n_train_regions_kept": 65,
+    "n_train_regions_total": 241,
+    "dropped_regions": [
+     "AAA",
+     "AD",
+     "AHN",
+     "AId",
+     "AIv",
+     "AM",
+     "AMB",
+     "ANcr1",
+     "ANcr2",
+     "AOB",
+     "AON",
+     "AP",
+     "APr",
+     "AT",
+     "AUDv",
+     "AV",
+     "AVP",
+     "BLA",
+     "BMA",
+     "CA2",
+     "CEA",
+     "CL",
+     "CLI",
+     "CM",
+     "COAa",
+     "COAp",
+     "CP",
+     "DCO",
+     "DEC",
+     "DG",
+     "DMX",
+     "DN",
+     "DT",
+     "DTN",
+     "ECU",
+     "ENTl",
+     "EPd",
+     "EW",
+     "FC",
+     "FL",
+     "FOTU",
+     "FRP",
+     "GPe",
+     "GPi",
+     "GR",
+     "GU",
+     "HATA",
+     "IA",
+     "IC",
+     "ICB",
+     "IG",
+     "IGL",
+     "III",
+     "IO",
+     "IP",
+     "IRN",
+     "IntG",
+     "LA",
+     "LAV",
+     "LC",
+     "LD",
+     "LDT",
+     "LH",
+     "LING",
+     "LM",
+     "LP",
+     "LPO",
+     "LRN",
+     "LSr",
+     "LSv",
+     "MA3",
+     "MARN",
+     "MD",
+     "MDRN",
+     "MEPO",
+     "MH",
+     "MM",
+     "MOB",
+     "MOp",
+     "MPN",
+     "MPT",
+     "MT",
+     "MV",
+     "NDB",
+     "NI",
+     "NOD",
+     "NPC",
+     "OP",
+     "ORBl",
+     "ORBm",
+     "OT",
+     "P5",
+     "PAG",
+     "PAR",
+     "PARN",
+     "PB",
+     "PBG",
+     "PC5",
+     "PCG",
+     "PCN",
+     "PERI",
+     "PF",
+     "PG",
+     "PGRN",
+     "PH",
+     "PIL",
+     "PL",
+     "PMd",
+     "PO",
+     "PP",
+     "PPN",
+     "PPT",
+     "PR",
+     "PRNr",
+     "PRP",
+     "PS",
+     "PSV",
+     "PT",
+     "PVH",
+     "PVHd",
+     "PVT",
+     "PVp",
+     "Pa4",
+     "Pa5",
+     "PoT",
+     "ProS",
+     "RE",
+     "RH",
+     "RO",
+     "RPF",
+     "RR",
+     "RSPagl",
+     "RSPd",
+     "RT",
+     "SCm",
+     "SCs",
+     "SF",
+     "SH",
+     "SNc",
+     "SNr",
+     "SOC",
+     "SPA",
+     "SPVC",
+     "SSp-bfd",
+     "SSp-n",
+     "SSp-ul",
+     "SSs",
+     "STN",
+     "SUM",
+     "SUT",
+     "SUV",
+     "TEa",
+     "TTd",
+     "TTv",
+     "TU",
+     "V",
+     "VCO",
+     "VISC",
+     "VISa",
+     "VISam",
+     "VISli",
+     "VISp",
+     "VISpl",
+     "VISpm",
+     "VISpor",
+     "VISrl",
+     "VLPO",
+     "VM",
+     "VMH",
+     "VPL",
+     "VPMpc",
+     "VTA",
+     "VTN",
+     "VeCB",
+     "ZI",
+     "y"
+    ]
+   },
+   "counts": {
+    "train": {
+     "units": 213031,
+     "targets": 11702
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 10811,
+     "targets": 10811
+    },
+    "drop": {
+     "units": 394050,
+     "targets": 33492
+    }
+   },
+   "pct_targets_held_out": 80.45,
+   "test_nn_um": {
+    "median": 484.2,
+    "p10": 184.5,
+    "p90": 1118.9
+   },
+   "checks": {
+    "test_regions_absent_from_train_and_val": true,
+    "dropped_regions_absent": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "region_kfold_breadth/fold2_keep50",
+   "regime": "region_kfold_breadth",
+   "path": "region_kfold_breadth/fold2_keep50.parquet",
+   "description": "Region k-fold 2 with training restricted to 50% of training regions (nested, Cosmos-stratified); test and validation sets identical to region_kfold/fold2.",
+   "params": {
+    "fold": 2,
+    "keep_pct": 50,
+    "n_train_regions_kept": 122,
+    "n_train_regions_total": 241,
+    "dropped_regions": [
+     "AAA",
+     "AIv",
+     "AM",
+     "AMB",
+     "ANcr1",
+     "ANcr2",
+     "AT",
+     "AUDv",
+     "AVP",
+     "BMA",
+     "CEA",
+     "CL",
+     "CLI",
+     "COAa",
+     "COAp",
+     "DCO",
+     "DEC",
+     "DG",
+     "DMX",
+     "ECU",
+     "EPd",
+     "EW",
+     "FC",
+     "FOTU",
+     "FRP",
+     "GPe",
+     "GPi",
+     "GR",
+     "HATA",
+     "IC",
+     "ICB",
+     "IG",
+     "IGL",
+     "III",
+     "IO",
+     "IRN",
+     "IntG",
+     "LA",
+     "LAV",
+     "LDT",
+     "LH",
+     "LING",
+     "LM",
+     "LPO",
+     "LSr",
+     "LSv",
+     "MARN",
+     "MD",
+     "MDRN",
+     "MEPO",
+     "MM",
+     "MOB",
+     "MOp",
+     "MPN",
+     "MPT",
+     "MV",
+     "NDB",
+     "NI",
+     "NOD",
+     "NPC",
+     "OP",
+     "ORBl",
+     "OT",
+     "P5",
+     "PAG",
+     "PAR",
+     "PARN",
+     "PB",
+     "PCN",
+     "PERI",
+     "PF",
+     "PG",
+     "PGRN",
+     "PH",
+     "PIL",
+     "PL",
+     "PO",
+     "PP",
+     "PPN",
+     "PPT",
+     "PR",
+     "PRP",
+     "PT",
+     "PVH",
+     "PVHd",
+     "PVp",
+     "Pa4",
+     "PoT",
+     "ProS",
+     "RE",
+     "RH",
+     "RPF",
+     "RSPagl",
+     "SCs",
+     "SNc",
+     "SOC",
+     "SPA",
+     "SPVC",
+     "SSp-n",
+     "SSp-ul",
+     "SSs",
+     "STN",
+     "SUV",
+     "TEa",
+     "TTd",
+     "TTv",
+     "V",
+     "VISa",
+     "VISam",
+     "VISpl",
+     "VISpm",
+     "VISrl",
+     "VM",
+     "VMH",
+     "VPMpc",
+     "VTA",
+     "VeCB",
+     "ZI",
+     "y"
+    ]
+   },
+   "counts": {
+    "train": {
+     "units": 325807,
+     "targets": 24923
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 10811,
+     "targets": 10811
+    },
+    "drop": {
+     "units": 281274,
+     "targets": 20271
+    }
+   },
+   "pct_targets_held_out": 58.35,
+   "test_nn_um": {
+    "median": 361.3,
+    "p10": 136.5,
+    "p90": 804.1
+   },
+   "checks": {
+    "test_regions_absent_from_train_and_val": true,
+    "dropped_regions_absent": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "region_kfold_breadth/fold2_keep75",
+   "regime": "region_kfold_breadth",
+   "path": "region_kfold_breadth/fold2_keep75.parquet",
+   "description": "Region k-fold 2 with training restricted to 75% of training regions (nested, Cosmos-stratified); test and validation sets identical to region_kfold/fold2.",
+   "params": {
+    "fold": 2,
+    "keep_pct": 75,
+    "n_train_regions_kept": 185,
+    "n_train_regions_total": 241,
+    "dropped_regions": [
+     "AAA",
+     "AM",
+     "ANcr1",
+     "BMA",
+     "CLI",
+     "DCO",
+     "DEC",
+     "DMX",
+     "ECU",
+     "EW",
+     "HATA",
+     "ICB",
+     "IG",
+     "IGL",
+     "IRN",
+     "LAV",
+     "LH",
+     "LM",
+     "LSr",
+     "LSv",
+     "MD",
+     "MOB",
+     "MPN",
+     "MPT",
+     "NI",
+     "OT",
+     "P5",
+     "PARN",
+     "PB",
+     "PCN",
+     "PERI",
+     "PGRN",
+     "PH",
+     "PL",
+     "PO",
+     "PPN",
+     "PRP",
+     "PT",
+     "PVHd",
+     "PVp",
+     "Pa4",
+     "ProS",
+     "RH",
+     "RPF",
+     "RSPagl",
+     "SNc",
+     "SPA",
+     "SSp-ul",
+     "SSs",
+     "TEa",
+     "TTd",
+     "VISa",
+     "VISpl",
+     "VMH",
+     "VTA",
+     "VeCB"
+    ]
+   },
+   "counts": {
+    "train": {
+     "units": 420463,
+     "targets": 34210
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 10811,
+     "targets": 10811
+    },
+    "drop": {
+     "units": 186618,
+     "targets": 10984
+    }
+   },
+   "pct_targets_held_out": 42.84,
+   "test_nn_um": {
+    "median": 293.9,
+    "p10": 108.7,
+    "p90": 594.8
+   },
+   "checks": {
+    "test_regions_absent_from_train_and_val": true,
+    "dropped_regions_absent": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "region_kfold_breadth/fold3_keep25",
+   "regime": "region_kfold_breadth",
+   "path": "region_kfold_breadth/fold3_keep25.parquet",
+   "description": "Region k-fold 3 with training restricted to 25% of training regions (nested, Cosmos-stratified); test and validation sets identical to region_kfold/fold3.",
+   "params": {
+    "fold": 3,
+    "keep_pct": 25,
+    "n_train_regions_kept": 65,
+    "n_train_regions_total": 244,
+    "dropped_regions": [
+     "ACAd",
+     "ACAv",
+     "AD",
+     "ADP",
+     "AHN",
+     "AMB",
+     "ANcr1",
+     "ANcr2",
+     "AOB",
+     "AP",
+     "APN",
+     "AT",
+     "AUDd",
+     "AUDpo",
+     "AV",
+     "AVP",
+     "BMA",
+     "CA1",
+     "CEA",
+     "CLA",
+     "CLI",
+     "CM",
+     "COAp",
+     "CU",
+     "CUL4 5",
+     "CUN",
+     "DEC",
+     "DG",
+     "DP",
+     "DR",
+     "DT",
+     "DTN",
+     "ECT",
+     "ENTl",
+     "ENTm",
+     "EPd",
+     "EPv",
+     "FL",
+     "FOTU",
+     "GPe",
+     "GPi",
+     "GR",
+     "GU",
+     "HATA",
+     "I5",
+     "IA",
+     "IAD",
+     "IAM",
+     "IC",
+     "ICB",
+     "IF",
+     "IG",
+     "IGL",
+     "III",
+     "ILA",
+     "IMD",
+     "IO",
+     "IPN",
+     "IRN",
+     "ISN",
+     "IntG",
+     "LA",
+     "LAV",
+     "LC",
+     "LD",
+     "LDT",
+     "LGd",
+     "LH",
+     "LHA",
+     "LIN",
+     "LING",
+     "LM",
+     "LP",
+     "LSc",
+     "LSv",
+     "MA",
+     "MA3",
+     "MEA",
+     "MEPO",
+     "MG",
+     "MM",
+     "MOB",
+     "MOp",
+     "MOs",
+     "MPO",
+     "MPT",
+     "MT",
+     "MV",
+     "NDB",
+     "NI",
+     "NOT",
+     "NPC",
+     "NTS",
+     "OP",
+     "ORBl",
+     "ORBm",
+     "OT",
+     "P5",
+     "PAG",
+     "PAR",
+     "PAS",
+     "PB",
+     "PBG",
+     "PC5",
+     "PCG",
+     "PCN",
+     "PERI",
+     "PFL",
+     "PG",
+     "PH",
+     "PIL",
+     "PIR",
+     "PMd",
+     "PMv",
+     "PO",
+     "POST",
+     "PP",
+     "PR",
+     "PRNr",
+     "PRP",
+     "PSTN",
+     "PSV",
+     "PT",
+     "PVHd",
+     "PVT",
+     "PVp",
+     "PYR",
+     "Pa5",
+     "RH",
+     "RM",
+     "RO",
+     "RPF",
+     "RSPagl",
+     "RSPv",
+     "SAG",
+     "SCs",
+     "SF",
+     "SGN",
+     "SH",
+     "SI",
+     "SIM",
+     "SNc",
+     "SNr",
+     "SOC",
+     "SPA",
+     "SPF",
+     "SPIV",
+     "SPVC",
+     "SSp-bfd",
+     "SSp-ll",
+     "SSp-n",
+     "SSp-un",
+     "SSs",
+     "STN",
+     "SUB",
+     "SUM",
+     "SUT",
+     "SUV",
+     "TEa",
+     "TR",
+     "TRN",
+     "TRS",
+     "TTd",
+     "TU",
+     "UVU",
+     "V",
+     "VAL",
+     "VISam",
+     "VISli",
+     "VISp",
+     "VISpl",
+     "VISrl",
+     "VLPO",
+     "VM",
+     "VMH",
+     "VPM",
+     "VTN",
+     "XII",
+     "ZI"
+    ]
+   },
+   "counts": {
+    "train": {
+     "units": 176112,
+     "targets": 9062
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 11518,
+     "targets": 11518
+    },
+    "drop": {
+     "units": 430262,
+     "targets": 35425
+    }
+   },
+   "pct_targets_held_out": 84.86,
+   "test_nn_um": {
+    "median": 520.4,
+    "p10": 235.8,
+    "p90": 997.4
+   },
+   "checks": {
+    "test_regions_absent_from_train_and_val": true,
+    "dropped_regions_absent": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "region_kfold_breadth/fold3_keep50",
+   "regime": "region_kfold_breadth",
+   "path": "region_kfold_breadth/fold3_keep50.parquet",
+   "description": "Region k-fold 3 with training restricted to 50% of training regions (nested, Cosmos-stratified); test and validation sets identical to region_kfold/fold3.",
+   "params": {
+    "fold": 3,
+    "keep_pct": 50,
+    "n_train_regions_kept": 125,
+    "n_train_regions_total": 244,
+    "dropped_regions": [
+     "ACAv",
+     "AD",
+     "ADP",
+     "AMB",
+     "ANcr1",
+     "ANcr2",
+     "AT",
+     "AUDpo",
+     "AVP",
+     "BMA",
+     "CEA",
+     "CLA",
+     "CLI",
+     "CM",
+     "COAp",
+     "CU",
+     "CUN",
+     "DEC",
+     "DG",
+     "DT",
+     "ENTm",
+     "EPd",
+     "FL",
+     "FOTU",
+     "GR",
+     "GU",
+     "IAM",
+     "IC",
+     "ICB",
+     "IF",
+     "IG",
+     "IGL",
+     "III",
+     "ILA",
+     "IMD",
+     "IO",
+     "IRN",
+     "IntG",
+     "LAV",
+     "LC",
+     "LD",
+     "LDT",
+     "LGd",
+     "LHA",
+     "LIN",
+     "LING",
+     "LSv",
+     "MA",
+     "MA3",
+     "MEA",
+     "MG",
+     "MM",
+     "MOB",
+     "MOp",
+     "MOs",
+     "MPO",
+     "MT",
+     "MV",
+     "NDB",
+     "NI",
+     "NOT",
+     "NPC",
+     "OT",
+     "PAG",
+     "PAR",
+     "PAS",
+     "PB",
+     "PC5",
+     "PCG",
+     "PERI",
+     "PG",
+     "PH",
+     "PIR",
+     "PMd",
+     "PO",
+     "POST",
+     "PP",
+     "PR",
+     "PRP",
+     "PSTN",
+     "PT",
+     "PVp",
+     "RH",
+     "RM",
+     "RSPagl",
+     "RSPv",
+     "SAG",
+     "SCs",
+     "SF",
+     "SH",
+     "SI",
+     "SNc",
+     "SOC",
+     "SPF",
+     "SPIV",
+     "SPVC",
+     "SSp-bfd",
+     "SSp-un",
+     "SSs",
+     "SUB",
+     "SUV",
+     "TEa",
+     "TR",
+     "TTd",
+     "TU",
+     "UVU",
+     "V",
+     "VAL",
+     "VISam",
+     "VISli",
+     "VISp",
+     "VISrl",
+     "VLPO",
+     "VM",
+     "VMH",
+     "VPM",
+     "VTN",
+     "XII",
+     "ZI"
+    ]
+   },
+   "counts": {
+    "train": {
+     "units": 284004,
+     "targets": 21199
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 11518,
+     "targets": 11518
+    },
+    "drop": {
+     "units": 322370,
+     "targets": 23288
+    }
+   },
+   "pct_targets_held_out": 64.58,
+   "test_nn_um": {
+    "median": 405.0,
+    "p10": 155.9,
+    "p90": 766.7
+   },
+   "checks": {
+    "test_regions_absent_from_train_and_val": true,
+    "dropped_regions_absent": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "region_kfold_breadth/fold3_keep75",
+   "regime": "region_kfold_breadth",
+   "path": "region_kfold_breadth/fold3_keep75.parquet",
+   "description": "Region k-fold 3 with training restricted to 75% of training regions (nested, Cosmos-stratified); test and validation sets identical to region_kfold/fold3.",
+   "params": {
+    "fold": 3,
+    "keep_pct": 75,
+    "n_train_regions_kept": 188,
+    "n_train_regions_total": 244,
+    "dropped_regions": [
+     "AD",
+     "ANcr1",
+     "AVP",
+     "CLA",
+     "DEC",
+     "DT",
+     "GR",
+     "IAM",
+     "IC",
+     "IG",
+     "III",
+     "ILA",
+     "IntG",
+     "LAV",
+     "LC",
+     "LD",
+     "LDT",
+     "LGd",
+     "LHA",
+     "LIN",
+     "LING",
+     "MA3",
+     "MG",
+     "MOB",
+     "MOp",
+     "MOs",
+     "MPO",
+     "MV",
+     "NDB",
+     "NI",
+     "NOT",
+     "PB",
+     "PC5",
+     "PMd",
+     "POST",
+     "PP",
+     "PRP",
+     "PSTN",
+     "RH",
+     "RSPv",
+     "SAG",
+     "SCs",
+     "SF",
+     "SH",
+     "SI",
+     "SNc",
+     "SOC",
+     "SPIV",
+     "SSp-bfd",
+     "SSs",
+     "SUB",
+     "TTd",
+     "VAL",
+     "VISam",
+     "VISp",
+     "VMH"
+    ]
+   },
+   "counts": {
+    "train": {
+     "units": 386041,
+     "targets": 32672
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 11518,
+     "targets": 11518
+    },
+    "drop": {
+     "units": 220333,
+     "targets": 11815
+    }
+   },
+   "pct_targets_held_out": 45.41,
+   "test_nn_um": {
+    "median": 319.5,
+    "p10": 112.2,
+    "p90": 627.4
+   },
+   "checks": {
+    "test_regions_absent_from_train_and_val": true,
+    "dropped_regions_absent": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "region_kfold_breadth/fold4_keep25",
+   "regime": "region_kfold_breadth",
+   "path": "region_kfold_breadth/fold4_keep25.parquet",
+   "description": "Region k-fold 4 with training restricted to 25% of training regions (nested, Cosmos-stratified); test and validation sets identical to region_kfold/fold4.",
+   "params": {
+    "fold": 4,
+    "keep_pct": 25,
+    "n_train_regions_kept": 64,
+    "n_train_regions_total": 243,
+    "dropped_regions": [
+     "AAA",
+     "ACAd",
+     "ACAv",
+     "AD",
+     "ADP",
+     "AIv",
+     "AM",
+     "AMB",
+     "AOB",
+     "AON",
+     "AP",
+     "APr",
+     "AUDd",
+     "AUDv",
+     "AVP",
+     "BLA",
+     "BMA",
+     "BST",
+     "CA3",
+     "CEA",
+     "CENT2",
+     "CL",
+     "CLA",
+     "CM",
+     "COAp",
+     "CP",
+     "CUL4 5",
+     "CUN",
+     "DG",
+     "DMH",
+     "DMX",
+     "DN",
+     "DR",
+     "DT",
+     "DTN",
+     "ECT",
+     "ECU",
+     "FC",
+     "FL",
+     "FN",
+     "FS",
+     "GPe",
+     "GPi",
+     "GRN",
+     "GU",
+     "HATA",
+     "I5",
+     "IA",
+     "IAM",
+     "IC",
+     "ICB",
+     "IG",
+     "IGL",
+     "ILA",
+     "IMD",
+     "IO",
+     "IPN",
+     "IRN",
+     "ISN",
+     "LDT",
+     "LH",
+     "LIN",
+     "LING",
+     "LM",
+     "MA",
+     "MA3",
+     "MARN",
+     "MD",
+     "MEA",
+     "MM",
+     "MOB",
+     "MOp",
+     "MOs",
+     "MPN",
+     "MPT",
+     "MRN",
+     "MS",
+     "MT",
+     "MV",
+     "NB",
+     "NI",
+     "NOT",
+     "NPC",
+     "ORBl",
+     "ORBm",
+     "OT",
+     "P5",
+     "PA",
+     "PAR",
+     "PARN",
+     "PAS",
+     "PBG",
+     "PC5",
+     "PCG",
+     "PCN",
+     "PDTg",
+     "PERI",
+     "PFL",
+     "PG",
+     "PGRN",
+     "PH",
+     "PIL",
+     "PIR",
+     "PMd",
+     "PMv",
+     "PO",
+     "POL",
+     "POST",
+     "PP",
+     "PPT",
+     "PR",
+     "PRM",
+     "PRNc",
+     "PS",
+     "PSTN",
+     "PT",
+     "PVH",
+     "PVHd",
+     "PVT",
+     "PVp",
+     "PYR",
+     "Pa4",
+     "Pa5",
+     "PeF",
+     "RE",
+     "RH",
+     "RL",
+     "RM",
+     "RO",
+     "RPF",
+     "RR",
+     "RSPagl",
+     "RSPd",
+     "RT",
+     "SAG",
+     "SCm",
+     "SCs",
+     "SFO",
+     "SGN",
+     "SI",
+     "SIM",
+     "SNc",
+     "SOC",
+     "SPA",
+     "SPF",
+     "SPIV",
+     "SPVC",
+     "SPVO",
+     "SSp-ll",
+     "SSp-m",
+     "SSp-n",
+     "SSp-ul",
+     "SSp-un",
+     "STN",
+     "SUB",
+     "SUM",
+     "SUT",
+     "SubG",
+     "TR",
+     "TRS",
+     "TTv",
+     "TU",
+     "VCO",
+     "VII",
+     "VISC",
+     "VISal",
+     "VISli",
+     "VISpl",
+     "VISpor",
+     "VISrl",
+     "VMH",
+     "VPL",
+     "VPM",
+     "VTA",
+     "VTN",
+     "VeCB",
+     "Xi",
+     "x",
+     "y"
+    ]
+   },
+   "counts": {
+    "train": {
+     "units": 209869,
+     "targets": 12626
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 9990,
+     "targets": 9990
+    },
+    "drop": {
+     "units": 398033,
+     "targets": 33389
+    }
+   },
+   "pct_targets_held_out": 78.9,
+   "test_nn_um": {
+    "median": 373.4,
+    "p10": 140.5,
+    "p90": 1005.0
+   },
+   "checks": {
+    "test_regions_absent_from_train_and_val": true,
+    "dropped_regions_absent": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "region_kfold_breadth/fold4_keep50",
+   "regime": "region_kfold_breadth",
+   "path": "region_kfold_breadth/fold4_keep50.parquet",
+   "description": "Region k-fold 4 with training restricted to 50% of training regions (nested, Cosmos-stratified); test and validation sets identical to region_kfold/fold4.",
+   "params": {
+    "fold": 4,
+    "keep_pct": 50,
+    "n_train_regions_kept": 124,
+    "n_train_regions_total": 243,
+    "dropped_regions": [
+     "AIv",
+     "AM",
+     "AMB",
+     "AON",
+     "AP",
+     "APr",
+     "AUDd",
+     "AUDv",
+     "BLA",
+     "BST",
+     "CEA",
+     "CL",
+     "CLA",
+     "CM",
+     "COAp",
+     "CP",
+     "DG",
+     "DMH",
+     "DN",
+     "DR",
+     "DT",
+     "DTN",
+     "FC",
+     "FL",
+     "FN",
+     "FS",
+     "GPe",
+     "GPi",
+     "GU",
+     "HATA",
+     "I5",
+     "IAM",
+     "ICB",
+     "IG",
+     "IGL",
+     "ILA",
+     "IMD",
+     "IPN",
+     "IRN",
+     "LDT",
+     "LH",
+     "LIN",
+     "LM",
+     "MA",
+     "MEA",
+     "MOB",
+     "MOp",
+     "MOs",
+     "MPN",
+     "MPT",
+     "MV",
+     "NB",
+     "NI",
+     "NOT",
+     "ORBm",
+     "OT",
+     "P5",
+     "PA",
+     "PBG",
+     "PC5",
+     "PDTg",
+     "PERI",
+     "PFL",
+     "PGRN",
+     "PH",
+     "PMv",
+     "PO",
+     "PP",
+     "PPT",
+     "PR",
+     "PRNc",
+     "PS",
+     "PVH",
+     "PVHd",
+     "PVT",
+     "PVp",
+     "PYR",
+     "Pa4",
+     "Pa5",
+     "PeF",
+     "RM",
+     "RO",
+     "RPF",
+     "RR",
+     "RT",
+     "SAG",
+     "SCm",
+     "SGN",
+     "SIM",
+     "SNc",
+     "SOC",
+     "SPA",
+     "SPVC",
+     "SPVO",
+     "SSp-ll",
+     "SSp-m",
+     "SSp-ul",
+     "STN",
+     "SUB",
+     "SUM",
+     "SubG",
+     "TR",
+     "TTv",
+     "TU",
+     "VCO",
+     "VII",
+     "VISC",
+     "VISal",
+     "VISli",
+     "VISpl",
+     "VISrl",
+     "VPL",
+     "VPM",
+     "VTA",
+     "VTN",
+     "VeCB",
+     "Xi",
+     "x",
+     "y"
+    ]
+   },
+   "counts": {
+    "train": {
+     "units": 319896,
+     "targets": 24313
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 9990,
+     "targets": 9990
+    },
+    "drop": {
+     "units": 288006,
+     "targets": 21702
+    }
+   },
+   "pct_targets_held_out": 59.37,
+   "test_nn_um": {
+    "median": 295.5,
+    "p10": 101.2,
+    "p90": 714.8
+   },
+   "checks": {
+    "test_regions_absent_from_train_and_val": true,
+    "dropped_regions_absent": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "region_kfold_breadth/fold4_keep75",
+   "regime": "region_kfold_breadth",
+   "path": "region_kfold_breadth/fold4_keep75.parquet",
+   "description": "Region k-fold 4 with training restricted to 75% of training regions (nested, Cosmos-stratified); test and validation sets identical to region_kfold/fold4.",
+   "params": {
+    "fold": 4,
+    "keep_pct": 75,
+    "n_train_regions_kept": 187,
+    "n_train_regions_total": 243,
+    "dropped_regions": [
+     "AIv",
+     "AM",
+     "AMB",
+     "AON",
+     "APr",
+     "BLA",
+     "CEA",
+     "CM",
+     "DN",
+     "DR",
+     "DTN",
+     "FC",
+     "FL",
+     "FS",
+     "GPe",
+     "GU",
+     "ICB",
+     "IG",
+     "IMD",
+     "IPN",
+     "LH",
+     "LIN",
+     "LM",
+     "MEA",
+     "MOs",
+     "MV",
+     "NB",
+     "P5",
+     "PC5",
+     "PDTg",
+     "PMv",
+     "PP",
+     "PPT",
+     "PS",
+     "PVT",
+     "PYR",
+     "Pa4",
+     "PeF",
+     "RM",
+     "RO",
+     "RR",
+     "SGN",
+     "SPVO",
+     "SSp-ll",
+     "SSp-m",
+     "STN",
+     "SubG",
+     "TTv",
+     "TU",
+     "VISC",
+     "VISal",
+     "VISli",
+     "VPM",
+     "VTA",
+     "VTN",
+     "x"
+    ]
+   },
+   "counts": {
+    "train": {
+     "units": 456170,
+     "targets": 39480
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 9990,
+     "targets": 9990
+    },
+    "drop": {
+     "units": 151732,
+     "targets": 6535
+    }
+   },
+   "pct_targets_held_out": 34.03,
+   "test_nn_um": {
+    "median": 255.7,
+    "p10": 84.2,
+    "p90": 592.6
+   },
+   "checks": {
+    "test_regions_absent_from_train_and_val": true,
+    "dropped_regions_absent": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "leave_cosmos_out/CB",
+   "regime": "leave_cosmos_out",
+   "path": "leave_cosmos_out/CB.parquet",
+   "description": "Stress test: every unit in Cosmos division CB held out.",
+   "params": {
+    "division": "CB",
+    "val_regions": [
+     "ACB",
+     "CS",
+     "Eth",
+     "ORBvl",
+     "PRE",
+     "RN",
+     "SMT",
+     "SPVI",
+     "SSp-tr",
+     "VISl"
+    ]
+   },
+   "counts": {
+    "train": {
+     "units": 544511,
+     "targets": 50170
+    },
+    "val": {
+     "units": 2938,
+     "targets": 2938
+    },
+    "test": {
+     "units": 6738,
+     "targets": 6738
+    },
+    "drop": {
+     "units": 67546,
+     "targets": 0
+    }
+   },
+   "pct_targets_held_out": 16.17,
+   "test_nn_um": {
+    "median": 714.9,
+    "p10": 299.8,
+    "p90": 1531.4
+   },
+   "checks": {
+    "division_absent_from_train_and_val": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "leave_cosmos_out/CNU",
+   "regime": "leave_cosmos_out",
+   "path": "leave_cosmos_out/CNU.parquet",
+   "description": "Stress test: every unit in Cosmos division CNU held out.",
+   "params": {
+    "division": "CNU",
+    "val_regions": [
+     "CENT3",
+     "COPY",
+     "CS",
+     "Eth",
+     "ORBvl",
+     "PRE",
+     "RN",
+     "SMT",
+     "SPVI",
+     "SSp-tr",
+     "VISl"
+    ]
+   },
+   "counts": {
+    "train": {
+     "units": 540773,
+     "targets": 50627
+    },
+    "val": {
+     "units": 3534,
+     "targets": 3534
+    },
+    "test": {
+     "units": 5685,
+     "targets": 5685
+    },
+    "drop": {
+     "units": 71741,
+     "targets": 0
+    }
+   },
+   "pct_targets_held_out": 15.4,
+   "test_nn_um": {
+    "median": 521.1,
+    "p10": 283.9,
+    "p90": 786.5
+   },
+   "checks": {
+    "division_absent_from_train_and_val": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "leave_cosmos_out/CTXsp",
+   "regime": "leave_cosmos_out",
+   "path": "leave_cosmos_out/CTXsp.parquet",
+   "description": "Stress test: every unit in Cosmos division CTXsp held out.",
+   "params": {
+    "division": "CTXsp",
+    "val_regions": [
+     "ACB",
+     "CENT3",
+     "COPY",
+     "CS",
+     "Eth",
+     "ORBvl",
+     "PRE",
+     "RN",
+     "SMT",
+     "SPVI",
+     "SSp-tr",
+     "VISl"
+    ]
+   },
+   "counts": {
+    "train": {
+     "units": 582733,
+     "targets": 55288
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 717,
+     "targets": 717
+    },
+    "drop": {
+     "units": 34442,
+     "targets": 0
+    }
+   },
+   "pct_targets_held_out": 7.62,
+   "test_nn_um": {
+    "median": 229.7,
+    "p10": 81.3,
+    "p90": 413.7
+   },
+   "checks": {
+    "division_absent_from_train_and_val": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "leave_cosmos_out/HB",
+   "regime": "leave_cosmos_out",
+   "path": "leave_cosmos_out/HB.parquet",
+   "description": "Stress test: every unit in Cosmos division HB held out.",
+   "params": {
+    "division": "HB",
+    "val_regions": [
+     "ACB",
+     "CENT3",
+     "COPY",
+     "Eth",
+     "ORBvl",
+     "PRE",
+     "RN",
+     "SMT",
+     "SSp-tr",
+     "VISl"
+    ]
+   },
+   "counts": {
+    "train": {
+     "units": 517235,
+     "targets": 49385
+    },
+    "val": {
+     "units": 3186,
+     "targets": 3186
+    },
+    "test": {
+     "units": 7275,
+     "targets": 7275
+    },
+    "drop": {
+     "units": 94037,
+     "targets": 0
+    }
+   },
+   "pct_targets_held_out": 17.48,
+   "test_nn_um": {
+    "median": 779.7,
+    "p10": 254.0,
+    "p90": 1705.2
+   },
+   "checks": {
+    "division_absent_from_train_and_val": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "leave_cosmos_out/HPF",
+   "regime": "leave_cosmos_out",
+   "path": "leave_cosmos_out/HPF.parquet",
+   "description": "Stress test: every unit in Cosmos division HPF held out.",
+   "params": {
+    "division": "HPF",
+    "val_regions": [
+     "ACB",
+     "CENT3",
+     "COPY",
+     "CS",
+     "Eth",
+     "ORBvl",
+     "RN",
+     "SMT",
+     "SPVI",
+     "SSp-tr",
+     "VISl"
+    ]
+   },
+   "counts": {
+    "train": {
+     "units": 510033,
+     "targets": 49731
+    },
+    "val": {
+     "units": 3736,
+     "targets": 3736
+    },
+    "test": {
+     "units": 6379,
+     "targets": 6379
+    },
+    "drop": {
+     "units": 101585,
+     "targets": 0
+    }
+   },
+   "pct_targets_held_out": 16.9,
+   "test_nn_um": {
+    "median": 450.3,
+    "p10": 252.2,
+    "p90": 782.0
+   },
+   "checks": {
+    "division_absent_from_train_and_val": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "leave_cosmos_out/HY",
+   "regime": "leave_cosmos_out",
+   "path": "leave_cosmos_out/HY.parquet",
+   "description": "Stress test: every unit in Cosmos division HY held out.",
+   "params": {
+    "division": "HY",
+    "val_regions": [
+     "ACB",
+     "CENT3",
+     "COPY",
+     "CS",
+     "Eth",
+     "ORBvl",
+     "PRE",
+     "RN",
+     "SMT",
+     "SPVI",
+     "SSp-tr",
+     "VISl"
+    ]
+   },
+   "counts": {
+    "train": {
+     "units": 581077,
+     "targets": 55213
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 792,
+     "targets": 792
+    },
+    "drop": {
+     "units": 36023,
+     "targets": 0
+    }
+   },
+   "pct_targets_held_out": 7.74,
+   "test_nn_um": {
+    "median": 281.3,
+    "p10": 117.9,
+    "p90": 634.4
+   },
+   "checks": {
+    "division_absent_from_train_and_val": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "leave_cosmos_out/Isocortex",
+   "regime": "leave_cosmos_out",
+   "path": "leave_cosmos_out/Isocortex.parquet",
+   "description": "Stress test: every unit in Cosmos division Isocortex held out.",
+   "params": {
+    "division": "Isocortex",
+    "val_regions": [
+     "ACB",
+     "CENT3",
+     "COPY",
+     "CS",
+     "Eth",
+     "PRE",
+     "RN",
+     "SMT",
+     "SPVI"
+    ]
+   },
+   "counts": {
+    "train": {
+     "units": 499752,
+     "targets": 45815
+    },
+    "val": {
+     "units": 2871,
+     "targets": 2871
+    },
+    "test": {
+     "units": 11160,
+     "targets": 11160
+    },
+    "drop": {
+     "units": 107950,
+     "targets": 0
+    }
+   },
+   "pct_targets_held_out": 23.45,
+   "test_nn_um": {
+    "median": 630.5,
+    "p10": 292.6,
+    "p90": 1139.6
+   },
+   "checks": {
+    "division_absent_from_train_and_val": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "leave_cosmos_out/MB",
+   "regime": "leave_cosmos_out",
+   "path": "leave_cosmos_out/MB.parquet",
+   "description": "Stress test: every unit in Cosmos division MB held out.",
+   "params": {
+    "division": "MB",
+    "val_regions": [
+     "ACB",
+     "CENT3",
+     "COPY",
+     "CS",
+     "Eth",
+     "ORBvl",
+     "PRE",
+     "SMT",
+     "SPVI",
+     "SSp-tr",
+     "VISl"
+    ]
+   },
+   "counts": {
+    "train": {
+     "units": 498611,
+     "targets": 47974
+    },
+    "val": {
+     "units": 3436,
+     "targets": 3436
+    },
+    "test": {
+     "units": 8436,
+     "targets": 8436
+    },
+    "drop": {
+     "units": 111250,
+     "targets": 0
+    }
+   },
+   "pct_targets_held_out": 19.84,
+   "test_nn_um": {
+    "median": 471.1,
+    "p10": 191.0,
+    "p90": 924.3
+   },
+   "checks": {
+    "division_absent_from_train_and_val": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "leave_cosmos_out/OLF",
+   "regime": "leave_cosmos_out",
+   "path": "leave_cosmos_out/OLF.parquet",
+   "description": "Stress test: every unit in Cosmos division OLF held out.",
+   "params": {
+    "division": "OLF",
+    "val_regions": [
+     "ACB",
+     "CENT3",
+     "COPY",
+     "CS",
+     "Eth",
+     "ORBvl",
+     "PRE",
+     "RN",
+     "SMT",
+     "SPVI",
+     "SSp-tr",
+     "VISl"
+    ]
+   },
+   "counts": {
+    "train": {
+     "units": 573065,
+     "targets": 54239
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 1766,
+     "targets": 1766
+    },
+    "drop": {
+     "units": 43061,
+     "targets": 0
+    }
+   },
+   "pct_targets_held_out": 9.37,
+   "test_nn_um": {
+    "median": 333.4,
+    "p10": 128.5,
+    "p90": 685.4
+   },
+   "checks": {
+    "division_absent_from_train_and_val": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "leave_cosmos_out/TH",
+   "regime": "leave_cosmos_out",
+   "path": "leave_cosmos_out/TH.parquet",
+   "description": "Stress test: every unit in Cosmos division TH held out.",
+   "params": {
+    "division": "TH",
+    "val_regions": [
+     "ACB",
+     "CENT3",
+     "COPY",
+     "CS",
+     "ORBvl",
+     "PRE",
+     "RN",
+     "SPVI",
+     "SSp-tr",
+     "VISl"
+    ]
+   },
+   "counts": {
+    "train": {
+     "units": 528383,
+     "targets": 45603
+    },
+    "val": {
+     "units": 3345,
+     "targets": 3345
+    },
+    "test": {
+     "units": 10898,
+     "targets": 10898
+    },
+    "drop": {
+     "units": 79107,
+     "targets": 0
+    }
+   },
+   "pct_targets_held_out": 23.8,
+   "test_nn_um": {
+    "median": 448.7,
+    "p10": 205.8,
+    "p90": 784.5
+   },
+   "checks": {
+    "division_absent_from_train_and_val": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/L0_intra",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/L0_intra.parquet",
+   "description": "L0 intra-region: each of the 15 anchors held out in half of its sessions, kept in the rest.",
+   "params": {
+    "anchors": [
+     "CA1",
+     "CP",
+     "EPd",
+     "IP",
+     "IRN",
+     "LHA",
+     "LSr",
+     "MOp",
+     "MOs",
+     "MV",
+     "PIR",
+     "PO",
+     "SCm",
+     "SIM",
+     "VISa"
+    ],
+    "held_sessions": {
+     "CA1": [
+      "02fbb6da-3034-47d6-a61b-7d06c796a830",
+      "09b2c4d1-058d-4c84-9fd4-97530f85baf6",
+      "0ac8d013-b91e-4732-bc7b-a1164ff3e445",
+      "0cbeae00-e229-4b7d-bdcc-1b0569d7e0c3",
+      "0deb75fb-9088-42d9-b744-012fb8fc4afb",
+      "15b69921-d471-4ded-8814-2adad954bcd8",
+      "15f742e1-1043-45c9-9504-f1e8a53c1744",
+      "193fe7a8-4eb5-4f3e-815a-0c45864ddd77",
+      "280ee768-f7b8-4c6c-9ea0-48ca75d6b6f3",
+      "2d5f6d81-38c4-4bdc-ac3c-302ea4d5f46e",
+      "3bcb81b4-d9ca-4fc9-a1cd-353a966239ca",
+      "3d59aa1a-b4ba-47fe-b9cf-741b5fdb0c7b",
+      "446f4724-1690-49f9-819a-2bd8e2ea88ce",
+      "4a45c8ba-db6f-4f11-9403-56e06a33dfa4",
+      "4b7fbad4-f6de-43b4-9b15-c7c7ef44db4b",
+      "4fa70097-8101-4f10-b585-db39429c5ed0",
+      "5339812f-8b91-40ba-9d8f-a559563cc46b",
+      "56956777-dca5-468c-87cb-78150432cc57",
+      "56b57c38-2699-4091-90a8-aba35103155e",
+      "5ae68c54-2897-4d3a-8120-426150704385",
+      "5b609f9b-75cb-43d3-9c39-b5b4b7a0db67",
+      "642c97ea-fe89-4ec9-8629-5e492ea4019d",
+      "64977c74-9c04-437a-9ea1-50386c4996db",
+      "6713a4a7-faed-4df2-acab-ee4e63326f8d",
+      "6a601cc5-7b79-4c75-b0e8-552246532f82",
+      "6cf2a88a-515b-4f7f-89a2-7d53eab9b5f4",
+      "6ed57216-498d-48a6-b48b-a243a34710ea",
+      "781b35fd-e1f0-4d14-b2bb-95b7263082bb",
+      "7cb81727-2097-4b52-b480-c89867b5b34c",
+      "7f6b86f9-879a-4ea2-8531-294a221af5d0",
+      "824cf03d-4012-4ab1-b499-c83a92c5589e",
+      "83e77b4b-dfa0-4af9-968b-7ea0c7a0c7e4",
+      "875c1e5c-f7ec-45ac-ab82-ecfe7276a707",
+      "8a1cf4ef-06e3-4c72-9bc7-e1baa189841b",
+      "91bac580-76ed-41ab-ac07-89051f8d7f6e",
+      "931a70ae-90ee-448e-bedb-9d41f3eda647",
+      "9a6e127b-bb07-4be2-92e2-53dd858c2762",
+      "a2701b93-d8e1-47e9-a819-f1063046f3e7",
+      "a2b9fbbe-79fc-4166-a16e-b307813a2f06",
+      "a4747ac8-6a75-444f-b99b-696fff0243fd",
+      "a66f1593-dafd-4982-9b66-f9554b6c86b5",
+      "a82800ce-f4e3-4464-9b80-4c3d6fade333",
+      "a8a8af78-16de-4841-ab07-fde4b5281a03",
+      "a9138924-4395-4981-83d1-530f6ff7c8fc",
+      "aad23144-0e52-4eac-80c5-c4ee2decb198",
+      "b52182e7-39f6-4914-9717-136db589706e",
+      "c6db3304-c906-400c-aa0f-45dd3945b2ea",
+      "c99d53e6-c317-4c53-99ba-070b26673ac4",
+      "cb2ad999-a6cb-42ff-bf71-1774c57e5308",
+      "d23a44ef-1402-4ed7-97f5-47e9a7a504d9",
+      "d839491f-55d8-4cbe-a298-7839208ba12b",
+      "d901aff5-2250-467a-b4a1-0cb9729df9e2",
+      "da188f2c-553c-4e04-879b-c9ea2d1b9a93",
+      "dc962048-89bb-4e6a-96a9-b062a2be1426",
+      "dda5fc59-f09a-4256-9fb5-66c67667a466",
+      "e535fb62-e245-4a48-b119-88ce62a6fe67",
+      "e5fae088-ed96-4d9b-82f9-dfd13c259d52",
+      "e8b4fda3-7fe4-4706-8ec2-91036cfee6bd",
+      "eacc49a9-f3a1-49f1-b87f-0972f90ee837",
+      "ebe090af-5922-4fcd-8fc6-17b8ba7bad6d",
+      "ecb5520d-1358-434c-95ec-93687ecd1396",
+      "eebacd5a-7dcd-4ba6-9dff-ec2a4d2f19e0",
+      "f56194bc-8215-4ae8-bc6a-89781ad8e050",
+      "f8d5c8b0-b931-4151-b86c-c471e2e80e5d",
+      "f9860a11-24d3-452e-ab95-39e199f20a93"
+     ],
+     "CP": [
+      "0b7ee1b6-42db-46cd-a465-08f531366187",
+      "0cbeae00-e229-4b7d-bdcc-1b0569d7e0c3",
+      "19b44992-d527-4a12-8bda-aa11379cb08c",
+      "25f77e81-c1af-46ab-8686-73ac3d67c4a7",
+      "28741f91-c837-4147-939e-918d38d849f2",
+      "360eac0c-7d2d-4cc1-9dcf-79fc7afc56e7",
+      "4503697e-af44-47d9-898d-4924be990240",
+      "4546cd60-fa2a-4d20-a9b6-d091e01d16f2",
+      "5d01d14e-aced-4465-8f8e-9a1c674f62ec",
+      "6434f2f5-6bce-42b8-8563-d93d493613a2",
+      "6f36868f-5cc1-450c-82fa-6b9829ce0cfe",
+      "72028382-a869-4745-bacf-cb8789e16953",
+      "7af49c00-63dd-4fed-b2e0-1b3bd945b20b",
+      "7bee9f09-a238-42cf-b499-f51f765c6ded",
+      "81a78eac-9d36-4f90-a73a-7eb3ad7f770b",
+      "91a3353a-2da1-420d-8c7c-fad2fedfdd18",
+      "9fcbd1a0-77e6-4c41-9428-eeaee74becd5",
+      "aa20388b-9ea3-4506-92f1-3c2be84b85db",
+      "ae8787b1-4229-4d56-b0c2-566b61a25b77",
+      "b39752db-abdb-47ab-ae78-e8608bbf50ed",
+      "b658bc7d-07cd-4203-8a25-7b16b549851b",
+      "b69b86be-af7d-4ecf-8cbf-0cd356afa1bd",
+      "bd456d8f-d36e-434a-8051-ff3997253802",
+      "c7bd79c9-c47e-4ea5-aea3-74dda991b48e",
+      "cae5cd75-55e5-4277-8db3-cf4d6c5ff918",
+      "d832d9f7-c96a-4f63-8921-516ba4a7b61f",
+      "e45481fa-be22-4365-972c-e7404ed8ab5a",
+      "e49d8ee7-24b9-416a-9d04-9be33b655f40",
+      "e535fb62-e245-4a48-b119-88ce62a6fe67",
+      "e56541a5-a6d5-4750-b1fe-f6b5257bfe7c",
+      "e9fc0a2d-c69d-44d1-9fa3-314782387cae",
+      "ebe2efe3-e8a1-451a-8947-76ef42427cc9",
+      "ee8b36de-779f-4dea-901f-e0141c95722b",
+      "f3ce3197-d534-4618-bf81-b687555d1883",
+      "ff4187b5-4176-4e39-8894-53a24b7cf36b"
+     ],
+     "EPd": [
+      "64977c74-9c04-437a-9ea1-50386c4996db",
+      "69c9a415-f7fa-4208-887b-1417c1479b48",
+      "81a78eac-9d36-4f90-a73a-7eb3ad7f770b",
+      "e45481fa-be22-4365-972c-e7404ed8ab5a",
+      "f4eb56a4-8bf8-4bbc-a8f3-6e6535134bad"
+     ],
+     "IP": [
+      "037d75ca-c90a-43f2-aca6-e86611916779",
+      "1eac875c-feaa-4a30-b148-059b954b11d8",
+      "283ecb4c-e529-409c-9f0a-8ea5191dcf50",
+      "5285c561-80da-4563-8694-739da92e5dd0",
+      "6668c4a0-70a4-4012-a7da-709660971d7a",
+      "6bf810fd-fbeb-4eea-9ea7-b6791d002b22",
+      "746d1902-fa59-4cab-b0aa-013be36060d5",
+      "86b6ba67-c1db-4333-add0-f8105ea6e363",
+      "8db36de1-8f17-4446-b527-b5d91909b45a",
+      "a7763417-e0d6-4f2a-aa55-e382fd9b5fb8",
+      "c4432264-e1ae-446f-8a07-6280abade813",
+      "d23a44ef-1402-4ed7-97f5-47e9a7a504d9",
+      "d71e565d-4ddb-42df-849e-f99cfdeced52",
+      "e12fbe11-8a6b-4bf6-a955-e5f6cec31ef1"
+     ],
+     "IRN": [
+      "09394481-8dd2-4d5c-9327-f2753ede92d7",
+      "20c112a1-8a42-44e0-a4cd-e5b932f7bda9",
+      "239cdbb1-68e2-4eb0-91d8-ae5ae4001c7a",
+      "26aa51ff-968c-42e4-85c8-8ff47d19254d",
+      "283ecb4c-e529-409c-9f0a-8ea5191dcf50",
+      "2e22c1fc-eec6-4856-85a0-7dba8668f646",
+      "32d27583-56aa-4510-bc03-669036edad20",
+      "45ef6691-7b80-4a43-bd1a-85fc00851ae8",
+      "6bf810fd-fbeb-4eea-9ea7-b6791d002b22",
+      "9468fa93-21ae-4984-955c-e8402e280c83",
+      "bb8d9451-fdbd-4f46-b52e-9290e8f84d2e",
+      "eebacd5a-7dcd-4ba6-9dff-ec2a4d2f19e0",
+      "f10efe41-0dc0-44d0-8f26-5ff68dca23e9",
+      "f1db6257-85ef-4385-b415-2d078ec75df2",
+      "fc14c0d6-51cf-48ba-b326-56ed5a9420c3"
+     ],
+     "LHA": [
+      "4364a246-f8d7-4ce7-ba23-a098104b96e4",
+      "63c70ae8-4dfb-418b-b21b-f0b1e5fba6c9",
+      "837b4e6a-ccfd-49b0-a1dd-3aa53fbf2ecb",
+      "be164a14-6e73-42c3-ab60-d29c48693c0f",
+      "dac3a4c1-b666-4de0-87e8-8c514483cacf",
+      "f8d5c8b0-b931-4151-b86c-c471e2e80e5d",
+      "fe1fd79f-b051-411f-a0a9-2530a02cc78d"
+     ],
+     "LSr": [
+      "0f77ca5d-73c2-45bd-aa4c-4c5ed275dbde",
+      "113c5b6c-940e-4b21-b462-789b4c2be0e5",
+      "196a2adf-ff83-49b2-823a-33f990049c2e",
+      "2c44a360-5a56-4971-8009-f469fb59de98",
+      "36280321-555b-446d-9b7d-c2e17991e090",
+      "49368f16-de69-4647-9a7a-761e94517821",
+      "5139ce2c-7d52-44bf-8129-692d61dd6403",
+      "626126d5-eecf-4e9b-900e-ec29a17ece07",
+      "6364ff7f-6471-415a-ab9e-632a12052690",
+      "a4000c2f-fa75-4b3e-8f06-a7cf599b87ad",
+      "a4a74102-2af5-45dc-9e41-ef7f5aed88be",
+      "cc45c568-c3b9-4f74-836e-c87762e898c8",
+      "d2918f52-8280-43c0-924b-029b2317e62c",
+      "ff4187b5-4176-4e39-8894-53a24b7cf36b"
+     ],
+     "MOp": [
+      "03063955-2523-47bd-ae57-f7489dd40f15",
+      "57b5ae8f-d446-4161-b439-b191c5e3e77b",
+      "5adab0b7-dfd0-467d-b09d-43cb7ca5d59c",
+      "626126d5-eecf-4e9b-900e-ec29a17ece07",
+      "62902992-8432-46fb-af12-6392012e58c7",
+      "6f09ba7e-e3ce-44b0-932b-c003fb44fb89",
+      "6f36868f-5cc1-450c-82fa-6b9829ce0cfe",
+      "7082d8ff-255a-47d7-a839-bf093483ec30",
+      "77e6dc6a-66ed-433c-b1a2-778c914f523c",
+      "8c33abef-3d3e-4d42-9f27-445e9def08f9",
+      "ae8787b1-4229-4d56-b0c2-566b61a25b77",
+      "b69b86be-af7d-4ecf-8cbf-0cd356afa1bd",
+      "d2918f52-8280-43c0-924b-029b2317e62c",
+      "ebe2efe3-e8a1-451a-8947-76ef42427cc9",
+      "ee8b36de-779f-4dea-901f-e0141c95722b",
+      "fa1f26a1-eb49-4b24-917e-19f02a18ac61"
+     ],
+     "MOs": [
+      "08102cfc-a040-4bcf-b63c-faa0f4914a6f",
+      "0f77ca5d-73c2-45bd-aa4c-4c5ed275dbde",
+      "113c5b6c-940e-4b21-b462-789b4c2be0e5",
+      "493170a6-fd94-4ee4-884f-cc018c17eeb9",
+      "5455a21c-1be7-4cae-ae8e-8853a8d5f55e",
+      "5569f363-0934-464e-9a5b-77c8e67791a1",
+      "65f5c9b4-4440-48b9-b914-c593a5184a18",
+      "81a78eac-9d36-4f90-a73a-7eb3ad7f770b",
+      "8d316998-28c3-4265-b029-e2ca82375b2f",
+      "9e9c6fc0-4769-4d83-9ea4-b59a1230510e",
+      "a92c4b1d-46bd-457e-a1f4-414265f0e2d4",
+      "aad23144-0e52-4eac-80c5-c4ee2decb198",
+      "ac7d3064-7f09-48a3-88d2-e86a4eb86461",
+      "cb2ad999-a6cb-42ff-bf71-1774c57e5308",
+      "cef05f87-161b-4031-932c-6f47daf89698",
+      "d2918f52-8280-43c0-924b-029b2317e62c",
+      "d33baf74-263c-4b37-a0d0-b79dcb80a764",
+      "dd4da095-4a99-4bf3-9727-f735077dba66",
+      "ebc9392c-1ecb-4b4b-a545-4e3d70d23611",
+      "f3ce3197-d534-4618-bf81-b687555d1883",
+      "ff4187b5-4176-4e39-8894-53a24b7cf36b"
+     ],
+     "MV": [
+      "1425bd6f-c625-4f6a-b237-dc5bcfc42c87",
+      "15948667-747b-4702-9d53-354ac70e9119",
+      "1b9e349e-93f2-41cc-a4b5-b212d7ddc8df",
+      "239cdbb1-68e2-4eb0-91d8-ae5ae4001c7a",
+      "571d3ffe-54a5-473d-a265-5dc373eb7efc",
+      "8db36de1-8f17-4446-b527-b5d91909b45a",
+      "a7763417-e0d6-4f2a-aa55-e382fd9b5fb8",
+      "a7eba2cf-427f-4df9-879b-e53e962eae18",
+      "c4432264-e1ae-446f-8a07-6280abade813",
+      "e12fbe11-8a6b-4bf6-a955-e5f6cec31ef1",
+      "f10efe41-0dc0-44d0-8f26-5ff68dca23e9"
+     ],
+     "PIR": [
+      "25f77e81-c1af-46ab-8686-73ac3d67c4a7",
+      "2d9bfc10-59fb-424a-b699-7c42f86c7871",
+      "493170a6-fd94-4ee4-884f-cc018c17eeb9",
+      "6434f2f5-6bce-42b8-8563-d93d493613a2",
+      "6f09ba7e-e3ce-44b0-932b-c003fb44fb89",
+      "77e6dc6a-66ed-433c-b1a2-778c914f523c",
+      "81a78eac-9d36-4f90-a73a-7eb3ad7f770b",
+      "aa3432cd-62bd-40bc-bc1c-a12d53bcbdcf",
+      "c8d46ee6-eb68-4535-8756-7c9aa32f10e4",
+      "d32876dd-8303-4720-8e7e-20678dc2fd71",
+      "e45481fa-be22-4365-972c-e7404ed8ab5a",
+      "e56541a5-a6d5-4750-b1fe-f6b5257bfe7c",
+      "f4eb56a4-8bf8-4bbc-a8f3-6e6535134bad",
+      "ffef0311-8ffa-49e3-a857-b3adf6d86e12"
+     ],
+     "PO": [
+      "0f25376f-2b78-4ddc-8c39-b6cdbe7bf5b9",
+      "15763234-d21e-491f-a01b-1238eb96d389",
+      "1a507308-c63a-4e02-8f32-3239a07dc578",
+      "259927fd-7563-4b03-bc5d-17b4d0fa7a55",
+      "37ac03f1-9831-4a30-90fc-a59e635b98bd",
+      "3f859b5c-e73a-4044-b49e-34bb81e96715",
+      "4b00df29-3769-43be-bb40-128b1cba6d35",
+      "5386aba9-9b97-4557-abcd-abc2da66b863",
+      "56b57c38-2699-4091-90a8-aba35103155e",
+      "6ed57216-498d-48a6-b48b-a243a34710ea",
+      "72cb5550-43b4-4ef0-add5-e4adfdfb5e02",
+      "746d1902-fa59-4cab-b0aa-013be36060d5",
+      "88224abb-5746-431f-9c17-17d7ef806e6a",
+      "a4000c2f-fa75-4b3e-8f06-a7cf599b87ad",
+      "a4a74102-2af5-45dc-9e41-ef7f5aed88be",
+      "be164a14-6e73-42c3-ab60-d29c48693c0f",
+      "c557324b-b95d-414c-888f-6ee1329a2329",
+      "cb2ad999-a6cb-42ff-bf71-1774c57e5308",
+      "d23a44ef-1402-4ed7-97f5-47e9a7a504d9",
+      "d2832a38-27f6-452d-91d6-af72d794136c",
+      "d33baf74-263c-4b37-a0d0-b79dcb80a764",
+      "dac3a4c1-b666-4de0-87e8-8c514483cacf",
+      "ebce500b-c530-47de-8cb1-963c552703ea",
+      "f25642c6-27a5-4a97-9ea0-06652db79fbd",
+      "f312aaec-3b6f-44b3-86b4-3a0c119c0438"
+     ],
+     "SCm": [
+      "03cf52f6-fba6-4743-a42e-dd1ac3072343",
+      "07dc4b76-5b93-4a03-82a0-b3d9cc73f412",
+      "16693458-0801-4d35-a3f1-9115c7e5acfd",
+      "16c3667b-e0ea-43fb-9ad4-8dcd1e6c40e1",
+      "19b44992-d527-4a12-8bda-aa11379cb08c",
+      "1b61b7f2-a599-4e40-abd6-3e758d2c9e25",
+      "1b9e349e-93f2-41cc-a4b5-b212d7ddc8df",
+      "21d21fc3-4201-4edc-802a-c67b61952548",
+      "29a6def1-fc5c-4eea-ac48-47e9b053dcb5",
+      "4a45c8ba-db6f-4f11-9403-56e06a33dfa4",
+      "54238fd6-d2d0-4408-b1a9-d19d24fd29ce",
+      "549caacc-3bd7-40f1-913d-e94141816547",
+      "5522ac4b-0e41-4c53-836a-aaa17e82b9eb",
+      "5c0c560e-9e1f-45e9-b66e-e4ee7855be84",
+      "62ff920c-2fdd-4feb-9d9f-0d66f2e595a1",
+      "68775ca0-b056-48d5-b6ae-a4c2a76ae48f",
+      "6ab9d98c-b1e9-4574-b8fe-b9eec88097e0",
+      "7235b10c-6621-44ea-abe9-01559633472d",
+      "85dc2ebd-8aaf-46b0-9284-a197aee8b16f",
+      "90e524a2-aa63-47ce-b5b8-1b1941a1223a",
+      "91bac580-76ed-41ab-ac07-89051f8d7f6e",
+      "98e0074c-706a-40e5-bbb5-223f97585a99",
+      "aa20388b-9ea3-4506-92f1-3c2be84b85db",
+      "b182b754-3c3e-4942-8144-6ee790926b58",
+      "b887df2c-bb9c-44c9-a9c0-538da87b2cab",
+      "ca4ecb4c-4b60-4723-9b9e-2c54a6290a53",
+      "d23b005f-46f5-4fe1-870c-f55f6eb9533d",
+      "e1931de1-cf7b-49af-af33-2ade15e8abe7",
+      "e6594a5b-552c-421a-b376-1a1baa9dc4fd",
+      "f819d499-8bf7-4da0-a431-15377a8319d5",
+      "fa704052-147e-46f6-b190-a65b837e605e"
+     ],
+     "SIM": [
+      "1b9e349e-93f2-41cc-a4b5-b212d7ddc8df",
+      "1eac875c-feaa-4a30-b148-059b954b11d8",
+      "20c112a1-8a42-44e0-a4cd-e5b932f7bda9",
+      "768a371d-7e88-47f8-bf21-4a6a6570dd6e",
+      "810b1e07-009e-4ebe-930a-915e4cd8ece4",
+      "b10ed1ba-2099-42c4-bee3-d053eb594f09",
+      "c4432264-e1ae-446f-8a07-6280abade813",
+      "c728f6fd-58e2-448d-aefb-a72c637b604c",
+      "f1db6257-85ef-4385-b415-2d078ec75df2",
+      "f4ffb731-8349-4fe4-806e-0232a84e52dd"
+     ],
+     "VISa": [
+      "02fbb6da-3034-47d6-a61b-7d06c796a830",
+      "0841d188-8ef2-4f20-9828-76a94d5343a4",
+      "1b715600-0cbc-442c-bd00-5b0ac2865de1",
+      "3f859b5c-e73a-4044-b49e-34bb81e96715",
+      "4a45c8ba-db6f-4f11-9403-56e06a33dfa4",
+      "51e53aff-1d5d-4182-a684-aba783d50ae5",
+      "54238fd6-d2d0-4408-b1a9-d19d24fd29ce",
+      "6c6b0d06-6039-4525-a74b-58cfaa1d3a60",
+      "7f6b86f9-879a-4ea2-8531-294a221af5d0",
+      "9b528ad0-4599-4a55-9148-96cc1d93fb24",
+      "a4a74102-2af5-45dc-9e41-ef7f5aed88be",
+      "a82800ce-f4e3-4464-9b80-4c3d6fade333",
+      "b22f694e-4a34-4142-ab9d-2556c3487086",
+      "d2832a38-27f6-452d-91d6-af72d794136c",
+      "dc962048-89bb-4e6a-96a9-b062a2be1426",
+      "e2b845a1-e313-4a08-bc61-a5f662ed295e",
+      "e45481fa-be22-4365-972c-e7404ed8ab5a",
+      "e5fae088-ed96-4d9b-82f9-dfd13c259d52",
+      "ebe090af-5922-4fcd-8fc6-17b8ba7bad6d",
+      "f312aaec-3b6f-44b3-86b4-3a0c119c0438"
+     ]
+    }
+   },
+   "counts": {
+    "train": {
+     "units": 527753,
+     "targets": 48454
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 7551,
+     "targets": 7551
+    },
+    "drop": {
+     "units": 82588,
+     "targets": 0
+    }
+   },
+   "pct_targets_held_out": 19.04,
+   "test_nn_um": {
+    "median": 128.2,
+    "p10": 40.2,
+    "p90": 289.7
+   },
+   "checks": {
+    "held_session_regions_absent_from_train": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/core_PO_r250",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/core_PO_r250.parquet",
+   "description": "PO held out with every unit within 250 um of them removed from training.",
+   "params": {
+    "group": "core_PO",
+    "anchors": [
+     "PO"
+    ],
+    "radius_um": 250,
+    "pct_targets_removed_census_def": 8.0
+   },
+   "counts": {
+    "train": {
+     "units": 567158,
+     "targets": 51545
+    },
+    "val": {
+     "units": 3514,
+     "targets": 3514
+    },
+    "test": {
+     "units": 2281,
+     "targets": 2281
+    },
+    "drop": {
+     "units": 48780,
+     "targets": 2506
+    }
+   },
+   "pct_targets_held_out": 13.87,
+   "test_nn_um": {
+    "median": 340.9,
+    "p10": 268.9,
+    "p90": 467.7
+   },
+   "checks": {
+    "no_train_within_radius": true,
+    "removed_le_25pct": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/core_PO_r500",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/core_PO_r500.parquet",
+   "description": "PO held out with every unit within 500 um of them removed from training.",
+   "params": {
+    "group": "core_PO",
+    "anchors": [
+     "PO"
+    ],
+    "radius_um": 500,
+    "pct_targets_removed_census_def": 13.78
+   },
+   "counts": {
+    "train": {
+     "units": 542256,
+     "targets": 48118
+    },
+    "val": {
+     "units": 3481,
+     "targets": 3481
+    },
+    "test": {
+     "units": 2281,
+     "targets": 2281
+    },
+    "drop": {
+     "units": 73715,
+     "targets": 5966
+    }
+   },
+   "pct_targets_held_out": 19.6,
+   "test_nn_um": {
+    "median": 598.4,
+    "p10": 512.0,
+    "p90": 724.9
+   },
+   "checks": {
+    "no_train_within_radius": true,
+    "removed_le_25pct": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/core_PO_r1000",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/core_PO_r1000.parquet",
+   "description": "PO held out with every unit within 1000 um of them removed from training.",
+   "params": {
+    "group": "core_PO",
+    "anchors": [
+     "PO"
+    ],
+    "radius_um": 1000,
+    "pct_targets_removed_census_def": 23.75
+   },
+   "counts": {
+    "train": {
+     "units": 483955,
+     "targets": 42402
+    },
+    "val": {
+     "units": 3230,
+     "targets": 3230
+    },
+    "test": {
+     "units": 2281,
+     "targets": 2281
+    },
+    "drop": {
+     "units": 132267,
+     "targets": 11933
+    }
+   },
+   "pct_targets_held_out": 29.15,
+   "test_nn_um": {
+    "median": 1103.4,
+    "p10": 1017.5,
+    "p90": 1220.9
+   },
+   "checks": {
+    "no_train_within_radius": true,
+    "removed_le_25pct": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/core_PO_control_r1000",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/core_PO_control_r1000.parquet",
+   "description": "Control for core_PO_r1000: same anchors held out; the same number of units removed at random from more than 2000 um away.",
+   "params": {
+    "group": "core_PO",
+    "anchors": [
+     "PO"
+    ],
+    "matched_radius_um": 1000,
+    "control_min_um": 2000.0
+   },
+   "counts": {
+    "train": {
+     "units": 483955,
+     "targets": 42402
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 2281,
+     "targets": 2281
+    },
+    "drop": {
+     "units": 131656,
+     "targets": 11322
+    }
+   },
+   "pct_targets_held_out": 29.15,
+   "test_nn_um": {
+    "median": 163.4,
+    "p10": 47.1,
+    "p90": 266.4
+   },
+   "checks": {
+    "removal_matched": true,
+    "removals_outside_control_min": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/core_CA1_r250",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/core_CA1_r250.parquet",
+   "description": "CA1 held out with every unit within 250 um of them removed from training.",
+   "params": {
+    "group": "core_CA1",
+    "anchors": [
+     "CA1"
+    ],
+    "radius_um": 250,
+    "pct_targets_removed_census_def": 4.22
+   },
+   "counts": {
+    "train": {
+     "units": 550012,
+     "targets": 53495
+    },
+    "val": {
+     "units": 3825,
+     "targets": 3825
+    },
+    "test": {
+     "units": 1640,
+     "targets": 1640
+    },
+    "drop": {
+     "units": 66256,
+     "targets": 886
+    }
+   },
+   "pct_targets_held_out": 10.61,
+   "test_nn_um": {
+    "median": 384.6,
+    "p10": 276.6,
+    "p90": 489.8
+   },
+   "checks": {
+    "no_train_within_radius": true,
+    "removed_le_25pct": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/core_CA1_r500",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/core_CA1_r500.parquet",
+   "description": "CA1 held out with every unit within 500 um of them removed from training.",
+   "params": {
+    "group": "core_CA1",
+    "anchors": [
+     "CA1"
+    ],
+    "radius_um": 500,
+    "pct_targets_removed_census_def": 9.7
+   },
+   "counts": {
+    "train": {
+     "units": 512417,
+     "targets": 50381
+    },
+    "val": {
+     "units": 3657,
+     "targets": 3657
+    },
+    "test": {
+     "units": 1640,
+     "targets": 1640
+    },
+    "drop": {
+     "units": 104019,
+     "targets": 4168
+    }
+   },
+   "pct_targets_held_out": 15.82,
+   "test_nn_um": {
+    "median": 589.6,
+    "p10": 519.7,
+    "p90": 718.0
+   },
+   "checks": {
+    "no_train_within_radius": true,
+    "removed_le_25pct": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/core_CA1_r1000",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/core_CA1_r1000.parquet",
+   "description": "CA1 held out with every unit within 1000 um of them removed from training.",
+   "params": {
+    "group": "core_CA1",
+    "anchors": [
+     "CA1"
+    ],
+    "radius_um": 1000,
+    "pct_targets_removed_census_def": 24.6
+   },
+   "counts": {
+    "train": {
+     "units": 425341,
+     "targets": 41765
+    },
+    "val": {
+     "units": 3357,
+     "targets": 3357
+    },
+    "test": {
+     "units": 1640,
+     "targets": 1640
+    },
+    "drop": {
+     "units": 191395,
+     "targets": 13084
+    }
+   },
+   "pct_targets_held_out": 30.21,
+   "test_nn_um": {
+    "median": 1133.9,
+    "p10": 1016.8,
+    "p90": 1289.3
+   },
+   "checks": {
+    "no_train_within_radius": true,
+    "removed_le_25pct": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/core_CA1_control_r1000",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/core_CA1_control_r1000.parquet",
+   "description": "Control for core_CA1_r1000: same anchors held out; the same number of units removed at random from more than 2000 um away.",
+   "params": {
+    "group": "core_CA1",
+    "anchors": [
+     "CA1"
+    ],
+    "matched_radius_um": 1000,
+    "control_min_um": 2000.0
+   },
+   "counts": {
+    "train": {
+     "units": 425341,
+     "targets": 41765
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 1640,
+     "targets": 1640
+    },
+    "drop": {
+     "units": 190911,
+     "targets": 12600
+    }
+   },
+   "pct_targets_held_out": 30.21,
+   "test_nn_um": {
+    "median": 282.4,
+    "p10": 125.4,
+    "p90": 405.6
+   },
+   "checks": {
+    "removal_matched": true,
+    "removals_outside_control_min": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/core_SCm_r250",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/core_SCm_r250.parquet",
+   "description": "SCm held out with every unit within 250 um of them removed from training.",
+   "params": {
+    "group": "core_SCm",
+    "anchors": [
+     "SCm"
+    ],
+    "radius_um": 250,
+    "pct_targets_removed_census_def": 3.79
+   },
+   "counts": {
+    "train": {
+     "units": 564657,
+     "targets": 53736
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 1550,
+     "targets": 1550
+    },
+    "drop": {
+     "units": 51685,
+     "targets": 719
+    }
+   },
+   "pct_targets_held_out": 10.21,
+   "test_nn_um": {
+    "median": 385.9,
+    "p10": 278.5,
+    "p90": 571.5
+   },
+   "checks": {
+    "no_train_within_radius": true,
+    "removed_le_25pct": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/core_SCm_r500",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/core_SCm_r500.parquet",
+   "description": "SCm held out with every unit within 500 um of them removed from training.",
+   "params": {
+    "group": "core_SCm",
+    "anchors": [
+     "SCm"
+    ],
+    "radius_um": 500,
+    "pct_targets_removed_census_def": 7.24
+   },
+   "counts": {
+    "train": {
+     "units": 539261,
+     "targets": 51672
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 1550,
+     "targets": 1550
+    },
+    "drop": {
+     "units": 77081,
+     "targets": 2783
+    }
+   },
+   "pct_targets_held_out": 13.66,
+   "test_nn_um": {
+    "median": 639.7,
+    "p10": 521.6,
+    "p90": 842.8
+   },
+   "checks": {
+    "no_train_within_radius": true,
+    "removed_le_25pct": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/core_SCm_r1000",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/core_SCm_r1000.parquet",
+   "description": "SCm held out with every unit within 1000 um of them removed from training.",
+   "params": {
+    "group": "core_SCm",
+    "anchors": [
+     "SCm"
+    ],
+    "radius_um": 1000,
+    "pct_targets_removed_census_def": 19.69
+   },
+   "counts": {
+    "train": {
+     "units": 468168,
+     "targets": 44736
+    },
+    "val": {
+     "units": 3328,
+     "targets": 3328
+    },
+    "test": {
+     "units": 1550,
+     "targets": 1550
+    },
+    "drop": {
+     "units": 148687,
+     "targets": 10232
+    }
+   },
+   "pct_targets_held_out": 25.25,
+   "test_nn_um": {
+    "median": 1159.5,
+    "p10": 1031.4,
+    "p90": 1372.6
+   },
+   "checks": {
+    "no_train_within_radius": true,
+    "removed_le_25pct": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/core_SCm_control_r1000",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/core_SCm_control_r1000.parquet",
+   "description": "Control for core_SCm_r1000: same anchors held out; the same number of units removed at random from more than 2000 um away.",
+   "params": {
+    "group": "core_SCm",
+    "anchors": [
+     "SCm"
+    ],
+    "matched_radius_um": 1000,
+    "control_min_um": 2000.0
+   },
+   "counts": {
+    "train": {
+     "units": 468168,
+     "targets": 44736
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 1550,
+     "targets": 1550
+    },
+    "drop": {
+     "units": 148174,
+     "targets": 9719
+    }
+   },
+   "pct_targets_held_out": 25.25,
+   "test_nn_um": {
+    "median": 248.9,
+    "p10": 115.4,
+    "p90": 427.1
+   },
+   "checks": {
+    "removal_matched": true,
+    "removals_outside_control_min": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/core_CP_r250",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/core_CP_r250.parquet",
+   "description": "CP held out with every unit within 250 um of them removed from training.",
+   "params": {
+    "group": "core_CP",
+    "anchors": [
+     "CP"
+    ],
+    "radius_um": 250,
+    "pct_targets_removed_census_def": 4.95
+   },
+   "counts": {
+    "train": {
+     "units": 558238,
+     "targets": 53116
+    },
+    "val": {
+     "units": 3769,
+     "targets": 3769
+    },
+    "test": {
+     "units": 2456,
+     "targets": 2456
+    },
+    "drop": {
+     "units": 57270,
+     "targets": 505
+    }
+   },
+   "pct_targets_held_out": 11.25,
+   "test_nn_um": {
+    "median": 496.3,
+    "p10": 311.1,
+    "p90": 727.8
+   },
+   "checks": {
+    "no_train_within_radius": true,
+    "removed_le_25pct": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/core_CP_r500",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/core_CP_r500.parquet",
+   "description": "CP held out with every unit within 500 um of them removed from training.",
+   "params": {
+    "group": "core_CP",
+    "anchors": [
+     "CP"
+    ],
+    "radius_um": 500,
+    "pct_targets_removed_census_def": 8.52
+   },
+   "counts": {
+    "train": {
+     "units": 536231,
+     "targets": 51127
+    },
+    "val": {
+     "units": 3623,
+     "targets": 3623
+    },
+    "test": {
+     "units": 2456,
+     "targets": 2456
+    },
+    "drop": {
+     "units": 79423,
+     "targets": 2640
+    }
+   },
+   "pct_targets_held_out": 14.57,
+   "test_nn_um": {
+    "median": 681.8,
+    "p10": 534.8,
+    "p90": 980.8
+   },
+   "checks": {
+    "no_train_within_radius": true,
+    "removed_le_25pct": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/core_CP_r1000",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/core_CP_r1000.parquet",
+   "description": "CP held out with every unit within 1000 um of them removed from training.",
+   "params": {
+    "group": "core_CP",
+    "anchors": [
+     "CP"
+    ],
+    "radius_um": 1000,
+    "pct_targets_removed_census_def": 23.46
+   },
+   "counts": {
+    "train": {
+     "units": 463815,
+     "targets": 42685
+    },
+    "val": {
+     "units": 3119,
+     "targets": 3119
+    },
+    "test": {
+     "units": 2456,
+     "targets": 2456
+    },
+    "drop": {
+     "units": 152343,
+     "targets": 11586
+    }
+   },
+   "pct_targets_held_out": 28.68,
+   "test_nn_um": {
+    "median": 1276.1,
+    "p10": 1049.7,
+    "p90": 1756.7
+   },
+   "checks": {
+    "no_train_within_radius": true,
+    "removed_le_25pct": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/core_CP_control_r1000",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/core_CP_control_r1000.parquet",
+   "description": "Control for core_CP_r1000: same anchors held out; the same number of units removed at random from more than 2000 um away.",
+   "params": {
+    "group": "core_CP",
+    "anchors": [
+     "CP"
+    ],
+    "matched_radius_um": 1000,
+    "control_min_um": 2000.0
+   },
+   "counts": {
+    "train": {
+     "units": 463815,
+     "targets": 42685
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 2456,
+     "targets": 2456
+    },
+    "drop": {
+     "units": 151621,
+     "targets": 10864
+    }
+   },
+   "pct_targets_held_out": 28.68,
+   "test_nn_um": {
+    "median": 454.8,
+    "p10": 225.6,
+    "p90": 680.6
+   },
+   "checks": {
+    "removal_matched": true,
+    "removals_outside_control_min": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/periph_A_r250",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/periph_A_r250.parquet",
+   "description": "MV, MOs, PIR held out with every unit within 250 um of them removed from training.",
+   "params": {
+    "group": "periph_A",
+    "anchors": [
+     "MV",
+     "MOs",
+     "PIR"
+    ],
+    "radius_um": 250,
+    "pct_targets_removed_census_def": 6.01
+   },
+   "counts": {
+    "train": {
+     "units": 559386,
+     "targets": 52441
+    },
+    "val": {
+     "units": 3811,
+     "targets": 3811
+    },
+    "test": {
+     "units": 2201,
+     "targets": 2201
+    },
+    "drop": {
+     "units": 56335,
+     "targets": 1393
+    }
+   },
+   "pct_targets_held_out": 12.37,
+   "test_nn_um": {
+    "median": 371.9,
+    "p10": 263.7,
+    "p90": 662.2
+   },
+   "checks": {
+    "no_train_within_radius": true,
+    "removed_le_25pct": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/periph_A_r500",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/periph_A_r500.parquet",
+   "description": "MV, MOs, PIR held out with every unit within 500 um of them removed from training.",
+   "params": {
+    "group": "periph_A",
+    "anchors": [
+     "MV",
+     "MOs",
+     "PIR"
+    ],
+    "radius_um": 500,
+    "pct_targets_removed_census_def": 10.46
+   },
+   "counts": {
+    "train": {
+     "units": 532277,
+     "targets": 49937
+    },
+    "val": {
+     "units": 3647,
+     "targets": 3647
+    },
+    "test": {
+     "units": 2201,
+     "targets": 2201
+    },
+    "drop": {
+     "units": 83608,
+     "targets": 4061
+    }
+   },
+   "pct_targets_held_out": 16.56,
+   "test_nn_um": {
+    "median": 607.1,
+    "p10": 513.1,
+    "p90": 842.3
+   },
+   "checks": {
+    "no_train_within_radius": true,
+    "removed_le_25pct": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/periph_A_r1000",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/periph_A_r1000.parquet",
+   "description": "MV, MOs, PIR held out with every unit within 1000 um of them removed from training.",
+   "params": {
+    "group": "periph_A",
+    "anchors": [
+     "MV",
+     "MOs",
+     "PIR"
+    ],
+    "radius_um": 1000,
+    "pct_targets_removed_census_def": 22.5
+   },
+   "counts": {
+    "train": {
+     "units": 455374,
+     "targets": 43241
+    },
+    "val": {
+     "units": 3141,
+     "targets": 3141
+    },
+    "test": {
+     "units": 2201,
+     "targets": 2201
+    },
+    "drop": {
+     "units": 161017,
+     "targets": 11263
+    }
+   },
+   "pct_targets_held_out": 27.75,
+   "test_nn_um": {
+    "median": 1168.1,
+    "p10": 1015.5,
+    "p90": 1448.2
+   },
+   "checks": {
+    "no_train_within_radius": true,
+    "removed_le_25pct": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/periph_A_control_r1000",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/periph_A_control_r1000.parquet",
+   "description": "Control for periph_A_r1000: same anchors held out; the same number of units removed at random from more than 2000 um away.",
+   "params": {
+    "group": "periph_A",
+    "anchors": [
+     "MV",
+     "MOs",
+     "PIR"
+    ],
+    "matched_radius_um": 1000,
+    "control_min_um": 2000.0
+   },
+   "counts": {
+    "train": {
+     "units": 455374,
+     "targets": 43241
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 2201,
+     "targets": 2201
+    },
+    "drop": {
+     "units": 160317,
+     "targets": 10563
+    }
+   },
+   "pct_targets_held_out": 27.75,
+   "test_nn_um": {
+    "median": 226.0,
+    "p10": 83.7,
+    "p90": 508.1
+   },
+   "checks": {
+    "removal_matched": true,
+    "removals_outside_control_min": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/periph_B_r250",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/periph_B_r250.parquet",
+   "description": "IP, MOp, LHA held out with every unit within 250 um of them removed from training.",
+   "params": {
+    "group": "periph_B",
+    "anchors": [
+     "IP",
+     "MOp",
+     "LHA"
+    ],
+    "radius_um": 250,
+    "pct_targets_removed_census_def": 4.41
+   },
+   "counts": {
+    "train": {
+     "units": 568744,
+     "targets": 53399
+    },
+    "val": {
+     "units": 3807,
+     "targets": 3807
+    },
+    "test": {
+     "units": 2019,
+     "targets": 2019
+    },
+    "drop": {
+     "units": 47163,
+     "targets": 621
+    }
+   },
+   "pct_targets_held_out": 10.77,
+   "test_nn_um": {
+    "median": 403.5,
+    "p10": 292.8,
+    "p90": 600.5
+   },
+   "checks": {
+    "no_train_within_radius": true,
+    "removed_le_25pct": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/periph_B_r500",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/periph_B_r500.parquet",
+   "description": "IP, MOp, LHA held out with every unit within 500 um of them removed from training.",
+   "params": {
+    "group": "periph_B",
+    "anchors": [
+     "IP",
+     "MOp",
+     "LHA"
+    ],
+    "radius_um": 500,
+    "pct_targets_removed_census_def": 7.39
+   },
+   "counts": {
+    "train": {
+     "units": 550394,
+     "targets": 51782
+    },
+    "val": {
+     "units": 3640,
+     "targets": 3640
+    },
+    "test": {
+     "units": 2019,
+     "targets": 2019
+    },
+    "drop": {
+     "units": 65680,
+     "targets": 2405
+    }
+   },
+   "pct_targets_held_out": 13.47,
+   "test_nn_um": {
+    "median": 607.6,
+    "p10": 519.0,
+    "p90": 801.4
+   },
+   "checks": {
+    "no_train_within_radius": true,
+    "removed_le_25pct": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/periph_B_r1000",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/periph_B_r1000.parquet",
+   "description": "IP, MOp, LHA held out with every unit within 1000 um of them removed from training.",
+   "params": {
+    "group": "periph_B",
+    "anchors": [
+     "IP",
+     "MOp",
+     "LHA"
+    ],
+    "radius_um": 1000,
+    "pct_targets_removed_census_def": 19.5
+   },
+   "counts": {
+    "train": {
+     "units": 480052,
+     "targets": 45219
+    },
+    "val": {
+     "units": 2957,
+     "targets": 2957
+    },
+    "test": {
+     "units": 2019,
+     "targets": 2019
+    },
+    "drop": {
+     "units": 136705,
+     "targets": 9651
+    }
+   },
+   "pct_targets_held_out": 24.44,
+   "test_nn_um": {
+    "median": 1110.4,
+    "p10": 1014.1,
+    "p90": 1298.8
+   },
+   "checks": {
+    "no_train_within_radius": true,
+    "removed_le_25pct": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/periph_B_control_r1000",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/periph_B_control_r1000.parquet",
+   "description": "Control for periph_B_r1000: same anchors held out; the same number of units removed at random from more than 2000 um away.",
+   "params": {
+    "group": "periph_B",
+    "anchors": [
+     "IP",
+     "MOp",
+     "LHA"
+    ],
+    "matched_radius_um": 1000,
+    "control_min_um": 2000.0
+   },
+   "counts": {
+    "train": {
+     "units": 480052,
+     "targets": 45219
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 2019,
+     "targets": 2019
+    },
+    "drop": {
+     "units": 135821,
+     "targets": 8767
+    }
+   },
+   "pct_targets_held_out": 24.44,
+   "test_nn_um": {
+    "median": 325.4,
+    "p10": 139.6,
+    "p90": 569.8
+   },
+   "checks": {
+    "removal_matched": true,
+    "removals_outside_control_min": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/periph_C_r250",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/periph_C_r250.parquet",
+   "description": "SIM, LSr, VISa held out with every unit within 250 um of them removed from training.",
+   "params": {
+    "group": "periph_C",
+    "anchors": [
+     "SIM",
+     "LSr",
+     "VISa"
+    ],
+    "radius_um": 250,
+    "pct_targets_removed_census_def": 6.34
+   },
+   "counts": {
+    "train": {
+     "units": 559608,
+     "targets": 52354
+    },
+    "val": {
+     "units": 3698,
+     "targets": 3698
+    },
+    "test": {
+     "units": 2750,
+     "targets": 2750
+    },
+    "drop": {
+     "units": 55677,
+     "targets": 1044
+    }
+   },
+   "pct_targets_held_out": 12.52,
+   "test_nn_um": {
+    "median": 389.1,
+    "p10": 280.5,
+    "p90": 563.3
+   },
+   "checks": {
+    "no_train_within_radius": true,
+    "removed_le_25pct": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/periph_C_r500",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/periph_C_r500.parquet",
+   "description": "SIM, LSr, VISa held out with every unit within 500 um of them removed from training.",
+   "params": {
+    "group": "periph_C",
+    "anchors": [
+     "SIM",
+     "LSr",
+     "VISa"
+    ],
+    "radius_um": 500,
+    "pct_targets_removed_census_def": 10.16
+   },
+   "counts": {
+    "train": {
+     "units": 534135,
+     "targets": 50199
+    },
+    "val": {
+     "units": 3567,
+     "targets": 3567
+    },
+    "test": {
+     "units": 2750,
+     "targets": 2750
+    },
+    "drop": {
+     "units": 81281,
+     "targets": 3330
+    }
+   },
+   "pct_targets_held_out": 16.12,
+   "test_nn_um": {
+    "median": 651.1,
+    "p10": 528.8,
+    "p90": 823.3
+   },
+   "checks": {
+    "no_train_within_radius": true,
+    "removed_le_25pct": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/periph_C_r1000",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/periph_C_r1000.parquet",
+   "description": "SIM, LSr, VISa held out with every unit within 1000 um of them removed from training.",
+   "params": {
+    "group": "periph_C",
+    "anchors": [
+     "SIM",
+     "LSr",
+     "VISa"
+    ],
+    "radius_um": 1000,
+    "pct_targets_removed_census_def": 21.47
+   },
+   "counts": {
+    "train": {
+     "units": 459891,
+     "targets": 44147
+    },
+    "val": {
+     "units": 2853,
+     "targets": 2853
+    },
+    "test": {
+     "units": 2750,
+     "targets": 2750
+    },
+    "drop": {
+     "units": 156239,
+     "targets": 10096
+    }
+   },
+   "pct_targets_held_out": 26.23,
+   "test_nn_um": {
+    "median": 1124.7,
+    "p10": 1025.8,
+    "p90": 1306.6
+   },
+   "checks": {
+    "no_train_within_radius": true,
+    "removed_le_25pct": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/periph_C_control_r1000",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/periph_C_control_r1000.parquet",
+   "description": "Control for periph_C_r1000: same anchors held out; the same number of units removed at random from more than 2000 um away.",
+   "params": {
+    "group": "periph_C",
+    "anchors": [
+     "SIM",
+     "LSr",
+     "VISa"
+    ],
+    "matched_radius_um": 1000,
+    "control_min_um": 2000.0
+   },
+   "counts": {
+    "train": {
+     "units": 459891,
+     "targets": 44147
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 2750,
+     "targets": 2750
+    },
+    "drop": {
+     "units": 155251,
+     "targets": 9108
+    }
+   },
+   "pct_targets_held_out": 26.23,
+   "test_nn_um": {
+    "median": 254.1,
+    "p10": 101.9,
+    "p90": 382.7
+   },
+   "checks": {
+    "removal_matched": true,
+    "removals_outside_control_min": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/periph_D_r250",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/periph_D_r250.parquet",
+   "description": "IRN, EPd held out with every unit within 250 um of them removed from training.",
+   "params": {
+    "group": "periph_D",
+    "anchors": [
+     "IRN",
+     "EPd"
+    ],
+    "radius_um": 250,
+    "pct_targets_removed_census_def": 2.64
+   },
+   "counts": {
+    "train": {
+     "units": 575175,
+     "targets": 54426
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 836,
+     "targets": 836
+    },
+    "drop": {
+     "units": 41881,
+     "targets": 743
+    }
+   },
+   "pct_targets_held_out": 9.06,
+   "test_nn_um": {
+    "median": 348.3,
+    "p10": 270.0,
+    "p90": 440.8
+   },
+   "checks": {
+    "no_train_within_radius": true,
+    "removed_le_25pct": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/periph_D_r500",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/periph_D_r500.parquet",
+   "description": "IRN, EPd held out with every unit within 500 um of them removed from training.",
+   "params": {
+    "group": "periph_D",
+    "anchors": [
+     "IRN",
+     "EPd"
+    ],
+    "radius_um": 500,
+    "pct_targets_removed_census_def": 5.08
+   },
+   "counts": {
+    "train": {
+     "units": 560171,
+     "targets": 53011
+    },
+    "val": {
+     "units": 3794,
+     "targets": 3794
+    },
+    "test": {
+     "units": 836,
+     "targets": 836
+    },
+    "drop": {
+     "units": 56932,
+     "targets": 2205
+    }
+   },
+   "pct_targets_held_out": 11.42,
+   "test_nn_um": {
+    "median": 561.4,
+    "p10": 510.5,
+    "p90": 707.7
+   },
+   "checks": {
+    "no_train_within_radius": true,
+    "removed_le_25pct": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/periph_D_r1000",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/periph_D_r1000.parquet",
+   "description": "IRN, EPd held out with every unit within 1000 um of them removed from training.",
+   "params": {
+    "group": "periph_D",
+    "anchors": [
+     "IRN",
+     "EPd"
+    ],
+    "radius_um": 1000,
+    "pct_targets_removed_census_def": 12.21
+   },
+   "counts": {
+    "train": {
+     "units": 513364,
+     "targets": 49039
+    },
+    "val": {
+     "units": 3501,
+     "targets": 3501
+    },
+    "test": {
+     "units": 836,
+     "targets": 836
+    },
+    "drop": {
+     "units": 104032,
+     "targets": 6470
+    }
+   },
+   "pct_targets_held_out": 18.06,
+   "test_nn_um": {
+    "median": 1238.1,
+    "p10": 1019.2,
+    "p90": 1592.0
+   },
+   "checks": {
+    "no_train_within_radius": true,
+    "removed_le_25pct": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/periph_D_control_r1000",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/periph_D_control_r1000.parquet",
+   "description": "Control for periph_D_r1000: same anchors held out; the same number of units removed at random from more than 2000 um away.",
+   "params": {
+    "group": "periph_D",
+    "anchors": [
+     "IRN",
+     "EPd"
+    ],
+    "matched_radius_um": 1000,
+    "control_min_um": 2000.0
+   },
+   "counts": {
+    "train": {
+     "units": 513364,
+     "targets": 49039
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 836,
+     "targets": 836
+    },
+    "drop": {
+     "units": 103692,
+     "targets": 6130
+    }
+   },
+   "pct_targets_held_out": 18.06,
+   "test_nn_um": {
+    "median": 166.9,
+    "p10": 52.5,
+    "p90": 286.6
+   },
+   "checks": {
+    "removal_matched": true,
+    "removals_outside_control_min": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/far_IRN_r2000",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/far_IRN_r2000.parquet",
+   "description": "IRN held out with every unit within 2000 um of them removed from training.",
+   "params": {
+    "group": "far_IRN",
+    "anchors": [
+     "IRN"
+    ],
+    "radius_um": 2000,
+    "pct_targets_removed_census_def": 16.19
+   },
+   "counts": {
+    "train": {
+     "units": 485302,
+     "targets": 47217
+    },
+    "val": {
+     "units": 2937,
+     "targets": 2937
+    },
+    "test": {
+     "units": 663,
+     "targets": 663
+    },
+    "drop": {
+     "units": 132831,
+     "targets": 9029
+    }
+   },
+   "pct_targets_held_out": 21.1,
+   "test_nn_um": {
+    "median": 2309.3,
+    "p10": 2061.1,
+    "p90": 2629.7
+   },
+   "checks": {
+    "no_train_within_radius": true,
+    "removed_le_25pct": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/far_IRN_control_r2000",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/far_IRN_control_r2000.parquet",
+   "description": "Control for far_IRN_r2000: same anchors held out; the same number of units removed at random from more than 2000 um away.",
+   "params": {
+    "group": "far_IRN",
+    "anchors": [
+     "IRN"
+    ],
+    "matched_radius_um": 2000,
+    "control_min_um": 2000.0
+   },
+   "counts": {
+    "train": {
+     "units": 485302,
+     "targets": 47217
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 663,
+     "targets": 663
+    },
+    "drop": {
+     "units": 131927,
+     "targets": 8125
+    }
+   },
+   "pct_targets_held_out": 21.1,
+   "test_nn_um": {
+    "median": 155.6,
+    "p10": 40.3,
+    "p90": 275.6
+   },
+   "checks": {
+    "removal_matched": true,
+    "removals_outside_control_min": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/far_PIR_r2000",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/far_PIR_r2000.parquet",
+   "description": "PIR held out with every unit within 2000 um of them removed from training.",
+   "params": {
+    "group": "far_PIR",
+    "anchors": [
+     "PIR"
+    ],
+    "radius_um": 2000,
+    "pct_targets_removed_census_def": 18.09
+   },
+   "counts": {
+    "train": {
+     "units": 484792,
+     "targets": 46047
+    },
+    "val": {
+     "units": 2975,
+     "targets": 2975
+    },
+    "test": {
+     "units": 521,
+     "targets": 521
+    },
+    "drop": {
+     "units": 133445,
+     "targets": 10303
+    }
+   },
+   "pct_targets_held_out": 23.06,
+   "test_nn_um": {
+    "median": 2145.5,
+    "p10": 2011.1,
+    "p90": 2366.2
+   },
+   "checks": {
+    "no_train_within_radius": true,
+    "removed_le_25pct": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/far_PIR_control_r2000",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/far_PIR_control_r2000.parquet",
+   "description": "Control for far_PIR_r2000: same anchors held out; the same number of units removed at random from more than 2000 um away.",
+   "params": {
+    "group": "far_PIR",
+    "anchors": [
+     "PIR"
+    ],
+    "matched_radius_um": 2000,
+    "control_min_um": 2000.0
+   },
+   "counts": {
+    "train": {
+     "units": 484792,
+     "targets": 46047
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 521,
+     "targets": 521
+    },
+    "drop": {
+     "units": 132579,
+     "targets": 9437
+    }
+   },
+   "pct_targets_held_out": 23.06,
+   "test_nn_um": {
+    "median": 286.7,
+    "p10": 120.2,
+    "p90": 466.8
+   },
+   "checks": {
+    "removal_matched": true,
+    "removals_outside_control_min": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/far_VISa_r2000",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/far_VISa_r2000.parquet",
+   "description": "VISa held out with every unit within 2000 um of them removed from training.",
+   "params": {
+    "group": "far_VISa",
+    "anchors": [
+     "VISa"
+    ],
+    "radius_um": 2000,
+    "pct_targets_removed_census_def": 20.16
+   },
+   "counts": {
+    "train": {
+     "units": 457597,
+     "targets": 44285
+    },
+    "val": {
+     "units": 3496,
+     "targets": 3496
+    },
+    "test": {
+     "units": 824,
+     "targets": 824
+    },
+    "drop": {
+     "units": 159816,
+     "targets": 11241
+    }
+   },
+   "pct_targets_held_out": 26.0,
+   "test_nn_um": {
+    "median": 2177.7,
+    "p10": 2052.4,
+    "p90": 2350.7
+   },
+   "checks": {
+    "no_train_within_radius": true,
+    "removed_le_25pct": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "distance_ladder/far_VISa_control_r2000",
+   "regime": "distance_ladder",
+   "path": "distance_ladder/far_VISa_control_r2000.parquet",
+   "description": "Control for far_VISa_r2000: same anchors held out; the same number of units removed at random from more than 2000 um away.",
+   "params": {
+    "group": "far_VISa",
+    "anchors": [
+     "VISa"
+    ],
+    "matched_radius_um": 2000,
+    "control_min_um": 2000.0
+   },
+   "counts": {
+    "train": {
+     "units": 457597,
+     "targets": 44285
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 824,
+     "targets": 824
+    },
+    "drop": {
+     "units": 159471,
+     "targets": 10896
+    }
+   },
+   "pct_targets_held_out": 26.0,
+   "test_nn_um": {
+    "median": 209.5,
+    "p10": 89.8,
+    "p90": 353.1
+   },
+   "checks": {
+    "removal_matched": true,
+    "removals_outside_control_min": true,
+    "val_test_only_targets": true
+   }
+  },
+  {
+   "id": "functional/foldA",
+   "regime": "functional",
+   "path": "functional/foldA.parquet",
+   "description": "Functional fold A: 15 regions of profile cluster 1 held out (OOD) plus 10 random target-matched regions (ID control); 12 validation regions held out.",
+   "params": {
+    "k": 7,
+    "cluster": 1,
+    "ood_regions": [
+     "IP",
+     "LAV",
+     "MS",
+     "MV",
+     "NLL",
+     "PARN",
+     "PB",
+     "PRNr",
+     "PYR",
+     "SPIV",
+     "SPVO",
+     "SUV",
+     "UVU",
+     "V",
+     "VCO"
+    ],
+    "id_regions": [
+     "AUDv",
+     "CA3",
+     "DCO",
+     "DG",
+     "LD",
+     "MG",
+     "PAG",
+     "SCs",
+     "SNr",
+     "VISpm"
+    ],
+    "val_regions": [
+     "ACB",
+     "CENT3",
+     "COPY",
+     "CS",
+     "Eth",
+     "ORBvl",
+     "PRE",
+     "RN",
+     "SMT",
+     "SPVI",
+     "SSp-tr",
+     "VISl"
+    ],
+    "profile_ratio": 1.621,
+    "profile_dist_median": {
+     "ood": 1.63,
+     "id": 1.006
+    }
+   },
+   "counts": {
+    "train": {
+     "units": 504364,
+     "targets": 47082
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 8923,
+     "targets": 8923
+    },
+    "drop": {
+     "units": 104605,
+     "targets": 0
+    }
+   },
+   "pct_targets_held_out": 21.33,
+   "test_nn_um": {
+    "median": 275.9,
+    "p10": 94.0,
+    "p90": 464.7
+   },
+   "checks": {
+    "held_regions_absent_from_train_and_val": true,
+    "ood_id_disjoint": true,
+    "profile_ratio_ge_1.2": true,
+    "id_target_matched": true,
+    "val_test_only_targets": true
+   },
+   "test_nn_feat_median": {
+    "ood": 2.615,
+    "id": 2.315
+   },
+   "test_nn_profile_median": {
+    "ood": 1.63,
+    "id": 1.006
+   },
+   "test_nn_um_by_group": {
+    "ood": 287.9,
+    "id": 258.9
+   }
+  },
+  {
+   "id": "functional/foldB",
+   "regime": "functional",
+   "path": "functional/foldB.parquet",
+   "description": "Functional fold B: 8 regions of profile cluster 3 held out (OOD) plus 8 random target-matched regions (ID control); 12 validation regions held out.",
+   "params": {
+    "k": 7,
+    "cluster": 3,
+    "ood_regions": [
+     "DEC",
+     "GRN",
+     "IRN",
+     "MDRN",
+     "NTS",
+     "PGRN",
+     "PRNc",
+     "TRN"
+    ],
+    "id_regions": [
+     "BLA",
+     "BMA",
+     "CA3",
+     "EPd",
+     "RSPd",
+     "SF",
+     "SNr",
+     "SSp-ul"
+    ],
+    "val_regions": [
+     "ACB",
+     "CENT3",
+     "COPY",
+     "CS",
+     "Eth",
+     "ORBvl",
+     "PRE",
+     "RN",
+     "SMT",
+     "SPVI",
+     "SSp-tr",
+     "VISl"
+    ],
+    "profile_ratio": 2.069,
+    "profile_dist_median": {
+     "ood": 2.082,
+     "id": 1.006
+    }
+   },
+   "counts": {
+    "train": {
+     "units": 546201,
+     "targets": 51803
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 4202,
+     "targets": 4202
+    },
+    "drop": {
+     "units": 67489,
+     "targets": 0
+    }
+   },
+   "pct_targets_held_out": 13.44,
+   "test_nn_um": {
+    "median": 272.1,
+    "p10": 79.6,
+    "p90": 474.7
+   },
+   "checks": {
+    "held_regions_absent_from_train_and_val": true,
+    "ood_id_disjoint": true,
+    "profile_ratio_ge_1.2": true,
+    "id_target_matched": true,
+    "val_test_only_targets": true
+   },
+   "test_nn_feat_median": {
+    "ood": 2.765,
+    "id": 2.274
+   },
+   "test_nn_profile_median": {
+    "ood": 2.082,
+    "id": 1.006
+   },
+   "test_nn_um_by_group": {
+    "ood": 340.5,
+    "id": 217.6
+   }
+  },
+  {
+   "id": "functional/foldC",
+   "regime": "functional",
+   "path": "functional/foldC.parquet",
+   "description": "Functional fold C: 9 regions of profile cluster 4 held out (OOD) plus 9 random target-matched regions (ID control); 12 validation regions held out.",
+   "params": {
+    "k": 7,
+    "cluster": 4,
+    "ood_regions": [
+     "ANcr1",
+     "ANcr2",
+     "APN",
+     "CUL4 5",
+     "IC",
+     "PFL",
+     "PRM",
+     "PSV",
+     "SIM"
+    ],
+    "id_regions": [
+     "BMA",
+     "CENT2",
+     "LSc",
+     "LSr",
+     "MOp",
+     "PPN",
+     "SSp-m",
+     "VAL",
+     "VISa"
+    ],
+    "val_regions": [
+     "ACB",
+     "CENT3",
+     "COPY",
+     "CS",
+     "Eth",
+     "ORBvl",
+     "PRE",
+     "RN",
+     "SMT",
+     "SPVI",
+     "SSp-tr",
+     "VISl"
+    ],
+    "profile_ratio": 1.931,
+    "profile_dist_median": {
+     "ood": 1.779,
+     "id": 0.921
+    }
+   },
+   "counts": {
+    "train": {
+     "units": 505191,
+     "targets": 45622
+    },
+    "val": {
+     "units": 3841,
+     "targets": 3841
+    },
+    "test": {
+     "units": 10383,
+     "targets": 10383
+    },
+    "drop": {
+     "units": 102318,
+     "targets": 0
+    }
+   },
+   "pct_targets_held_out": 23.77,
+   "test_nn_um": {
+    "median": 350.8,
+    "p10": 119.1,
+    "p90": 1047.4
+   },
+   "checks": {
+    "held_regions_absent_from_train_and_val": true,
+    "ood_id_disjoint": true,
+    "profile_ratio_ge_1.2": true,
+    "id_target_matched": true,
+    "val_test_only_targets": true
+   },
+   "test_nn_feat_median": {
+    "ood": 2.429,
+    "id": 2.348
+   },
+   "test_nn_profile_median": {
+    "ood": 1.779,
+    "id": 0.921
+   },
+   "test_nn_um_by_group": {
+    "ood": 584.9,
+    "id": 280.5
+   }
+  }
+ ],
+ "functional_regions": {
+  "profile_space": "mean of featurized target units' 19-PC functional coordinates (same space as func_type)",
+  "profile_min_units": 20,
+  "linkage": "ward",
+  "k": 7,
+  "k_gaps": {
+   "6": 0.619,
+   "7": 1.182,
+   "8": 0.112,
+   "9": 0.496,
+   "10": 0.835,
+   "11": 0.322,
+   "12": 0.207
+  },
+  "id_pool": "test regions outside every passing OOD cluster",
+  "min_ratio": 1.2,
+  "min_ood_targets": 1000,
+  "max_ood_share": 0.15,
+  "id_match_tol": 0.1,
+  "candidates": [
+   {
+    "cluster": 1,
+    "ood_regions": [
+     "IP",
+     "LAV",
+     "MS",
+     "MV",
+     "NLL",
+     "PARN",
+     "PB",
+     "PRNr",
+     "PYR",
+     "SPIV",
+     "SPVO",
+     "SUV",
+     "UVU",
+     "V",
+     "VCO"
+    ],
+    "id_regions": [
+     "AUDv",
+     "CA3",
+     "DCO",
+     "DG",
+     "LD",
+     "MG",
+     "PAG",
+     "SCs",
+     "SNr",
+     "VISpm"
+    ],
+    "ood_targets": 4456,
+    "id_targets": 4467,
+    "profile_dist_median": {
+     "ood": 1.63,
+     "id": 1.006
+    },
+    "ratio": 1.621,
+    "size_ok": true,
+    "passes": true,
+    "fold": "A"
+   },
+   {
+    "cluster": 2,
+    "ood_regions": [
+     "CENT2",
+     "DCO",
+     "DN",
+     "GPe",
+     "MOB",
+     "MRN",
+     "NOD",
+     "PAG",
+     "PPN",
+     "SCm",
+     "SI",
+     "SNr",
+     "ZI"
+    ],
+    "id_regions": [
+     "AON",
+     "CUL4 5",
+     "LD",
+     "LGd",
+     "LGv",
+     "LHA",
+     "LSc",
+     "MD",
+     "NLL",
+     "ORBm",
+     "PARN",
+     "PSV",
+     "PYR",
+     "SPIV",
+     "SSp-m",
+     "SSp-ul",
+     "UVU",
+     "VISam",
+     "VISp",
+     "VM"
+    ],
+    "ood_targets": 7463,
+    "id_targets": 6934,
+    "profile_dist_median": {
+     "ood": 1.239,
+     "id": 1.211
+    },
+    "ratio": 1.023,
+    "size_ok": true,
+    "passes": false,
+    "fold": null
+   },
+   {
+    "cluster": 3,
+    "ood_regions": [
+     "DEC",
+     "GRN",
+     "IRN",
+     "MDRN",
+     "NTS",
+     "PGRN",
+     "PRNc",
+     "TRN"
+    ],
+    "id_regions": [
+     "BLA",
+     "BMA",
+     "CA3",
+     "EPd",
+     "RSPd",
+     "SF",
+     "SNr",
+     "SSp-ul"
+    ],
+    "ood_targets": 2180,
+    "id_targets": 2022,
+    "profile_dist_median": {
+     "ood": 2.082,
+     "id": 1.006
+    },
+    "ratio": 2.069,
+    "size_ok": true,
+    "passes": true,
+    "fold": "B"
+   },
+   {
+    "cluster": 4,
+    "ood_regions": [
+     "ANcr1",
+     "ANcr2",
+     "APN",
+     "CUL4 5",
+     "IC",
+     "PFL",
+     "PRM",
+     "PSV",
+     "SIM"
+    ],
+    "id_regions": [
+     "BMA",
+     "CENT2",
+     "LSc",
+     "LSr",
+     "MOp",
+     "PPN",
+     "SSp-m",
+     "VAL",
+     "VISa"
+    ],
+    "ood_targets": 5407,
+    "id_targets": 4976,
+    "profile_dist_median": {
+     "ood": 1.779,
+     "id": 0.921
+    },
+    "ratio": 1.931,
+    "size_ok": true,
+    "passes": true,
+    "fold": "C"
+   },
+   {
+    "cluster": 5,
+    "ood_regions": [
+     "AM",
+     "AV",
+     "CA3",
+     "CP",
+     "LD",
+     "LGd",
+     "LGv",
+     "LHA",
+     "LP",
+     "MD",
+     "MG",
+     "PF",
+     "PO",
+     "POST",
+     "PoT",
+     "RT",
+     "SCs",
+     "SF",
+     "SGN",
+     "SSp-ll",
+     "SSp-m",
+     "SSp-ul",
+     "VAL",
+     "VM",
+     "VPL",
+     "VPM"
+    ],
+    "id_regions": [
+     "ACAd",
+     "ANcr1",
+     "AUDp",
+     "CENT2",
+     "CUL4 5",
+     "DG",
+     "DN",
+     "IC",
+     "IP",
+     "LAV",
+     "LSc",
+     "MOB",
+     "MOs",
+     "NTS",
+     "PARN",
+     "PB",
+     "PPN",
+     "PRNr",
+     "PSV",
+     "ProS",
+     "RSPd",
+     "SI",
+     "SIM",
+     "SSp-bfd",
+     "TEa",
+     "TTd",
+     "VISa",
+     "VISam",
+     "VISp",
+     "ZI"
+    ],
+    "ood_targets": 14130,
+    "id_targets": 13052,
+    "profile_dist_median": {
+     "ood": 1.455,
+     "id": 1.169
+    },
+    "ratio": 1.245,
+    "size_ok": false,
+    "passes": false,
+    "fold": null
+   },
+   {
+    "cluster": 6,
+    "ood_regions": [
+     "ACAd",
+     "ACAv",
+     "AId",
+     "AIv",
+     "AUDv",
+     "BST",
+     "DP",
+     "ENTl",
+     "ILA",
+     "LSr",
+     "LSv",
+     "MEA",
+     "ORBm",
+     "PL",
+     "RSPagl",
+     "TEa",
+     "TTd",
+     "VISa",
+     "VISam",
+     "VISpm"
+    ],
+    "id_regions": [
+     "ANcr1",
+     "AUDp",
+     "CEA",
+     "MOp",
+     "MRN",
+     "PoT",
+     "RSPd",
+     "SSp-ll",
+     "SSp-ul",
+     "VISp"
+    ],
+    "ood_targets": 6076,
+    "id_targets": 6034,
+    "profile_dist_median": {
+     "ood": 1.069,
+     "id": 1.022
+    },
+    "ratio": 1.046,
+    "size_ok": true,
+    "passes": false,
+    "fold": null
+   },
+   {
+    "cluster": 7,
+    "ood_regions": [
+     "AON",
+     "AUDd",
+     "AUDp",
+     "BLA",
+     "BMA",
+     "CA1",
+     "CEA",
+     "DG",
+     "ENTm",
+     "EPd",
+     "EPv",
+     "LSc",
+     "MOp",
+     "MOs",
+     "ORBl",
+     "PAR",
+     "PIR",
+     "POL",
+     "ProS",
+     "RSPd",
+     "RSPv",
+     "SSp-bfd",
+     "SSs",
+     "SUB",
+     "VISp"
+    ],
+    "id_regions": [
+     "AId",
+     "ANcr2",
+     "BST",
+     "GPe",
+     "LP",
+     "LSv",
+     "MEA",
+     "MRN",
+     "PB",
+     "PL",
+     "POST",
+     "PRNr",
+     "PSV",
+     "RSPagl",
+     "RT",
+     "SF",
+     "SPIV",
+     "TEa",
+     "TRN",
+     "V",
+     "VAL",
+     "VM",
+     "VPM"
+    ],
+    "ood_targets": 11526,
+    "id_targets": 10600,
+    "profile_dist_median": {
+     "ood": 1.279,
+     "id": 1.009
+    },
+    "ratio": 1.267,
+    "size_ok": false,
+    "passes": false,
+    "fold": null
+   }
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-02T19:05:34Z",
+   "change": "random and functional regimes rebuilt to hold out whole Beryl regions (make_splits_regionfix.py); all other manifests, units_index.parquet, regions.csv and time_blocks.json unchanged",
+   "replaced": [
+    "random/seed0-2 (unit-level 15% test / 5% val)",
+    "functional/foldA-D (held-out unit types)"
+   ],
+   "archived_at": "splits/_archive/v1_unit_level_2026-12-02/"
+  }
+ ]
+}

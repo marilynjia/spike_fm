@@ -3,7 +3,7 @@ defaults:
   - model: poyo_1.3M.yaml
   - _self_  # ensures current config overrides defaults
 
-data_root: ../data
+data_root: /data/users/marilyn/spike_fm/data
 epochs: 100
 ckpt_every: 10  # save weights every N epochs (and at the end)
 init_from: null  # checkpoint to continue from; `epochs` then counts additional epochs
@@ -24,7 +24,7 @@ dataset:
   # one session for now: 19e66dc9 (UCLA006), team main split
   recording_ids: [19e66dc9-bf9f-430b-9d6a-acfa85de6fb7]
   # RMS of wheel_vel over 19e66dc9's train trials (normalize_mean is 0, so RMS gives unit variance)
-  normalize_std: 0.876
+  normalize_std: 1.3495
 
 wandb:
   mode: online

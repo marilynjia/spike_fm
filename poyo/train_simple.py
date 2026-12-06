@@ -9,8 +9,9 @@ import torchmetrics
 import wandb
 from poyo.datasets.wrapper import PoyoDatasetWrapper
 from poyo.unit_encoder import UnitFeatureEncoder, load_with_encoder
+from preprocessing.add_splits import load_session_times
 from hydra.core.hydra_config import HydraConfig
-from hydra.utils import instantiate
+from hydra.utils import instantiate, to_absolute_path
 from omegaconf import DictConfig, OmegaConf
 from tqdm import tqdm
 from poyo.utils import (
@@ -27,6 +28,28 @@ from torch_brain.samplers import (
     RandomFixedWindowSampler,
     SequentialFixedWindowSampler,
 )
+
+
+ROLE_TRAIN, ROLE_VAL, ROLE_TEST = 1, 2, 3
+
+
+class RoleFilter:
+    """Drop spikes of units whose role (in the split's manifest) is not allowed, then tokenize.
+
+    Every unit keeps its row in data.units (and so in the vocab and feature table); only its
+    spikes are removed. A class rather than a lambda so DataLoader workers can pickle it.
+    """
+
+    def __init__(self, tokenize, split_id, roles):
+        self.tokenize = tokenize
+        self.role_attr = "role__" + split_id.replace("/", "__")
+        self.roles = list(roles)
+
+    def __call__(self, data):
+        role = np.asarray(getattr(data.units, self.role_attr))
+        keep = np.isin(role[np.asarray(data.spikes.unit_index)], self.roles)
+        data.spikes = data.spikes.select_by_mask(keep)
+        return self.tokenize(data)
 
 
 @hydra.main(version_base="1.3", config_path="./configs")
@@ -58,9 +81,8 @@ def main(cfg: DictConfig):
                 cfg.model,
                 cfg.init_from,
                 train_ds,
-                cfg.unit_encoder.hidden_dim,
-                cfg.unit_encoder.waveforms,
-                cfg.unit_encoder.get("anatomy", False),
+                hidden_dim=cfg.unit_encoder.hidden_dim,
+                anatomy=cfg.unit_encoder.get("anatomy", False),
             )
             model.unit_emb.coord_jitter_mm = cfg.unit_encoder.get("coord_jitter_um", 0.0) / 1e3
         else:
@@ -72,16 +94,23 @@ def main(cfg: DictConfig):
         model.init_vocabs(train_ds)
         if use_encoder:
             # unit embeddings come from unit features instead of a lookup table
+            if not cfg.get("split"):
+                raise ValueError("unit_encoder needs cfg.split (e.g. region_kfold/fold0)")
+            session_times = load_session_times(to_absolute_path(cfg.session_times))
             model.unit_emb = UnitFeatureEncoder.from_model(
                 model,
                 train_ds,
-                cfg.unit_encoder.hidden_dim,
-                cfg.unit_encoder.waveforms,
-                cfg.unit_encoder.get("anatomy", False),
-                cfg.unit_encoder.get("coord_jitter_um", 0.0),
+                cfg.split,
+                session_times,
+                hidden_dim=cfg.unit_encoder.hidden_dim,
+                population=cfg.unit_encoder.get("population", True),
+                waveforms=cfg.unit_encoder.waveforms,
+                anatomy=cfg.unit_encoder.get("anatomy", False),
+                coord_jitter_um=cfg.unit_encoder.get("coord_jitter_um", 0.0),
             )
             logger.info(
                 f"Unit embeddings: UnitFeatureEncoder ({model.unit_emb.features.shape[1]} features, "
+                f"population={cfg.unit_encoder.get('population', True)}, "
                 f"anatomy={cfg.unit_encoder.get('anatomy', False)}, "
                 f"jitter={cfg.unit_encoder.get('coord_jitter_um', 0.0)} um)"
             )
@@ -96,8 +125,17 @@ def main(cfg: DictConfig):
         model.unit_emb.weight.requires_grad_(False)
         logger.info("Unit embeddings: zeroed and frozen (identity ablation)")
     model = model.to(device)
-    train_ds = PoyoDatasetWrapper(train_ds, model.tokenize)
-    val_ds = PoyoDatasetWrapper(val_ds, model.tokenize)
+    if cfg.get("split"):
+        # held-out units never enter training: keep only TRAIN units' spikes, as context and
+        # target. Validation here = train units on val blocks (in-region R^2, for monitoring);
+        # the held-out (test-unit) score is computed separately, in the evaluation script.
+        train_ds = PoyoDatasetWrapper(train_ds, RoleFilter(model.tokenize, cfg.split, [ROLE_TRAIN]))
+        val_ds = PoyoDatasetWrapper(val_ds, RoleFilter(model.tokenize, cfg.split, [ROLE_TRAIN]))
+        logger.info(f"Split {cfg.split}: inputs restricted to train units")
+    else:
+        logger.warning("no cfg.split: all units are used (no region holdout)")
+        train_ds = PoyoDatasetWrapper(train_ds, model.tokenize)
+        val_ds = PoyoDatasetWrapper(val_ds, model.tokenize)
 
     # Samplers
     train_sampler = RandomFixedWindowSampler(

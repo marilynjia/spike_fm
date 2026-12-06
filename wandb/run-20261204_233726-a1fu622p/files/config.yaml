@@ -1,0 +1,63 @@
+_wandb:
+    value:
+        cli_version: 0.30.0
+        e:
+            4llqv1o5iuvx7rofebxcdgubjcux92nf:
+                args:
+                    - --config-name
+                    - train_ibl
+                    - epochs=2
+                    - data_root=data/ibl_bwm
+                    - +split=region_kfold/fold0
+                    - +session_times=splits/v1/session_times.csv
+                    - unit_encoder.enabled=true
+                    - +unit_encoder.population=true
+                    - unit_encoder.waveforms=true
+                    - dataset.normalize_std=1.349
+                    - dataset.recording_ids=[02fbb6da-3034-47d6-a61b-7d06c796a830,03063955-2523-47bd-ae57-f7489dd40f15]
+                cpu_count: 4
+                cpu_count_logical: 8
+                cudaVersion: "13.2"
+                disk:
+                    /:
+                        total: "536791199744"
+                        used: "431575003136"
+                email: jia.marilyn@gmail.com
+                executable: /data/users/marilyn/spike_fm/.venv/bin/python
+                git:
+                    commit: 83ed41f7cb269b963f391fdd6a80e5db81bd9147
+                    remote: git@github.com:marilynjia/spike_fm.git
+                gpu: Tesla T4
+                gpu_count: 1
+                gpu_nvidia:
+                    - architecture: Turing
+                      cudaCores: 2560
+                      memoryTotal: "16106127360"
+                      name: Tesla T4
+                      uuid: GPU-0213a3dc-1ded-81e3-9526-75e21d87d9e1
+                host: ip-172-31-10-109.us-west-1.compute.internal
+                memory:
+                    total: "33261817856"
+                os: Linux-6.12.113-138.209.amzn2023.x86_64-x86_64-with-glibc2.34
+                program: -m poyo.train_simple
+                python: CPython 3.13.16
+                root: /data/users/marilyn/spike_fm
+                startedAt: "2026-12-04T23:37:26.346588Z"
+                writerId: 4llqv1o5iuvx7rofebxcdgubjcux92nf
+        m: []
+        python_version: 3.13.16
+        t:
+            "1":
+                - 1
+                - 30
+                - 50
+            "2":
+                - 1
+                - 30
+                - 50
+            "3":
+                - 13
+            "4": 3.13.16
+            "5": 0.30.0
+            "12": 0.30.0
+            "13": linux-x86_64

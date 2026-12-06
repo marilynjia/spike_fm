@@ -1,0 +1,2707 @@
+loaded region_kfold/fold0: 621,733 units, 459 sessions
+0c828385-6dd6-4842-a702-c5075f5f5e81.h5:
+  time (team time blocks)
+    train  190 trials,    266 s
+    valid   71 trials,     99 s
+    test   170 trials,    238 s
+  units region_kfold/fold0: train 123, val 0, test 9, drop 1
+0cbeae00-e229-4b7d-bdcc-1b0569d7e0c3.h5:
+  time (team time blocks)
+    train  217 trials,    304 s
+    valid   82 trials,    115 s
+    test   185 trials,    259 s
+  units region_kfold/fold0: train 139, val 0, test 29, drop 3
+0cc486c3-8c7b-494d-aa04-b70e2690bcba.h5:
+  time (team time blocks)
+    train  159 trials,    223 s
+    valid   84 trials,    118 s
+    test   174 trials,    244 s
+  units region_kfold/fold0: train 108, val 0, test 23, drop 4
+0cf6d255-8f2f-463e-84fb-c54bacb79f51.h5:
+  time (team time blocks)
+    train  167 trials,    234 s
+    valid   62 trials,     87 s
+    test   145 trials,    203 s
+  units region_kfold/fold0: train 96, val 0, test 13, drop 1
+0deb75fb-9088-42d9-b744-012fb8fc4afb.h5:
+  time (team time blocks)
+    train   91 trials,    127 s
+    valid   30 trials,     42 s
+    test    73 trials,    102 s
+  units region_kfold/fold0: train 36, val 30, test 5, drop 4
+0f25376f-2b78-4ddc-8c39-b6cdbe7bf5b9.h5:
+  time (team time blocks)
+    train  146 trials,    204 s
+    valid   32 trials,     45 s
+    test    81 trials,    113 s
+  units region_kfold/fold0: train 59, val 23, test 87, drop 3
+0f77ca5d-73c2-45bd-aa4c-4c5ed275dbde.h5:
+  time (team time blocks)
+    train  263 trials,    368 s
+    valid   94 trials,    132 s
+    test   212 trials,    297 s
+  units region_kfold/fold0: train 272, val 1, test 4, drop 5
+10fac7a1-919d-4ca7-83c4-4675bd8d9416.h5:
+  time (team time blocks)
+    train  168 trials,    235 s
+    valid   50 trials,     70 s
+    test   145 trials,    203 s
+  units region_kfold/fold0: train 134, val 0, test 6, drop 0
+11163613-a6c9-4975-9586-84dc00481547.h5: skipped (in session_exclusions.csv)
+111c1762-7908-47e0-9f40-2f2ee55b6505.h5:
+  time (team time blocks)
+    train  127 trials,    178 s
+    valid   73 trials,    102 s
+    test   139 trials,    195 s
+  units region_kfold/fold0: train 309, val 22, test 20, drop 7
+113c5b6c-940e-4b21-b462-789b4c2be0e5.h5:
+  time (team time blocks)
+    train  134 trials,    188 s
+    valid   44 trials,     62 s
+    test    93 trials,    130 s
+  units region_kfold/fold0: train 107, val 0, test 20, drop 3
+1191f865-b10a-45c8-9c48-24a980fd9402.h5:
+  time (team time blocks)
+    train  248 trials,    347 s
+    valid  123 trials,    172 s
+    test   261 trials,    365 s
+  units region_kfold/fold0: train 69, val 138, test 21, drop 24
+12dc8b34-b18e-4cdd-90a9-da134a9be79c.h5:
+  time (team time blocks)
+    train  165 trials,    231 s
+    valid   59 trials,     83 s
+    test   174 trials,    244 s
+  units region_kfold/fold0: train 23, val 0, test 8, drop 1
+14127fdb-2e66-4823-b124-f49c128ba94d.h5:
+  time (team time blocks)
+    train  142 trials,    199 s
+    valid   60 trials,     84 s
+    test   134 trials,    188 s
+  units region_kfold/fold0: train 171, val 14, test 0, drop 1
+1425bd6f-c625-4f6a-b237-dc5bcfc42c87.h5:
+  time (team time blocks)
+    train  266 trials,    372 s
+    valid  106 trials,    148 s
+    test   221 trials,    309 s
+  units region_kfold/fold0: train 21, val 7, test 30, drop 1
+15763234-d21e-491f-a01b-1238eb96d389.h5:
+  time (team time blocks)
+    train  204 trials,    286 s
+    valid  101 trials,    141 s
+    test   224 trials,    314 s
+  units region_kfold/fold0: train 58, val 15, test 89, drop 10
+158d5d35-a2ab-4a76-87b0-51048c5d5283.h5:
+  time (team time blocks)
+    train  170 trials,    238 s
+    valid   26 trials,     36 s
+    test    45 trials,     63 s
+  units region_kfold/fold0: train 105, val 0, test 0, drop 0
+15948667-747b-4702-9d53-354ac70e9119.h5:
+  time (team time blocks)
+    train   71 trials,     99 s
+    valid   48 trials,     67 s
+    test    50 trials,     70 s
+  units region_kfold/fold0: train 228, val 20, test 38, drop 1
+15b69921-d471-4ded-8814-2adad954bcd8.h5: skipped (in session_exclusions.csv)
+15f742e1-1043-45c9-9504-f1e8a53c1744.h5:
+  time (team time blocks)
+    train  192 trials,    269 s
+    valid   79 trials,    111 s
+    test   172 trials,    241 s
+  units region_kfold/fold0: train 85, val 0, test 4, drop 0
+loaded region_kfold/fold0: 621,733 units, 459 sessions
+004d8fd5-41e7-4f1b-a45b-0d4ad76fe446.h5: skipped (in session_exclusions.csv)
+02fbb6da-3034-47d6-a61b-7d06c796a830.h5:
+  time (team time blocks)
+    train  192 trials,    269 s
+    valid   74 trials,    104 s
+    test   155 trials,    217 s
+  units region_kfold/fold0: train 57, val 0, test 39, drop 0
+03063955-2523-47bd-ae57-f7489dd40f15.h5:
+  time (team time blocks)
+    train  195 trials,    273 s
+    valid  109 trials,    153 s
+    test   202 trials,    283 s
+  units region_kfold/fold0: train 136, val 4, test 7, drop 4
+032452e9-1886-449d-9c13-0f192572e19f.h5:
+  time (team time blocks)
+    train  160 trials,    224 s
+    valid   38 trials,     53 s
+    test    96 trials,    134 s
+  units region_kfold/fold0: train 7, val 23, test 0, drop 3
+032ffcdf-7692-40b3-b9ff-8def1fc18b2e.h5:
+  time (team time blocks)
+    train   83 trials,    116 s
+    valid   41 trials,     57 s
+    test   111 trials,    155 s
+  units region_kfold/fold0: train 128, val 0, test 3, drop 1
+034e726f-b35f-41e0-8d6c-a22cc32391fb.h5:
+  time (team time blocks)
+    train  186 trials,    260 s
+    valid   58 trials,     81 s
+    test   162 trials,    227 s
+  units region_kfold/fold0: train 135, val 0, test 5, drop 0
+037d75ca-c90a-43f2-aca6-e86611916779.h5:
+  time (team time blocks)
+    train  270 trials,    378 s
+    valid   82 trials,    115 s
+    test   242 trials,    339 s
+  units region_kfold/fold0: train 96, val 0, test 36, drop 2
+03cf52f6-fba6-4743-a42e-dd1ac3072343.h5:
+  time (team time blocks)
+    train  131 trials,    183 s
+    valid   30 trials,     42 s
+    test   125 trials,    175 s
+  units region_kfold/fold0: train 119, val 0, test 0, drop 0
+03d9a098-07bf-4765-88b7-85f8d8f620cc.h5:
+  time (team time blocks)
+    train  167 trials,    234 s
+    valid   39 trials,     55 s
+    test   136 trials,    190 s
+  units region_kfold/fold0: train 99, val 0, test 0, drop 0
+04749a70-ac63-477d-8392-d4d529184fab.h5:
+  time (team time blocks)
+    train  144 trials,    202 s
+    valid   76 trials,    106 s
+    test   104 trials,    146 s
+  units region_kfold/fold0: train 29, val 25, test 17, drop 1
+07dc4b76-5b93-4a03-82a0-b3d9cc73f412.h5:
+  time (team time blocks)
+    train  187 trials,    262 s
+    valid   79 trials,    111 s
+    test   154 trials,    216 s
+  units region_kfold/fold0: train 190, val 5, test 5, drop 1
+0802ced5-33a3-405e-8336-b65ebc5cb07c.h5:
+  time (team time blocks)
+    train  117 trials,    164 s
+    valid   38 trials,     53 s
+    test   101 trials,    141 s
+  units region_kfold/fold0: train 205, val 0, test 157, drop 5
+08102cfc-a040-4bcf-b63c-faa0f4914a6f.h5:
+  time (team time blocks)
+    train   57 trials,     80 s
+    valid   17 trials,     24 s
+    test    44 trials,     62 s
+  units region_kfold/fold0: train 11, val 19, test 0, drop 3
+0841d188-8ef2-4f20-9828-76a94d5343a4.h5:
+  time (team time blocks)
+    train  135 trials,    189 s
+    valid   37 trials,     52 s
+    test    91 trials,    127 s
+  units region_kfold/fold0: train 125, val 0, test 3, drop 0
+09156021-9a1d-4e1d-ae59-48cbde3c5d42.h5:
+  time (team time blocks)
+    train  173 trials,    242 s
+    valid   64 trials,     90 s
+    test   159 trials,    223 s
+  units region_kfold/fold0: train 78, val 0, test 3, drop 0
+09394481-8dd2-4d5c-9327-f2753ede92d7.h5:
+  time (team time blocks)
+    train  165 trials,    231 s
+    valid   78 trials,    109 s
+    test   164 trials,    230 s
+  units region_kfold/fold0: train 257, val 0, test 104, drop 6
+09b2c4d1-058d-4c84-9fd4-97530f85baf6.h5:
+  time (team time blocks)
+    train  177 trials,    248 s
+    valid   54 trials,     76 s
+    test   165 trials,    231 s
+  units region_kfold/fold0: train 265, val 9, test 37, drop 4
+0a018f12-ee06-4b11-97aa-bbbff5448e9f.h5:
+  time (team time blocks)
+    train  107 trials,    150 s
+    valid   60 trials,     84 s
+    test   126 trials,    176 s
+  units region_kfold/fold0: train 124, val 0, test 2, drop 0
+0ac8d013-b91e-4732-bc7b-a1164ff3e445.h5:
+  time (team time blocks)
+    train  268 trials,    375 s
+    valid  112 trials,    157 s
+    test   245 trials,    343 s
+  units region_kfold/fold0: train 87, val 0, test 6, drop 1
+0b7ee1b6-42db-46cd-a465-08f531366187.h5:
+  time (team time blocks)
+    train  248 trials,    347 s
+    valid  107 trials,    150 s
+    test   229 trials,    321 s
+  units region_kfold/fold0: train 55, val 0, test 32, drop 0
+loaded region_kfold/fold0: 621,733 units, 459 sessions
+20c112a1-8a42-44e0-a4cd-e5b932f7bda9.h5:
+  time (team time blocks)
+    train  137 trials,    192 s
+    valid   93 trials,    130 s
+    test   187 trials,    262 s
+  units region_kfold/fold0: train 217, val 47, test 5, drop 7
+21d21fc3-4201-4edc-802a-c67b61952548.h5:
+  time (team time blocks)
+    train  158 trials,    221 s
+    valid   63 trials,     88 s
+    test   131 trials,    183 s
+  units region_kfold/fold0: train 43, val 0, test 11, drop 7
+21e16736-fd59-44c7-b938-9b1333d25da8.h5:
+  time (team time blocks)
+    train  136 trials,    190 s
+    valid   51 trials,     71 s
+    test   140 trials,    196 s
+  units region_kfold/fold0: train 115, val 0, test 17, drop 0
+22e04698-b974-4805-b241-3b547dbf37bf.h5:
+  time (team time blocks)
+    train  122 trials,    171 s
+    valid   39 trials,     55 s
+    test    94 trials,    132 s
+  units region_kfold/fold0: train 150, val 0, test 0, drop 0
+233617ec-c5cf-4eda-afc8-3b1d94f36d73.h5:
+  time (team time blocks)
+    train  151 trials,    211 s
+    valid   88 trials,    123 s
+    test    97 trials,    136 s
+  units region_kfold/fold0: train 79, val 0, test 0, drop 0
+239cdbb1-68e2-4eb0-91d8-ae5ae4001c7a.h5:
+  time (team time blocks)
+    train  127 trials,    178 s
+    valid   59 trials,     83 s
+    test   116 trials,    162 s
+  units region_kfold/fold0: train 108, val 6, test 16, drop 17
+239dd3c9-35f3-4462-95ee-91b822a22e6b.h5:
+  time (team time blocks)
+    train   99 trials,    139 s
+    valid   46 trials,     64 s
+    test    92 trials,    129 s
+  units region_kfold/fold0: train 162, val 0, test 1, drop 0
+23c75e0b-05d8-452e-8efb-a3687ab94079.h5:
+  time (team time blocks)
+    train  127 trials,    178 s
+    valid   55 trials,     77 s
+    test   111 trials,    155 s
+  units region_kfold/fold0: train 2, val 80, test 40, drop 1
+251ece37-7798-477c-8a06-2845d4aa270c.h5:
+  time (team time blocks)
+    train  133 trials,    186 s
+    valid   74 trials,    104 s
+    test   134 trials,    188 s
+  units region_kfold/fold0: train 263, val 1, test 0, drop 0
+2584ce3c-db10-4076-89cb-5d313138dd38.h5:
+  time (team time blocks)
+    train  173 trials,    242 s
+    valid   86 trials,    120 s
+    test   135 trials,    189 s
+  units region_kfold/fold0: train 247, val 0, test 0, drop 0
+259927fd-7563-4b03-bc5d-17b4d0fa7a55.h5:
+  time (team time blocks)
+    train  174 trials,    244 s
+    valid   64 trials,     90 s
+    test   189 trials,    265 s
+  units region_kfold/fold0: train 254, val 0, test 60, drop 14
+25d1920e-a2af-4b6c-9f2e-fc6c65576544.h5:
+  time (team time blocks)
+    train   95 trials,    133 s
+    valid   25 trials,     35 s
+    test    67 trials,     94 s
+  units region_kfold/fold0: train 269, val 4, test 25, drop 0
+25f77e81-c1af-46ab-8686-73ac3d67c4a7.h5:
+  time (team time blocks)
+    train  230 trials,    322 s
+    valid   79 trials,    111 s
+    test   160 trials,    224 s
+  units region_kfold/fold0: train 118, val 0, test 30, drop 4
+26aa51ff-968c-42e4-85c8-8ff47d19254d.h5:
+  time (team time blocks)
+    train  137 trials,    192 s
+    valid   54 trials,     76 s
+    test   119 trials,    167 s
+  units region_kfold/fold0: train 139, val 0, test 60, drop 1
+27ef44c0-acb2-4220-b776-477d0d5abd35.h5:
+  time (team time blocks)
+    train  201 trials,    281 s
+    valid   80 trials,    112 s
+    test   152 trials,    213 s
+  units region_kfold/fold0: train 177, val 1, test 8, drop 1
+280ee768-f7b8-4c6c-9ea0-48ca75d6b6f3.h5:
+  time (team time blocks)
+    train  292 trials,    409 s
+    valid  110 trials,    154 s
+    test   276 trials,    386 s
+  units region_kfold/fold0: train 56, val 0, test 51, drop 5
+28338153-4113-485b-835b-91cb96d984f2.h5:
+  time (team time blocks)
+    train  274 trials,    384 s
+    valid  109 trials,    153 s
+    test   269 trials,    377 s
+  units region_kfold/fold0: train 43, val 0, test 56, drop 13
+283ecb4c-e529-409c-9f0a-8ea5191dcf50.h5:
+  time (team time blocks)
+    train  124 trials,    174 s
+    valid   64 trials,     90 s
+    test   112 trials,    157 s
+  units region_kfold/fold0: train 30, val 0, test 15, drop 2
+28741f91-c837-4147-939e-918d38d849f2.h5:
+  time (team time blocks)
+    train   94 trials,    132 s
+    valid   49 trials,     69 s
+    test   107 trials,    150 s
+  units region_kfold/fold0: train 72, val 0, test 42, drop 5
+288bfbf3-3700-4abe-b6e4-130b5c541e61.h5:
+  time (team time blocks)
+    train  146 trials,    204 s
+    valid   50 trials,     70 s
+    test   133 trials,    186 s
+  units region_kfold/fold0: train 38, val 17, test 2, drop 1
+loaded region_kfold/fold0: 621,733 units, 459 sessions
+16693458-0801-4d35-a3f1-9115c7e5acfd.h5:
+  time (team time blocks)
+    train  142 trials,    199 s
+    valid   51 trials,     71 s
+    test   132 trials,    185 s
+  units region_kfold/fold0: train 154, val 60, test 45, drop 11
+16c3667b-e0ea-43fb-9ad4-8dcd1e6c40e1.h5:
+  time (team time blocks)
+    train  146 trials,    204 s
+    valid   64 trials,     90 s
+    test   132 trials,    185 s
+  units region_kfold/fold0: train 80, val 9, test 17, drop 1
+1928bf72-2002-46a6-8930-728420402e01.h5:
+  time (team time blocks)
+    train  165 trials,    231 s
+    valid   64 trials,     90 s
+    test   145 trials,    203 s
+  units region_kfold/fold0: train 113, val 19, test 14, drop 14
+193fe7a8-4eb5-4f3e-815a-0c45864ddd77.h5:
+  time (team time blocks)
+    train  207 trials,    290 s
+    valid   81 trials,    113 s
+    test   148 trials,    207 s
+  units region_kfold/fold0: train 45, val 0, test 20, drop 4
+195443eb-08e9-4a18-a7e1-d105b2ce1429.h5:
+  time (team time blocks)
+    train  226 trials,    316 s
+    valid  125 trials,    175 s
+    test   190 trials,    266 s
+  units region_kfold/fold0: train 10, val 0, test 0, drop 0
+196a2adf-ff83-49b2-823a-33f990049c2e.h5:
+  time (team time blocks)
+    train  152 trials,    213 s
+    valid   78 trials,    109 s
+    test   135 trials,    189 s
+  units region_kfold/fold0: train 94, val 0, test 10, drop 1
+19b44992-d527-4a12-8bda-aa11379cb08c.h5:
+  time (team time blocks)
+    train  111 trials,    155 s
+    valid   92 trials,    129 s
+    test    75 trials,    105 s
+  units region_kfold/fold0: train 278, val 0, test 14, drop 1
+19e66dc9-bf9f-430b-9d6a-acfa85de6fb7.h5:
+  time (team time blocks)
+    train  149 trials,    209 s
+    valid   68 trials,     95 s
+    test   160 trials,    224 s
+  units region_kfold/fold0: train 119, val 0, test 183, drop 12
+1a507308-c63a-4e02-8f32-3239a07dc578.h5:
+  time (team time blocks)
+    train  164 trials,    230 s
+    valid   54 trials,     76 s
+    test   131 trials,    183 s
+  units region_kfold/fold0: train 209, val 48, test 117, drop 9
+1b61b7f2-a599-4e40-abd6-3e758d2c9e25.h5:
+  time (team time blocks)
+    train  183 trials,    256 s
+    valid   77 trials,    108 s
+    test   235 trials,    329 s
+  units region_kfold/fold0: train 79, val 0, test 0, drop 0
+1b715600-0cbc-442c-bd00-5b0ac2865de1.h5:
+  time (team time blocks)
+    train   93 trials,    130 s
+    valid   26 trials,     36 s
+    test   117 trials,    164 s
+  units region_kfold/fold0: train 126, val 0, test 5, drop 0
+1b9e349e-93f2-41cc-a4b5-b212d7ddc8df.h5:
+  time (team time blocks)
+    train  346 trials,    484 s
+    valid  162 trials,    227 s
+    test   369 trials,    517 s
+  units region_kfold/fold0: train 154, val 48, test 17, drop 5
+1ca83b26-30fc-4350-a616-c38b7d00d240.h5:
+  time (team time blocks)
+    train  162 trials,    227 s
+    valid   68 trials,     95 s
+    test   168 trials,    235 s
+  units region_kfold/fold0: train 105, val 0, test 0, drop 0
+1d4a7bd6-296a-48b9-b20e-bd0ac80750a5.h5:
+  time (team time blocks)
+    train   92 trials,    129 s
+    valid   63 trials,     88 s
+    test    64 trials,     90 s
+  units region_kfold/fold0: train 11, val 0, test 0, drop 0
+1dbba733-24a4-4400-9436-53f1bd8428e8.h5:
+  time (team time blocks)
+    train  165 trials,    231 s
+    valid   72 trials,    101 s
+    test   139 trials,    195 s
+  units region_kfold/fold0: train 268, val 24, test 0, drop 4
+1e45d992-c356-40e1-9be1-a506d944896f.h5:
+  time (team time blocks)
+    train  142 trials,    199 s
+    valid   75 trials,    105 s
+    test   168 trials,    235 s
+  units region_kfold/fold0: train 160, val 11, test 5, drop 8
+1eac875c-feaa-4a30-b148-059b954b11d8.h5:
+  time (team time blocks)
+    train  214 trials,    300 s
+    valid   93 trials,    130 s
+    test   251 trials,    351 s
+  units region_kfold/fold0: train 140, val 0, test 0, drop 0
+1ec23a70-b94b-4e9c-a0df-8c2151da3761.h5:
+  time (team time blocks)
+    train  435 trials,    609 s
+    valid  156 trials,    218 s
+    test   416 trials,    582 s
+  units region_kfold/fold0: train 111, val 9, test 124, drop 15
+1f095590-6669-46c9-986b-ccaf0620c5e9.h5:
+  time (team time blocks)
+    train  251 trials,    351 s
+    valid   86 trials,    120 s
+    test   203 trials,    284 s
+  units region_kfold/fold0: train 49, val 21, test 26, drop 2
+2038e95d-64d4-4ecb-83d0-1308d3c598f8.h5:
+  time (team time blocks)
+    train  134 trials,    188 s
+    valid   63 trials,     88 s
+    test   125 trials,    175 s
+  units region_kfold/fold0: train 112, val 0, test 18, drop 0
+loaded region_kfold/fold0: 621,733 units, 459 sessions
+37ac03f1-9831-4a30-90fc-a59e635b98bd.h5:
+  time (team time blocks)
+    train  132 trials,    185 s
+    valid   65 trials,     91 s
+    test    96 trials,    134 s
+  units region_kfold/fold0: train 39, val 15, test 17, drop 0
+37bbc17f-8dec-4fa8-97fd-e23a5c6bad1f.h5:
+  time (team time blocks)
+    train  197 trials,    276 s
+    valid   84 trials,    118 s
+    test   174 trials,    244 s
+  units region_kfold/fold0: train 159, val 0, test 0, drop 0
+37e96d0b-5b4b-4c6e-9b29-7edbdc94bbd0.h5:
+  time (team time blocks)
+    train  130 trials,    182 s
+    valid   62 trials,     87 s
+    test   121 trials,    169 s
+  units region_kfold/fold0: train 178, val 0, test 12, drop 3
+3a3ea015-b5f4-4e8b-b189-9364d1fc7435.h5:
+  time (team time blocks)
+    train   86 trials,    120 s
+    valid   52 trials,     73 s
+    test   106 trials,    148 s
+  units region_kfold/fold0: train 2, val 0, test 0, drop 0
+3bb54985-77b2-421d-9d1f-46185be51216.h5:
+  time (team time blocks)
+    train  171 trials,    239 s
+    valid   76 trials,    106 s
+    test   124 trials,    174 s
+  units region_kfold/fold0: train 9, val 0, test 1, drop 0
+3bcb81b4-d9ca-4fc9-a1cd-353a966239ca.h5:
+  time (team time blocks)
+    train  152 trials,    213 s
+    valid   73 trials,    102 s
+    test   126 trials,    176 s
+  units region_kfold/fold0: train 114, val 4, test 10, drop 1
+3c851386-e92d-4533-8d55-89a46f0e7384.h5:
+  time (team time blocks)
+    train  125 trials,    175 s
+    valid   51 trials,     71 s
+    test    77 trials,    108 s
+  units region_kfold/fold0: train 39, val 23, test 0, drop 5
+3d59aa1a-b4ba-47fe-b9cf-741b5fdb0c7b.h5:
+  time (team time blocks)
+    train  180 trials,    252 s
+    valid   86 trials,    120 s
+    test   148 trials,    207 s
+  units region_kfold/fold0: train 143, val 0, test 18, drop 5
+3dd347df-f14e-40d5-9ff2-9c49f84d2157.h5:
+  time (team time blocks)
+    train   91 trials,    127 s
+    valid   38 trials,     53 s
+    test    92 trials,    129 s
+  units region_kfold/fold0: train 131, val 0, test 0, drop 0
+3e6a97d3-3991-49e2-b346-6948cb4580fb.h5:
+  time (team time blocks)
+    train  173 trials,    242 s
+    valid   59 trials,     83 s
+    test   156 trials,    218 s
+  units region_kfold/fold0: train 134, val 0, test 20, drop 0
+3e7ae7c0-fe8b-487c-9354-036236fa1010.h5:
+  time (team time blocks)
+    train  126 trials,    176 s
+    valid   61 trials,     85 s
+    test   125 trials,    175 s
+  units region_kfold/fold0: train 47, val 0, test 2, drop 1
+3f6e25ae-c007-4dc3-aa77-450fd5705046.h5:
+  time (team time blocks)
+    train   89 trials,    125 s
+    valid   35 trials,     49 s
+    test    78 trials,    109 s
+  units region_kfold/fold0: train 96, val 2, test 31, drop 7
+3f71aa98-08c6-4e79-b4c8-00eae4f03eff.h5: skipped (in session_exclusions.csv)
+3f859b5c-e73a-4044-b49e-34bb81e96715.h5:
+  time (team time blocks)
+    train  130 trials,    182 s
+    valid   47 trials,     66 s
+    test   128 trials,    179 s
+  units region_kfold/fold0: train 150, val 33, test 77, drop 13
+413a6825-2144-4a50-b3fc-cf38ddd6fd1a.h5:
+  time (team time blocks)
+    train  139 trials,    195 s
+    valid   71 trials,     99 s
+    test    95 trials,    133 s
+  units region_kfold/fold0: train 51, val 0, test 1, drop 0
+41431f53-69fd-4e3b-80ce-ea62e03bf9c7.h5:
+  time (team time blocks)
+    train  101 trials,    141 s
+    valid   39 trials,     55 s
+    test   134 trials,    188 s
+  units region_kfold/fold0: train 239, val 0, test 50, drop 0
+4364a246-f8d7-4ce7-ba23-a098104b96e4.h5:
+  time (team time blocks)
+    train   45 trials,     63 s
+    valid   22 trials,     31 s
+    test    57 trials,     80 s
+  units region_kfold/fold0: train 139, val 0, test 24, drop 0
+446f4724-1690-49f9-819a-2bd8e2ea88ce.h5:
+  time (team time blocks)
+    train  199 trials,    279 s
+    valid  106 trials,    148 s
+    test   189 trials,    265 s
+  units region_kfold/fold0: train 40, val 0, test 38, drop 1
+4503697e-af44-47d9-898d-4924be990240.h5:
+  time (team time blocks)
+    train  108 trials,    151 s
+    valid   58 trials,     81 s
+    test   114 trials,    160 s
+  units region_kfold/fold0: train 11, val 11, test 0, drop 1
+4546cd60-fa2a-4d20-a9b6-d091e01d16f2.h5:
+  time (team time blocks)
+    train  131 trials,    183 s
+    valid   57 trials,     80 s
+    test   101 trials,    141 s
+  units region_kfold/fold0: train 41, val 0, test 0, drop 0
+loaded region_kfold/fold0: 621,733 units, 459 sessions
+29a6def1-fc5c-4eea-ac48-47e9b053dcb5.h5:
+  time (team time blocks)
+    train  251 trials,    351 s
+    valid  123 trials,    172 s
+    test   221 trials,    309 s
+  units region_kfold/fold0: train 119, val 23, test 0, drop 2
+2ab7d2c2-bcb7-4ae6-9626-f3786c22d970.h5:
+  time (team time blocks)
+    train   97 trials,    136 s
+    valid   61 trials,     85 s
+    test   120 trials,    168 s
+  units region_kfold/fold0: train 33, val 0, test 5, drop 0
+2bdf206a-820f-402f-920a-9e86cd5388a4.h5:
+  time (team time blocks)
+    train  182 trials,    255 s
+    valid   59 trials,     83 s
+    test   153 trials,    214 s
+  units region_kfold/fold0: train 289, val 53, test 31, drop 3
+2c44a360-5a56-4971-8009-f469fb59de98.h5:
+  time (team time blocks)
+    train  133 trials,    186 s
+    valid   56 trials,     78 s
+    test   116 trials,    162 s
+  units region_kfold/fold0: train 191, val 78, test 8, drop 9
+2d5f6d81-38c4-4bdc-ac3c-302ea4d5f46e.h5:
+  time (team time blocks)
+    train   80 trials,    112 s
+    valid   43 trials,     60 s
+    test    65 trials,     91 s
+  units region_kfold/fold0: train 117, val 14, test 12, drop 2
+2d9bfc10-59fb-424a-b699-7c42f86c7871.h5:
+  time (team time blocks)
+    train  195 trials,    273 s
+    valid   69 trials,     97 s
+    test   178 trials,    249 s
+  units region_kfold/fold0: train 110, val 0, test 6, drop 0
+2e22c1fc-eec6-4856-85a0-7dba8668f646.h5:
+  time (team time blocks)
+    train  137 trials,    192 s
+    valid   53 trials,     74 s
+    test   131 trials,    183 s
+  units region_kfold/fold0: train 286, val 3, test 17, drop 0
+2e6e179c-fccc-4e8f-9448-ce5b6858a183.h5:
+  time (team time blocks)
+    train  199 trials,    279 s
+    valid   72 trials,    101 s
+    test   154 trials,    216 s
+  units region_kfold/fold0: train 143, val 13, test 7, drop 1
+2f63c555-eb74-4d8d-ada5-5c3ecf3b46be.h5:
+  time (team time blocks)
+    train  127 trials,    178 s
+    valid   24 trials,     34 s
+    test    89 trials,    125 s
+  units region_kfold/fold0: train 16, val 0, test 17, drop 1
+30af8629-7b96-45b7-8778-374720ddbc5e.h5:
+  time (team time blocks)
+    train  105 trials,    147 s
+    valid   65 trials,     91 s
+    test   111 trials,    155 s
+  units region_kfold/fold0: train 119, val 0, test 7, drop 0
+30e5937e-e86a-47e6-93ae-d2ae3877ff8e.h5:
+  time (team time blocks)
+    train  167 trials,    234 s
+    valid   54 trials,     76 s
+    test    85 trials,    119 s
+  units region_kfold/fold0: train 75, val 16, test 13, drop 6
+32d27583-56aa-4510-bc03-669036edad20.h5:
+  time (team time blocks)
+    train  216 trials,    302 s
+    valid   83 trials,    116 s
+    test   189 trials,    265 s
+  units region_kfold/fold0: train 119, val 2, test 37, drop 1
+3537d970-f515-4786-853f-23de525e110f.h5:
+  time (team time blocks)
+    train  143 trials,    200 s
+    valid   39 trials,     55 s
+    test   139 trials,    195 s
+  units region_kfold/fold0: train 194, val 0, test 48, drop 4
+35ed605c-1a1a-47b1-86ff-2b56144f55af.h5:
+  time (team time blocks)
+    train  183 trials,    256 s
+    valid   40 trials,     56 s
+    test   156 trials,    218 s
+  units region_kfold/fold0: train 136, val 24, test 30, drop 5
+35eeb752-8f4f-4040-9714-ba0f5b7ccdfe.h5: skipped (in session_exclusions.csv)
+360eac0c-7d2d-4cc1-9dcf-79fc7afc56e7.h5:
+  time (team time blocks)
+    train  141 trials,    197 s
+    valid   70 trials,     98 s
+    test   106 trials,    148 s
+  units region_kfold/fold0: train 158, val 5, test 0, drop 1
+36280321-555b-446d-9b7d-c2e17991e090.h5:
+  time (team time blocks)
+    train  173 trials,    242 s
+    valid   82 trials,    115 s
+    test   143 trials,    200 s
+  units region_kfold/fold0: train 54, val 0, test 4, drop 1
+3638d102-e8b6-4230-8742-e548cd87a949.h5:
+  time (team time blocks)
+    train  148 trials,    207 s
+    valid   63 trials,     88 s
+    test   153 trials,    214 s
+  units region_kfold/fold0: train 82, val 0, test 0, drop 1
+36573e0b-ddd6-4504-94ec-9a23c877486c.h5:
+  time (team time blocks)
+    train   85 trials,    119 s
+    valid   38 trials,     53 s
+    test    87 trials,    122 s
+  units region_kfold/fold0: train 45, val 12, test 7, drop 1
+3663d82b-f197-4e8b-b299-7b803a155b84.h5:
+  time (team time blocks)
+    train  204 trials,    286 s
+    valid  103 trials,    144 s
+    test   243 trials,    340 s
+  units region_kfold/fold0: train 179, val 0, test 0, drop 0
+loaded region_kfold/fold0: 621,733 units, 459 sessions
+45ef6691-7b80-4a43-bd1a-85fc00851ae8.h5:
+  time (team time blocks)
+    train  180 trials,    252 s
+    valid   85 trials,    119 s
+    test   131 trials,    183 s
+  units region_kfold/fold0: train 71, val 9, test 63, drop 21
+465c44bd-2e67-4112-977b-36e1ac7e3f8c.h5:
+  time (team time blocks)
+    train  129 trials,    181 s
+    valid   61 trials,     85 s
+    test   148 trials,    207 s
+  units region_kfold/fold0: train 236, val 17, test 0, drop 1
+46794e05-3f6a-4d35-afb3-9165091a5a74.h5:
+  time (team time blocks)
+    train  226 trials,    316 s
+    valid   77 trials,    108 s
+    test   192 trials,    269 s
+  units region_kfold/fold0: train 127, val 0, test 4, drop 0
+4720c98a-a305-4fba-affb-bbfa00a724a4.h5:
+  time (team time blocks)
+    train  203 trials,    284 s
+    valid   86 trials,    120 s
+    test   222 trials,    311 s
+  units region_kfold/fold0: train 135, val 8, test 28, drop 0
+49250fba-801c-4867-a0a7-a1e19538cb61.h5:
+  time (team time blocks)
+    train  132 trials,    185 s
+    valid   76 trials,    106 s
+    test   146 trials,    204 s
+  units region_kfold/fold0: train 21, val 1, test 0, drop 0
+493170a6-fd94-4ee4-884f-cc018c17eeb9.h5:
+  time (team time blocks)
+    train  182 trials,    255 s
+    valid   89 trials,    125 s
+    test   225 trials,    315 s
+  units region_kfold/fold0: train 184, val 12, test 0, drop 2
+49368f16-de69-4647-9a7a-761e94517821.h5:
+  time (team time blocks)
+    train  142 trials,    199 s
+    valid   61 trials,     85 s
+    test   163 trials,    228 s
+  units region_kfold/fold0: train 108, val 0, test 0, drop 0
+49e0ab27-827a-4c91-bcaa-97eea27a1b8d.h5:
+  time (team time blocks)
+    train  224 trials,    314 s
+    valid  112 trials,    157 s
+    test   197 trials,    276 s
+  units region_kfold/fold0: train 83, val 0, test 57, drop 1
+4a45c8ba-db6f-4f11-9403-56e06a33dfa4.h5:
+  time (team time blocks)
+    train   77 trials,    108 s
+    valid   39 trials,     55 s
+    test    81 trials,    113 s
+  units region_kfold/fold0: train 366, val 29, test 37, drop 3
+4aa1d525-5c7d-4c50-a147-ec53a9014812.h5:
+  time (team time blocks)
+    train  154 trials,    216 s
+    valid   73 trials,    102 s
+    test   123 trials,    172 s
+  units region_kfold/fold0: train 148, val 0, test 0, drop 0
+4b00df29-3769-43be-bb40-128b1cba6d35.h5:
+  time (team time blocks)
+    train  214 trials,    300 s
+    valid   96 trials,    134 s
+    test   190 trials,    266 s
+  units region_kfold/fold0: train 94, val 0, test 15, drop 0
+4b7fbad4-f6de-43b4-9b15-c7c7ef44db4b.h5:
+  time (team time blocks)
+    train  235 trials,    329 s
+    valid  109 trials,    153 s
+    test   183 trials,    256 s
+  units region_kfold/fold0: train 171, val 0, test 12, drop 0
+4d8c7767-981c-4347-8e5e-5d5fffe38534.h5:
+  time (team time blocks)
+    train  205 trials,    287 s
+    valid   88 trials,    123 s
+    test   202 trials,    283 s
+  units region_kfold/fold0: train 238, val 46, test 71, drop 34
+4ddb8a95-788b-48d0-8a0a-66c7c796da96.h5:
+  time (team time blocks)
+    train  216 trials,    302 s
+    valid  110 trials,    154 s
+    test   205 trials,    287 s
+  units region_kfold/fold0: train 126, val 0, test 7, drop 4
+4e560423-5caf-4cda-8511-d1ab4cd2bf7d.h5:
+  time (team time blocks)
+    train  174 trials,    244 s
+    valid   79 trials,    111 s
+    test   154 trials,    216 s
+  units region_kfold/fold0: train 7, val 0, test 0, drop 0
+4ecb5d24-f5cc-402c-be28-9d0f7cb14b3a.h5:
+  time (team time blocks)
+    train  128 trials,    179 s
+    valid   47 trials,     66 s
+    test   141 trials,    197 s
+  units region_kfold/fold0: train 448, val 0, test 0, drop 0
+4ef13091-1bc8-4f32-9619-107bdf48540c.h5:
+  time (team time blocks)
+    train  221 trials,    309 s
+    valid  120 trials,    168 s
+    test   241 trials,    337 s
+  units region_kfold/fold0: train 69, val 0, test 23, drop 1
+4fa70097-8101-4f10-b585-db39429c5ed0.h5:
+  time (team time blocks)
+    train  136 trials,    190 s
+    valid   56 trials,     78 s
+    test   124 trials,    174 s
+  units region_kfold/fold0: train 92, val 4, test 7, drop 0
+500a71dd-8768-4211-a1fe-1fafc9fcbf29.h5:
+  time (team time blocks)
+    train   96 trials,    134 s
+    valid   90 trials,    126 s
+    test    72 trials,    101 s
+  units region_kfold/fold0: train 36, val 0, test 0, drop 0
+510b1a50-825d-44ce-86f6-9678f5396e02.h5:
+  time (team time blocks)
+    train  208 trials,    291 s
+    valid  102 trials,    143 s
+    test   187 trials,    262 s
+  units region_kfold/fold0: train 168, val 31, test 24, drop 9
+loaded region_kfold/fold0: 621,733 units, 459 sessions
+5139ce2c-7d52-44bf-8129-692d61dd6403.h5:
+  time (team time blocks)
+    train  245 trials,    343 s
+    valid  114 trials,    160 s
+    test   241 trials,    337 s
+  units region_kfold/fold0: train 173, val 15, test 28, drop 4
+5157810e-0fff-4bcf-b19d-32d4e39c7dfc.h5:
+  time (team time blocks)
+    train   81 trials,    113 s
+    valid   16 trials,     22 s
+    test    96 trials,    134 s
+  units region_kfold/fold0: train 177, val 4, test 5, drop 0
+51e53aff-1d5d-4182-a684-aba783d50ae5.h5:
+  time (team time blocks)
+    train   82 trials,    115 s
+    valid   34 trials,     48 s
+    test    56 trials,     78 s
+  units region_kfold/fold0: train 200, val 0, test 64, drop 1
+5285c561-80da-4563-8694-739da92e5dd0.h5:
+  time (team time blocks)
+    train  143 trials,    200 s
+    valid   52 trials,     73 s
+    test   141 trials,    197 s
+  units region_kfold/fold0: train 300, val 8, test 0, drop 0
+5339812f-8b91-40ba-9d8f-a559563cc46b.h5:
+  time (team time blocks)
+    train  127 trials,    178 s
+    valid   42 trials,     59 s
+    test    99 trials,    139 s
+  units region_kfold/fold0: train 447, val 14, test 7, drop 1
+53738f95-bd08-4d9d-9133-483fdb19e8da.h5:
+  time (team time blocks)
+    train  156 trials,    218 s
+    valid   76 trials,    106 s
+    test   101 trials,    141 s
+  units region_kfold/fold0: train 49, val 0, test 19, drop 3
+537677fe-1e24-4755-948c-fa4a4e8ecce5.h5:
+  time (team time blocks)
+    train   79 trials,    111 s
+    valid   69 trials,     97 s
+    test    70 trials,     98 s
+  units region_kfold/fold0: train 172, val 0, test 54, drop 4
+5386aba9-9b97-4557-abcd-abc2da66b863.h5:
+  time (team time blocks)
+    train  243 trials,    340 s
+    valid  142 trials,    199 s
+    test   259 trials,    363 s
+  units region_kfold/fold0: train 55, val 0, test 4, drop 0
+54238fd6-d2d0-4408-b1a9-d19d24fd29ce.h5:
+  time (team time blocks)
+    train  168 trials,    235 s
+    valid   84 trials,    118 s
+    test   148 trials,    207 s
+  units region_kfold/fold0: train 237, val 0, test 3, drop 1
+5437ec1f-6535-470c-80b8-4c8806ee085d.h5:
+  time (team time blocks)
+    train   90 trials,    126 s
+    valid   69 trials,     97 s
+    test    75 trials,    105 s
+  units region_kfold/fold0: train 40, val 0, test 3, drop 0
+5455a21c-1be7-4cae-ae8e-8853a8d5f55e.h5:
+  time (team time blocks)
+    train  142 trials,    199 s
+    valid   69 trials,     97 s
+    test   126 trials,    176 s
+  units region_kfold/fold0: train 65, val 0, test 1, drop 1
+549caacc-3bd7-40f1-913d-e94141816547.h5:
+  time (team time blocks)
+    train  124 trials,    174 s
+    valid   27 trials,     38 s
+    test    65 trials,     91 s
+  units region_kfold/fold0: train 156, val 20, test 21, drop 13
+5522ac4b-0e41-4c53-836a-aaa17e82b9eb.h5:
+  time (team time blocks)
+    train  420 trials,    588 s
+    valid  183 trials,    256 s
+    test   378 trials,    529 s
+  units region_kfold/fold0: train 157, val 6, test 86, drop 16
+5569f363-0934-464e-9a5b-77c8e67791a1.h5:
+  time (team time blocks)
+    train  204 trials,    286 s
+    valid   85 trials,    119 s
+    test   187 trials,    262 s
+  units region_kfold/fold0: train 105, val 0, test 0, drop 0
+56956777-dca5-468c-87cb-78150432cc57.h5:
+  time (team time blocks)
+    train   99 trials,    139 s
+    valid   52 trials,     73 s
+    test    74 trials,    104 s
+  units region_kfold/fold0: train 152, val 3, test 91, drop 18
+56b57c38-2699-4091-90a8-aba35103155e.h5:
+  time (team time blocks)
+    train  162 trials,    227 s
+    valid   65 trials,     91 s
+    test   164 trials,    230 s
+  units region_kfold/fold0: train 344, val 31, test 47, drop 2
+56bc129c-6265-407a-a208-cc16d20a6c01.h5:
+  time (team time blocks)
+    train  220 trials,    308 s
+    valid  116 trials,    162 s
+    test   215 trials,    301 s
+  units region_kfold/fold0: train 203, val 0, test 92, drop 3
+571d3ffe-54a5-473d-a265-5dc373eb7efc.h5:
+  time (team time blocks)
+    train   99 trials,    139 s
+    valid   47 trials,     66 s
+    test    81 trials,    113 s
+  units region_kfold/fold0: train 142, val 27, test 0, drop 2
+57b5ae8f-d446-4161-b439-b191c5e3e77b.h5:
+  time (team time blocks)
+    train  152 trials,    213 s
+    valid   71 trials,     99 s
+    test   127 trials,    178 s
+  units region_kfold/fold0: train 82, val 0, test 18, drop 0
+58b1e920-cfc8-467e-b28b-7654a55d0977.h5:
+  time (team time blocks)
+    train  225 trials,    315 s
+    valid   85 trials,    119 s
+    test   219 trials,    307 s
+  units region_kfold/fold0: train 44, val 0, test 0, drop 0
+loaded region_kfold/fold0: 621,733 units, 459 sessions
+6434f2f5-6bce-42b8-8563-d93d493613a2.h5:
+  time (team time blocks)
+    train   78 trials,    109 s
+    valid   41 trials,     57 s
+    test    56 trials,     78 s
+  units region_kfold/fold0: train 87, val 0, test 0, drop 0
+64977c74-9c04-437a-9ea1-50386c4996db.h5:
+  time (team time blocks)
+    train  205 trials,    287 s
+    valid   80 trials,    112 s
+    test   176 trials,    246 s
+  units region_kfold/fold0: train 21, val 0, test 39, drop 3
+64e3fb86-928c-4079-865c-b364205b502e.h5:
+  time (team time blocks)
+    train  130 trials,    182 s
+    valid   78 trials,    109 s
+    test   113 trials,    158 s
+  units region_kfold/fold0: train 25, val 0, test 0, drop 0
+65f5c9b4-4440-48b9-b914-c593a5184a18.h5:
+  time (team time blocks)
+    train  155 trials,    217 s
+    valid   57 trials,     80 s
+    test   125 trials,    175 s
+  units region_kfold/fold0: train 114, val 25, test 0, drop 3
+6668c4a0-70a4-4012-a7da-709660971d7a.h5:
+  time (team time blocks)
+    train  159 trials,    223 s
+    valid   31 trials,     43 s
+    test    99 trials,    139 s
+  units region_kfold/fold0: train 203, val 0, test 142, drop 1
+66d98e6e-bcd9-4e78-8fbb-636f7e808b29.h5:
+  time (team time blocks)
+    train  118 trials,    165 s
+    valid  102 trials,    143 s
+    test   142 trials,    199 s
+  units region_kfold/fold0: train 62, val 0, test 8, drop 0
+6713a4a7-faed-4df2-acab-ee4e63326f8d.h5:
+  time (team time blocks)
+    train  147 trials,    206 s
+    valid   91 trials,    127 s
+    test   136 trials,    190 s
+  units region_kfold/fold0: train 75, val 0, test 1, drop 0
+671c7ea7-6726-4fbe-adeb-f89c2c8e489b.h5:
+  time (team time blocks)
+    train  212 trials,    297 s
+    valid   90 trials,    126 s
+    test   201 trials,    281 s
+  units region_kfold/fold0: train 131, val 0, test 1, drop 4
+687017d4-c9fc-458f-a7d5-0979fe1a7470.h5:
+  time (team time blocks)
+    train  107 trials,    150 s
+    valid   43 trials,     60 s
+    test   100 trials,    140 s
+  units region_kfold/fold0: train 79, val 0, test 12, drop 2
+68775ca0-b056-48d5-b6ae-a4c2a76ae48f.h5:
+  time (team time blocks)
+    train  227 trials,    318 s
+    valid   76 trials,    106 s
+    test   222 trials,    311 s
+  units region_kfold/fold0: train 125, val 0, test 13, drop 0
+695a6073-eae0-49e0-bb0f-e9e57a9275b9.h5:
+  time (team time blocks)
+    train  187 trials,    262 s
+    valid   78 trials,    109 s
+    test   168 trials,    235 s
+  units region_kfold/fold0: train 93, val 0, test 1, drop 4
+69a0e953-a643-4f0e-bb26-dc65af3ea7d7.h5:
+  time (team time blocks)
+    train  163 trials,    228 s
+    valid   82 trials,    115 s
+    test   170 trials,    238 s
+  units region_kfold/fold0: train 37, val 0, test 0, drop 0
+69c9a415-f7fa-4208-887b-1417c1479b48.h5:
+  time (team time blocks)
+    train  202 trials,    283 s
+    valid   60 trials,     84 s
+    test   172 trials,    241 s
+  units region_kfold/fold0: train 199, val 6, test 2, drop 0
+6a601cc5-7b79-4c75-b0e8-552246532f82.h5:
+  time (team time blocks)
+    train   82 trials,    115 s
+    valid   42 trials,     59 s
+    test   141 trials,    197 s
+  units region_kfold/fold0: train 161, val 50, test 50, drop 7
+6ab9d98c-b1e9-4574-b8fe-b9eec88097e0.h5:
+  time (team time blocks)
+    train  246 trials,    344 s
+    valid  107 trials,    150 s
+    test   218 trials,    305 s
+  units region_kfold/fold0: train 145, val 0, test 0, drop 0
+6b0b5d24-bcda-4053-a59c-beaa1fe03b8f.h5:
+  time (team time blocks)
+    train  165 trials,    231 s
+    valid   66 trials,     92 s
+    test   138 trials,    193 s
+  units region_kfold/fold0: train 103, val 0, test 13, drop 4
+6bb5da8f-6858-4fdd-96d9-c34b3b841593.h5:
+  time (team time blocks)
+    train  181 trials,    253 s
+    valid   79 trials,    111 s
+    test   153 trials,    214 s
+  units region_kfold/fold0: train 29, val 0, test 0, drop 0
+6bf810fd-fbeb-4eea-9ea7-b6791d002b22.h5:
+  time (team time blocks)
+    train  110 trials,    154 s
+    valid   79 trials,    111 s
+    test   117 trials,    164 s
+  units region_kfold/fold0: train 105, val 0, test 21, drop 1
+6c6983ef-7383-4989-9183-32b1a300d17a.h5:
+  time (team time blocks)
+    train  179 trials,    251 s
+    valid   69 trials,     97 s
+    test   179 trials,    251 s
+  units region_kfold/fold0: train 65, val 17, test 5, drop 5
+6c6b0d06-6039-4525-a74b-58cfaa1d3a60.h5:
+  time (team time blocks)
+    train  241 trials,    337 s
+    valid  117 trials,    164 s
+    test   260 trials,    364 s
+  units region_kfold/fold0: train 124, val 3, test 6, drop 4
+loaded region_kfold/fold0: 621,733 units, 459 sessions
+58c4bf97-ec3b-45b4-9db4-d5d9515d5b00.h5:
+  time (team time blocks)
+    train   94 trials,    132 s
+    valid   33 trials,     46 s
+    test    75 trials,    105 s
+  units region_kfold/fold0: train 99, val 18, test 36, drop 2
+5adab0b7-dfd0-467d-b09d-43cb7ca5d59c.h5:
+  time (team time blocks)
+    train  208 trials,    291 s
+    valid   62 trials,     87 s
+    test   126 trials,    176 s
+  units region_kfold/fold0: train 314, val 0, test 4, drop 0
+5ae68c54-2897-4d3a-8120-426150704385.h5: skipped (in session_exclusions.csv)
+5b44c40f-80f4-44fb-abfb-c7f19e27a6ca.h5:
+  time (team time blocks)
+    train  169 trials,    237 s
+    valid   51 trials,     71 s
+    test   202 trials,    283 s
+  units region_kfold/fold0: train 132, val 2, test 0, drop 0
+5b49aca6-a6f4-4075-931a-617ad64c219c.h5:
+  time (team time blocks)
+    train  221 trials,    309 s
+    valid  116 trials,    162 s
+    test   194 trials,    272 s
+  units region_kfold/fold0: train 40, val 0, test 9, drop 0
+5b609f9b-75cb-43d3-9c39-b5b4b7a0db67.h5:
+  time (team time blocks)
+    train  295 trials,    413 s
+    valid  136 trials,    190 s
+    test   271 trials,    379 s
+  units region_kfold/fold0: train 161, val 0, test 19, drop 1
+5bcafa14-71cb-42fa-8265-ce5cda1b89e0.h5:
+  time (team time blocks)
+    train   53 trials,     74 s
+    valid   25 trials,     35 s
+    test    49 trials,     69 s
+  units region_kfold/fold0: train 206, val 0, test 0, drop 0
+5c0c560e-9e1f-45e9-b66e-e4ee7855be84.h5:
+  time (team time blocks)
+    train  305 trials,    427 s
+    valid  150 trials,    210 s
+    test   328 trials,    459 s
+  units region_kfold/fold0: train 275, val 2, test 0, drop 0
+5d01d14e-aced-4465-8f8e-9a1c674f62ec.h5:
+  time (team time blocks)
+    train  141 trials,    197 s
+    valid   36 trials,     50 s
+    test    67 trials,     94 s
+  units region_kfold/fold0: train 320, val 0, test 0, drop 0
+5d6aa933-4b00-4e99-ae2d-5003657592e9.h5:
+  time (team time blocks)
+    train  249 trials,    349 s
+    valid  122 trials,    171 s
+    test   220 trials,    308 s
+  units region_kfold/fold0: train 151, val 21, test 57, drop 7
+5ec72172-3901-4771-8777-6e9490ca51fc.h5:
+  time (team time blocks)
+    train  262 trials,    367 s
+    valid  115 trials,    161 s
+    test   269 trials,    377 s
+  units region_kfold/fold0: train 157, val 2, test 28, drop 11
+61caa69d-088b-465a-b9d0-d75341dabac6.h5:
+  time (team time blocks)
+    train  121 trials,    169 s
+    valid   73 trials,    102 s
+    test   102 trials,    143 s
+  units region_kfold/fold0: train 188, val 0, test 0, drop 0
+626126d5-eecf-4e9b-900e-ec29a17ece07.h5:
+  time (team time blocks)
+    train  231 trials,    323 s
+    valid  106 trials,    148 s
+    test   281 trials,    393 s
+  units region_kfold/fold0: train 249, val 0, test 0, drop 0
+6274dda8-3a59-4aa1-95f8-a8a549c46a26.h5:
+  time (team time blocks)
+    train  214 trials,    300 s
+    valid   81 trials,    113 s
+    test   250 trials,    350 s
+  units region_kfold/fold0: train 214, val 44, test 99, drop 19
+62902992-8432-46fb-af12-6392012e58c7.h5:
+  time (team time blocks)
+    train  129 trials,    181 s
+    valid   67 trials,     94 s
+    test   156 trials,    218 s
+  units region_kfold/fold0: train 99, val 0, test 0, drop 0
+62ff920c-2fdd-4feb-9d9f-0d66f2e595a1.h5:
+  time (team time blocks)
+    train  122 trials,    171 s
+    valid   56 trials,     78 s
+    test    97 trials,    136 s
+  units region_kfold/fold0: train 123, val 0, test 0, drop 0
+6364ff7f-6471-415a-ab9e-632a12052690.h5:
+  time (team time blocks)
+    train  164 trials,    230 s
+    valid   84 trials,    118 s
+    test   114 trials,    160 s
+  units region_kfold/fold0: train 123, val 0, test 0, drop 0
+63c70ae8-4dfb-418b-b21b-f0b1e5fba6c9.h5:
+  time (team time blocks)
+    train  287 trials,    402 s
+    valid  114 trials,    160 s
+    test   270 trials,    378 s
+  units region_kfold/fold0: train 210, val 0, test 24, drop 8
+63f3dbc1-1a5f-44e5-98dd-ce25cd2b7871.h5:
+  time (team time blocks)
+    train  124 trials,    174 s
+    valid   75 trials,    105 s
+    test   101 trials,    141 s
+  units region_kfold/fold0: train 90, val 0, test 0, drop 0
+642c97ea-fe89-4ec9-8629-5e492ea4019d.h5:
+  time (team time blocks)
+    train  135 trials,    189 s
+    valid   64 trials,     90 s
+    test   105 trials,    147 s
+  units region_kfold/fold0: train 137, val 0, test 61, drop 6
+loaded region_kfold/fold0: 621,733 units, 459 sessions
+6cbeead9-bb7a-40e1-8ccd-47ae60239654.h5:
+  time (team time blocks)
+    train  136 trials,    190 s
+    valid   61 trials,     85 s
+    test   108 trials,    151 s
+  units region_kfold/fold0: train 67, val 0, test 0, drop 0
+6cf2a88a-515b-4f7f-89a2-7d53eab9b5f4.h5:
+  time (team time blocks)
+    train  157 trials,    220 s
+    valid   44 trials,     62 s
+    test   102 trials,    143 s
+  units region_kfold/fold0: train 83, val 0, test 10, drop 1
+6ed57216-498d-48a6-b48b-a243a34710ea.h5:
+  time (team time blocks)
+    train  190 trials,    266 s
+    valid   57 trials,     80 s
+    test   161 trials,    225 s
+  units region_kfold/fold0: train 117, val 2, test 37, drop 0
+6f09ba7e-e3ce-44b0-932b-c003fb44fb89.h5:
+  time (team time blocks)
+    train  156 trials,    218 s
+    valid   63 trials,     88 s
+    test   166 trials,    232 s
+  units region_kfold/fold0: train 212, val 0, test 74, drop 2
+6f36868f-5cc1-450c-82fa-6b9829ce0cfe.h5:
+  time (team time blocks)
+    train  206 trials,    288 s
+    valid   63 trials,     88 s
+    test   219 trials,    307 s
+  units region_kfold/fold0: train 139, val 0, test 1, drop 0
+6f6d2c8e-28be-49f4-ae4d-06be2d3148c1.h5:
+  time (team time blocks)
+    train  157 trials,    220 s
+    valid   91 trials,    127 s
+    test   116 trials,    162 s
+  units region_kfold/fold0: train 285, val 0, test 9, drop 1
+6fb1e12c-883b-46d1-a745-473cde3232c8.h5:
+  time (team time blocks)
+    train  138 trials,    193 s
+    valid   44 trials,     62 s
+    test   118 trials,    165 s
+  units region_kfold/fold0: train 119, val 0, test 31, drop 8
+7082d8ff-255a-47d7-a839-bf093483ec30.h5:
+  time (team time blocks)
+    train  103 trials,    144 s
+    valid   68 trials,     95 s
+    test    75 trials,    105 s
+  units region_kfold/fold0: train 75, val 0, test 0, drop 0
+71855308-7e54-41d7-a7a4-b042e78e3b4f.h5:
+  time (team time blocks)
+    train   73 trials,    102 s
+    valid   18 trials,     25 s
+    test    78 trials,    109 s
+  units region_kfold/fold0: train 421, val 0, test 0, drop 0
+71e03be6-b497-4991-a121-9416dcc1a6e7.h5:
+  time (team time blocks)
+    train  203 trials,    284 s
+    valid   89 trials,    125 s
+    test   148 trials,    207 s
+  units region_kfold/fold0: train 132, val 0, test 3, drop 0
+72028382-a869-4745-bacf-cb8789e16953.h5:
+  time (team time blocks)
+    train  283 trials,    396 s
+    valid  150 trials,    210 s
+    test   276 trials,    386 s
+  units region_kfold/fold0: train 142, val 0, test 0, drop 0
+7235b10c-6621-44ea-abe9-01559633472d.h5:
+  time (team time blocks)
+    train  150 trials,    210 s
+    valid   75 trials,    105 s
+    test   106 trials,    148 s
+  units region_kfold/fold0: train 172, val 1, test 0, drop 0
+72982282-e493-45ee-87ce-aa45cb3a3ec1.h5:
+  time (team time blocks)
+    train   90 trials,    126 s
+    valid   30 trials,     42 s
+    test   106 trials,    148 s
+  units region_kfold/fold0: train 81, val 0, test 0, drop 0
+72cb5550-43b4-4ef0-add5-e4adfdfb5e02.h5:
+  time (team time blocks)
+    train  153 trials,    214 s
+    valid   59 trials,     83 s
+    test   137 trials,    192 s
+  units region_kfold/fold0: train 195, val 46, test 215, drop 18
+73918ae1-e4fd-4c18-b132-00cb555b1ad2.h5:
+  time (team time blocks)
+    train  175 trials,    245 s
+    valid   75 trials,    105 s
+    test   181 trials,    253 s
+  units region_kfold/fold0: train 150, val 4, test 8, drop 0
+7416f387-b302-4ca3-8daf-03b585a1b7ec.h5:
+  time (team time blocks)
+    train   93 trials,    130 s
+    valid   57 trials,     80 s
+    test    85 trials,    119 s
+  units region_kfold/fold0: train 4, val 28, test 3, drop 2
+741979ce-3f10-443a-8526-2275620c8473.h5:
+  time (team time blocks)
+    train  216 trials,    302 s
+    valid   87 trials,    122 s
+    test   183 trials,    256 s
+  units region_kfold/fold0: train 84, val 0, test 0, drop 0
+746d1902-fa59-4cab-b0aa-013be36060d5.h5:
+  time (team time blocks)
+    train  164 trials,    230 s
+    valid  101 trials,    141 s
+    test   184 trials,    258 s
+  units region_kfold/fold0: train 274, val 0, test 175, drop 7
+752456f3-9f47-4fbf-bd44-9d131c0f41aa.h5:
+  time (team time blocks)
+    train  116 trials,    162 s
+    valid   58 trials,     81 s
+    test    97 trials,    136 s
+  units region_kfold/fold0: train 80, val 0, test 14, drop 5
+75b6b132-d998-4fba-8482-961418ac957d.h5:
+  time (team time blocks)
+    train  105 trials,    147 s
+    valid   27 trials,     38 s
+    test    68 trials,     95 s
+  units region_kfold/fold0: train 71, val 3, test 2, drop 0
+loaded region_kfold/fold0: 621,733 units, 459 sessions
+75db708a-9952-4452-a5b1-a851d88f8e28.h5:
+  time (team time blocks)
+    train  137 trials,    192 s
+    valid   45 trials,     63 s
+    test   106 trials,    148 s
+  units region_kfold/fold0: train 31, val 0, test 0, drop 0
+7622da34-51b6-4661-98ae-a57d40806008.h5:
+  time (team time blocks)
+    train  203 trials,    284 s
+    valid   89 trials,    125 s
+    test   147 trials,    206 s
+  units region_kfold/fold0: train 24, val 3, test 11, drop 4
+768a371d-7e88-47f8-bf21-4a6a6570dd6e.h5:
+  time (team time blocks)
+    train   96 trials,    134 s
+    valid   57 trials,     80 s
+    test    89 trials,    125 s
+  units region_kfold/fold0: train 189, val 0, test 18, drop 0
+77e6dc6a-66ed-433c-b1a2-778c914f523c.h5:
+  time (team time blocks)
+    train  207 trials,    290 s
+    valid  101 trials,    141 s
+    test   236 trials,    330 s
+  units region_kfold/fold0: train 95, val 0, test 0, drop 0
+781b35fd-e1f0-4d14-b2bb-95b7263082bb.h5:
+  time (team time blocks)
+    train  145 trials,    203 s
+    valid   45 trials,     63 s
+    test   105 trials,    147 s
+  units region_kfold/fold0: train 197, val 0, test 4, drop 1
+78b4fff5-c5ec-44d9-b5f9-d59493063f00.h5:
+  time (team time blocks)
+    train  228 trials,    319 s
+    valid  118 trials,    165 s
+    test   216 trials,    302 s
+  units region_kfold/fold0: train 72, val 0, test 40, drop 4
+7939711b-8b4d-4251-b698-b97c1eaa846e.h5:
+  time (team time blocks)
+    train  255 trials,    357 s
+    valid   91 trials,    127 s
+    test   184 trials,    258 s
+  units region_kfold/fold0: train 148, val 0, test 82, drop 3
+7af49c00-63dd-4fed-b2e0-1b3bd945b20b.h5:
+  time (team time blocks)
+    train  150 trials,    210 s
+    valid   51 trials,     71 s
+    test   106 trials,    148 s
+  units region_kfold/fold0: train 212, val 25, test 23, drop 0
+7be8fec4-406b-4e74-8548-d2885dcc3d5e.h5:
+  time (team time blocks)
+    train  165 trials,    231 s
+    valid   75 trials,    105 s
+    test   166 trials,    232 s
+  units region_kfold/fold0: train 184, val 5, test 0, drop 0
+7bee9f09-a238-42cf-b499-f51f765c6ded.h5:
+  time (team time blocks)
+    train  157 trials,    220 s
+    valid   68 trials,     95 s
+    test   100 trials,    140 s
+  units region_kfold/fold0: train 83, val 0, test 0, drop 0
+7cb81727-2097-4b52-b480-c89867b5b34c.h5:
+  time (team time blocks)
+    train   97 trials,    136 s
+    valid   49 trials,     69 s
+    test   130 trials,    182 s
+  units region_kfold/fold0: train 71, val 0, test 3, drop 0
+7cc74598-9c1b-436b-84fa-0bf89f31adf6.h5:
+  time (team time blocks)
+    train  109 trials,    153 s
+    valid   55 trials,     77 s
+    test   100 trials,    140 s
+  units region_kfold/fold0: train 177, val 0, test 0, drop 0
+7cec9792-b8f9-4878-be7e-f08103dc0323.h5:
+  time (team time blocks)
+    train  153 trials,    214 s
+    valid   91 trials,    127 s
+    test   197 trials,    276 s
+  units region_kfold/fold0: train 29, val 0, test 7, drop 0
+7dd27c2f-9544-448d-918d-be0f9837b0e0.h5: skipped (in session_exclusions.csv)
+7eeb8423-49e6-4d40-ab6f-703d17af231a.h5:
+  time (team time blocks)
+    train  165 trials,    231 s
+    valid   88 trials,    123 s
+    test   165 trials,    231 s
+  units region_kfold/fold0: train 54, val 0, test 0, drop 0
+7f150b7c-c261-46e6-9edb-cc391c9d9f03.h5:
+  time (team time blocks)
+    train  122 trials,    171 s
+    valid   62 trials,     87 s
+    test   136 trials,    190 s
+  units region_kfold/fold0: train 87, val 0, test 0, drop 0
+7f5df7eb-cf36-4589-a20a-14b535441142.h5:
+  time (team time blocks)
+    train  133 trials,    186 s
+    valid   85 trials,    119 s
+    test   117 trials,    164 s
+  units region_kfold/fold0: train 303, val 0, test 31, drop 9
+7f6b86f9-879a-4ea2-8531-294a221af5d0.h5:
+  time (team time blocks)
+    train  234 trials,    328 s
+    valid  120 trials,    168 s
+    test   215 trials,    301 s
+  units region_kfold/fold0: train 160, val 0, test 34, drop 3
+810b1e07-009e-4ebe-930a-915e4cd8ece4.h5:
+  time (team time blocks)
+    train   81 trials,    113 s
+    valid   15 trials,     21 s
+    test    59 trials,     83 s
+  units region_kfold/fold0: train 287, val 91, test 28, drop 5
+81a1dca0-cc90-47c5-afe3-c277319c47c8.h5:
+  time (team time blocks)
+    train  129 trials,    181 s
+    valid   65 trials,     91 s
+    test    87 trials,    122 s
+  units region_kfold/fold0: train 177, val 0, test 5, drop 2
+loaded region_kfold/fold0: 621,733 units, 459 sessions
+8c33abef-3d3e-4d42-9f27-445e9def08f9.h5:
+  time (team time blocks)
+    train  166 trials,    232 s
+    valid   77 trials,    108 s
+    test   203 trials,    284 s
+  units region_kfold/fold0: train 263, val 0, test 0, drop 0
+8c552ddc-813e-4035-81cc-3971b57efe65.h5:
+  time (team time blocks)
+    train  181 trials,    253 s
+    valid    7 trials,     10 s
+    test   124 trials,    174 s
+  units region_kfold/fold0: train 138, val 0, test 23, drop 0
+8ca740c5-e7fe-430a-aa10-e74e9c3cbbe8.h5:
+  time (team time blocks)
+    train  108 trials,    151 s
+    valid   55 trials,     77 s
+    test   100 trials,    140 s
+  units region_kfold/fold0: train 136, val 0, test 0, drop 0
+8d316998-28c3-4265-b029-e2ca82375b2f.h5:
+  time (team time blocks)
+    train  175 trials,    245 s
+    valid   75 trials,    105 s
+    test   124 trials,    174 s
+  units region_kfold/fold0: train 229, val 0, test 0, drop 0
+8db36de1-8f17-4446-b527-b5d91909b45a.h5:
+  time (team time blocks)
+    train  304 trials,    426 s
+    valid  141 trials,    197 s
+    test   328 trials,    459 s
+  units region_kfold/fold0: train 105, val 8, test 20, drop 3
+90c61c38-b9fd-4cc3-9795-29160d2f8e55.h5:
+  time (team time blocks)
+    train  244 trials,    342 s
+    valid  108 trials,    151 s
+    test   253 trials,    354 s
+  units region_kfold/fold0: train 91, val 0, test 22, drop 3
+90d1e82c-c96f-496c-ad4e-ee3f02067f25.h5:
+  time (team time blocks)
+    train  120 trials,    168 s
+    valid   62 trials,     87 s
+    test   128 trials,    179 s
+  units region_kfold/fold0: train 103, val 0, test 0, drop 0
+90e524a2-aa63-47ce-b5b8-1b1941a1223a.h5:
+  time (team time blocks)
+    train  142 trials,    199 s
+    valid   49 trials,     69 s
+    test   122 trials,    171 s
+  units region_kfold/fold0: train 134, val 0, test 0, drop 0
+90e74228-fd1a-482f-bd56-05dbad132861.h5:
+  time (team time blocks)
+    train  252 trials,    353 s
+    valid  122 trials,    171 s
+    test   240 trials,    336 s
+  units region_kfold/fold0: train 85, val 0, test 0, drop 0
+91796ceb-e314-4859-9a1f-092f85cc846a.h5:
+  time (team time blocks)
+    train  164 trials,    230 s
+    valid   82 trials,    115 s
+    test   162 trials,    227 s
+  units region_kfold/fold0: train 184, val 15, test 0, drop 1
+91a3353a-2da1-420d-8c7c-fad2fedfdd18.h5:
+  time (team time blocks)
+    train  144 trials,    202 s
+    valid   56 trials,     78 s
+    test   129 trials,    181 s
+  units region_kfold/fold0: train 68, val 0, test 0, drop 0
+91bac580-76ed-41ab-ac07-89051f8d7f6e.h5:
+  time (team time blocks)
+    train   97 trials,    136 s
+    valid   44 trials,     62 s
+    test    98 trials,    137 s
+  units region_kfold/fold0: train 65, val 0, test 11, drop 2
+91e04f86-89df-4dec-a8f8-fa915c9a5f1a.h5:
+  time (team time blocks)
+    train  175 trials,    245 s
+    valid   56 trials,     78 s
+    test   138 trials,    193 s
+  units region_kfold/fold0: train 92, val 17, test 0, drop 0
+931a70ae-90ee-448e-bedb-9d41f3eda647.h5:
+  time (team time blocks)
+    train  151 trials,    211 s
+    valid   59 trials,     83 s
+    test   151 trials,    211 s
+  units region_kfold/fold0: train 123, val 0, test 3, drop 0
+934dd7a4-fbdc-459c-8830-04fe9033bc28.h5:
+  time (team time blocks)
+    train  229 trials,    321 s
+    valid   98 trials,    137 s
+    test   179 trials,    251 s
+  units region_kfold/fold0: train 114, val 0, test 14, drop 0
+93ad879a-aa42-4150-83e1-38773c9785e4.h5:
+  time (team time blocks)
+    train  171 trials,    239 s
+    valid   77 trials,    108 s
+    test   144 trials,    202 s
+  units region_kfold/fold0: train 199, val 89, test 22, drop 2
+9468fa93-21ae-4984-955c-e8402e280c83.h5:
+  time (team time blocks)
+    train  133 trials,    186 s
+    valid   67 trials,     94 s
+    test   153 trials,    214 s
+  units region_kfold/fold0: train 126, val 1, test 32, drop 3
+948fd27b-507b-41b3-bdf8-f9f5f0af8e0b.h5:
+  time (team time blocks)
+    train  147 trials,    206 s
+    valid   72 trials,    101 s
+    test   133 trials,    186 s
+  units region_kfold/fold0: train 178, val 0, test 5, drop 1
+94dabed1-741c-4ddd-a6b7-70561e27b750.h5:
+  time (team time blocks)
+    train  133 trials,    186 s
+    valid   70 trials,     98 s
+    test   148 trials,    207 s
+  units region_kfold/fold0: train 76, val 0, test 0, drop 0
+952870e5-f2a7-4518-9e6d-71585460f6fe.h5:
+  time (team time blocks)
+    train  264 trials,    370 s
+    valid  118 trials,    165 s
+    test   265 trials,    371 s
+  units region_kfold/fold0: train 98, val 0, test 37, drop 6
+loaded region_kfold/fold0: 621,733 units, 459 sessions
+81a78eac-9d36-4f90-a73a-7eb3ad7f770b.h5:
+  time (team time blocks)
+    train  349 trials,    489 s
+    valid  182 trials,    255 s
+    test   310 trials,    434 s
+  units region_kfold/fold0: train 290, val 16, test 0, drop 3
+8207abc6-6b23-4762-92b4-82e05bed5143.h5:
+  time (team time blocks)
+    train  208 trials,    291 s
+    valid   86 trials,    120 s
+    test   167 trials,    234 s
+  units region_kfold/fold0: train 288, val 80, test 0, drop 12
+821f1883-27f3-411d-afd3-fb8241bbc39a.h5:
+  time (team time blocks)
+    train  191 trials,    267 s
+    valid   84 trials,    118 s
+    test   165 trials,    231 s
+  units region_kfold/fold0: train 120, val 0, test 37, drop 3
+824cf03d-4012-4ab1-b499-c83a92c5589e.h5:
+  time (team time blocks)
+    train  202 trials,    283 s
+    valid  111 trials,    155 s
+    test   203 trials,    284 s
+  units region_kfold/fold0: train 50, val 0, test 11, drop 1
+837b4e6a-ccfd-49b0-a1dd-3aa53fbf2ecb.h5:
+  time (team time blocks)
+    train  143 trials,    200 s
+    valid   47 trials,     66 s
+    test   133 trials,    186 s
+  units region_kfold/fold0: train 235, val 0, test 0, drop 0
+83d85891-bd75-4557-91b4-1cbb5f8bfc9d.h5:
+  time (team time blocks)
+    train  111 trials,    155 s
+    valid   52 trials,     73 s
+    test    82 trials,    115 s
+  units region_kfold/fold0: train 230, val 0, test 0, drop 0
+83e77b4b-dfa0-4af9-968b-7ea0c7a0c7e4.h5:
+  time (team time blocks)
+    train  252 trials,    353 s
+    valid   80 trials,    112 s
+    test   196 trials,    274 s
+  units region_kfold/fold0: train 73, val 0, test 24, drop 3
+85dc2ebd-8aaf-46b0-9284-a197aee8b16f.h5:
+  time (team time blocks)
+    train  157 trials,    220 s
+    valid   80 trials,    112 s
+    test   145 trials,    203 s
+  units region_kfold/fold0: train 139, val 7, test 0, drop 0
+86b6ba67-c1db-4333-add0-f8105ea6e363.h5:
+  time (team time blocks)
+    train  180 trials,    252 s
+    valid   85 trials,    119 s
+    test   155 trials,    217 s
+  units region_kfold/fold0: train 37, val 0, test 3, drop 0
+872ce8ff-9fb3-485c-be00-bc5479e0095b.h5:
+  time (team time blocks)
+    train  158 trials,    221 s
+    valid   65 trials,     91 s
+    test   125 trials,    175 s
+  units region_kfold/fold0: train 314, val 11, test 0, drop 1
+875c1e5c-f7ec-45ac-ab82-ecfe7276a707.h5:
+  time (team time blocks)
+    train  252 trials,    353 s
+    valid  115 trials,    161 s
+    test   194 trials,    272 s
+  units region_kfold/fold0: train 67, val 0, test 10, drop 2
+87ad026d-5b95-4022-8d59-c260870d830f.h5:
+  time (team time blocks)
+    train  257 trials,    360 s
+    valid   97 trials,    136 s
+    test   207 trials,    290 s
+  units region_kfold/fold0: train 47, val 0, test 0, drop 0
+88224abb-5746-431f-9c17-17d7ef806e6a.h5:
+  time (team time blocks)
+    train  146 trials,    204 s
+    valid   61 trials,     85 s
+    test   129 trials,    181 s
+  units region_kfold/fold0: train 100, val 0, test 110, drop 1
+88d24c31-52e4-49cc-9f32-6adbeb9eba87.h5:
+  time (team time blocks)
+    train  125 trials,    175 s
+    valid   71 trials,     99 s
+    test   101 trials,    141 s
+  units region_kfold/fold0: train 136, val 25, test 0, drop 4
+8928f98a-b411-497e-aa4b-aa752434686d.h5:
+  time (team time blocks)
+    train  184 trials,    258 s
+    valid   92 trials,    129 s
+    test   167 trials,    234 s
+  units region_kfold/fold0: train 119, val 13, test 112, drop 5
+8a1cf4ef-06e3-4c72-9bc7-e1baa189841b.h5:
+  time (team time blocks)
+    train  118 trials,    165 s
+    valid   45 trials,     63 s
+    test    66 trials,     92 s
+  units region_kfold/fold0: train 237, val 8, test 2, drop 0
+8a3a0197-b40a-449f-be55-c00b23253bbf.h5:
+  time (team time blocks)
+    train  108 trials,    151 s
+    valid   64 trials,     90 s
+    test   100 trials,    140 s
+  units region_kfold/fold0: train 313, val 32, test 19, drop 9
+8b1f4024-3d96-4ee7-95f9-8a1dfd4ce4ef.h5:
+  time (team time blocks)
+    train   86 trials,    120 s
+    valid   73 trials,    102 s
+    test   120 trials,    168 s
+  units region_kfold/fold0: train 36, val 0, test 3, drop 0
+8c025071-c4f3-426c-9aed-f149e8f75b7b.h5:
+  time (team time blocks)
+    train  131 trials,    183 s
+    valid   47 trials,     66 s
+    test   106 trials,    148 s
+  units region_kfold/fold0: train 111, val 112, test 0, drop 19
+8c2f7f4d-7346-42a4-a715-4d37a5208535.h5:
+  time (team time blocks)
+    train  120 trials,    168 s
+    valid   33 trials,     46 s
+    test    73 trials,    102 s
+  units region_kfold/fold0: train 86, val 0, test 34, drop 1
+loaded region_kfold/fold0: 621,733 units, 459 sessions
+9545aa05-3945-4054-a5c3-a259f7209d61.h5:
+  time (team time blocks)
+    train  102 trials,    143 s
+    valid   60 trials,     84 s
+    test   113 trials,    158 s
+  units region_kfold/fold0: train 136, val 6, test 6, drop 0
+97c1d08d-57b4-4595-8052-91eb84ebfd74.h5: skipped (in session_exclusions.csv)
+98e0074c-706a-40e5-bbb5-223f97585a99.h5:
+  time (team time blocks)
+    train  198 trials,    277 s
+    valid  118 trials,    165 s
+    test   175 trials,    245 s
+  units region_kfold/fold0: train 124, val 23, test 0, drop 0
+993c7024-0abc-4028-ad30-d397ad55b084.h5:
+  time (team time blocks)
+    train  431 trials,    603 s
+    valid  171 trials,    239 s
+    test   359 trials,    503 s
+  units region_kfold/fold0: train 188, val 108, test 45, drop 6
+9a629642-3a9c-42ed-b70a-532db0e86199.h5:
+  time (team time blocks)
+    train   92 trials,    129 s
+    valid   45 trials,     63 s
+    test   108 trials,    151 s
+  units region_kfold/fold0: train 121, val 0, test 11, drop 2
+9a6e127b-bb07-4be2-92e2-53dd858c2762.h5:
+  time (team time blocks)
+    train  161 trials,    225 s
+    valid   83 trials,    116 s
+    test   157 trials,    220 s
+  units region_kfold/fold0: train 45, val 0, test 60, drop 2
+9b528ad0-4599-4a55-9148-96cc1d93fb24.h5:
+  time (team time blocks)
+    train  177 trials,    248 s
+    valid   76 trials,    106 s
+    test   169 trials,    237 s
+  units region_kfold/fold0: train 54, val 0, test 24, drop 1
+9b5a1754-ac99-4d53-97d3-35c2f6638507.h5:
+  time (team time blocks)
+    train  126 trials,    176 s
+    valid   39 trials,     55 s
+    test   100 trials,    140 s
+  units region_kfold/fold0: train 105, val 0, test 0, drop 0
+9dd72e52-5393-4c08-9eca-f7dace2e59f6.h5:
+  time (team time blocks)
+    train  102 trials,    143 s
+    valid   24 trials,     34 s
+    test   107 trials,    150 s
+  units region_kfold/fold0: train 11, val 0, test 73, drop 6
+9e9c6fc0-4769-4d83-9ea4-b59a1230510e.h5:
+  time (team time blocks)
+    train  242 trials,    339 s
+    valid  108 trials,    151 s
+    test   221 trials,    309 s
+  units region_kfold/fold0: train 116, val 0, test 0, drop 0
+9eec761e-9762-4897-b308-a3a08c311e69.h5:
+  time (team time blocks)
+    train  194 trials,    272 s
+    valid   62 trials,     87 s
+    test   202 trials,    283 s
+  units region_kfold/fold0: train 178, val 0, test 26, drop 7
+9fc31d79-b56f-46d0-92a0-e9563caf4a7a.h5:
+  time (team time blocks)
+    train  114 trials,    160 s
+    valid   72 trials,    101 s
+    test    78 trials,    109 s
+  units region_kfold/fold0: train 13, val 0, test 47, drop 7
+9fcbd1a0-77e6-4c41-9428-eeaee74becd5.h5:
+  time (team time blocks)
+    train   93 trials,    130 s
+    valid   39 trials,     55 s
+    test    98 trials,    137 s
+  units region_kfold/fold0: train 13, val 0, test 6, drop 2
+9fe512b8-92a8-4642-83b6-01158ab66c3c.h5:
+  time (team time blocks)
+    train  196 trials,    274 s
+    valid   85 trials,    119 s
+    test   187 trials,    262 s
+  units region_kfold/fold0: train 173, val 0, test 0, drop 0
+a1782f4f-86b0-480c-a7f2-3d8f1ab482ab.h5: skipped (in session_exclusions.csv)
+a19c7a3a-7261-42ce-95d5-1f4ca46007ed.h5:
+  time (team time blocks)
+    train  165 trials,    231 s
+    valid   55 trials,     77 s
+    test   150 trials,    210 s
+  units region_kfold/fold0: train 80, val 0, test 0, drop 0
+a2701b93-d8e1-47e9-a819-f1063046f3e7.h5:
+  time (team time blocks)
+    train  159 trials,    223 s
+    valid   65 trials,     91 s
+    test   161 trials,    225 s
+  units region_kfold/fold0: train 13, val 0, test 10, drop 0
+a2b9fbbe-79fc-4166-a16e-b307813a2f06.h5:
+  time (team time blocks)
+    train  104 trials,    146 s
+    valid   77 trials,    108 s
+    test    59 trials,     83 s
+  units region_kfold/fold0: train 81, val 0, test 6, drop 0
+a2ec6341-c55f-48a0-a23b-0ef2f5b1d71e.h5:
+  time (team time blocks)
+    train  113 trials,    158 s
+    valid   32 trials,     45 s
+    test    84 trials,    118 s
+  units region_kfold/fold0: train 148, val 5, test 29, drop 1
+a34b4013-414b-42ed-9318-e93fbbc71e7b.h5:
+  time (team time blocks)
+    train  116 trials,    162 s
+    valid   40 trials,     56 s
+    test    86 trials,    120 s
+  units region_kfold/fold0: train 32, val 0, test 0, drop 0
+loaded region_kfold/fold0: 621,733 units, 459 sessions
+a4000c2f-fa75-4b3e-8f06-a7cf599b87ad.h5:
+  time (team time blocks)
+    train  211 trials,    295 s
+    valid   85 trials,    119 s
+    test   175 trials,    245 s
+  units region_kfold/fold0: train 189, val 0, test 21, drop 0
+a405053a-eb13-4aa4-850c-5a337e5dc7fd.h5:
+  time (team time blocks)
+    train  202 trials,    283 s
+    valid   89 trials,    125 s
+    test   158 trials,    221 s
+  units region_kfold/fold0: train 54, val 23, test 0, drop 2
+a4747ac8-6a75-444f-b99b-696fff0243fd.h5:
+  time (team time blocks)
+    train  121 trials,    169 s
+    valid   71 trials,     99 s
+    test   134 trials,    188 s
+  units region_kfold/fold0: train 4, val 0, test 5, drop 0
+a4a74102-2af5-45dc-9e41-ef7f5aed88be.h5:
+  time (team time blocks)
+    train  104 trials,    146 s
+    valid   53 trials,     74 s
+    test    95 trials,    133 s
+  units region_kfold/fold0: train 294, val 0, test 76, drop 2
+a66f1593-dafd-4982-9b66-f9554b6c86b5.h5:
+  time (team time blocks)
+    train  169 trials,    237 s
+    valid   63 trials,     88 s
+    test   146 trials,    204 s
+  units region_kfold/fold0: train 172, val 22, test 18, drop 2
+a6fe44a8-07ab-49b8-81f9-e18575aa85cc.h5:
+  time (team time blocks)
+    train  204 trials,    286 s
+    valid   78 trials,    109 s
+    test   148 trials,    207 s
+  units region_kfold/fold0: train 117, val 0, test 19, drop 2
+a71175be-d1fd-47a3-aa93-b830ea3634a1.h5:
+  time (team time blocks)
+    train  147 trials,    206 s
+    valid   49 trials,     69 s
+    test   127 trials,    178 s
+  units region_kfold/fold0: train 115, val 0, test 4, drop 0
+a7763417-e0d6-4f2a-aa55-e382fd9b5fb8.h5:
+  time (team time blocks)
+    train  242 trials,    339 s
+    valid  136 trials,    190 s
+    test   238 trials,    333 s
+  units region_kfold/fold0: train 205, val 0, test 67, drop 1
+a7eba2cf-427f-4df9-879b-e53e962eae18.h5: skipped (in session_exclusions.csv)
+a82800ce-f4e3-4464-9b80-4c3d6fade333.h5:
+  time (team time blocks)
+    train  148 trials,    207 s
+    valid   69 trials,     97 s
+    test   161 trials,    225 s
+  units region_kfold/fold0: train 206, val 0, test 11, drop 2
+a8a8af78-16de-4841-ab07-fde4b5281a03.h5:
+  time (team time blocks)
+    train  112 trials,    157 s
+    valid   66 trials,     92 s
+    test   136 trials,    190 s
+  units region_kfold/fold0: train 90, val 0, test 31, drop 5
+a9138924-4395-4981-83d1-530f6ff7c8fc.h5:
+  time (team time blocks)
+    train  135 trials,    189 s
+    valid   64 trials,     90 s
+    test   146 trials,    204 s
+  units region_kfold/fold0: train 143, val 0, test 1, drop 0
+a92c4b1d-46bd-457e-a1f4-414265f0e2d4.h5:
+  time (team time blocks)
+    train  228 trials,    319 s
+    valid   82 trials,    115 s
+    test   219 trials,    307 s
+  units region_kfold/fold0: train 116, val 0, test 5, drop 1
+aa20388b-9ea3-4506-92f1-3c2be84b85db.h5:
+  time (team time blocks)
+    train  122 trials,    171 s
+    valid   69 trials,     97 s
+    test    94 trials,    132 s
+  units region_kfold/fold0: train 139, val 15, test 38, drop 0
+aa3432cd-62bd-40bc-bc1c-a12d53bcbdcf.h5:
+  time (team time blocks)
+    train  194 trials,    272 s
+    valid   75 trials,    105 s
+    test   174 trials,    244 s
+  units region_kfold/fold0: train 162, val 0, test 0, drop 0
+aad23144-0e52-4eac-80c5-c4ee2decb198.h5:
+  time (team time blocks)
+    train  237 trials,    332 s
+    valid   73 trials,    102 s
+    test   146 trials,    204 s
+  units region_kfold/fold0: train 187, val 0, test 72, drop 11
+ab8a0899-a59f-42e4-8807-95b14056104b.h5:
+  time (team time blocks)
+    train  169 trials,    237 s
+    valid   55 trials,     77 s
+    test   137 trials,    192 s
+  units region_kfold/fold0: train 100, val 41, test 0, drop 0
+ac7d3064-7f09-48a3-88d2-e86a4eb86461.h5:
+  time (team time blocks)
+    train  203 trials,    284 s
+    valid   95 trials,    133 s
+    test   188 trials,    263 s
+  units region_kfold/fold0: train 91, val 0, test 0, drop 0
+ae8787b1-4229-4d56-b0c2-566b61a25b77.h5:
+  time (team time blocks)
+    train  215 trials,    301 s
+    valid   82 trials,    115 s
+    test   221 trials,    309 s
+  units region_kfold/fold0: train 201, val 0, test 0, drop 0
+aec5d3cc-4bb2-4349-80a9-0395b76f04e2.h5:
+  time (team time blocks)
+    train  180 trials,    252 s
+    valid   97 trials,    136 s
+    test   192 trials,    269 s
+  units region_kfold/fold0: train 423, val 14, test 0, drop 2
+loaded region_kfold/fold0: 621,733 units, 459 sessions
+cf43dbb1-6992-40ec-a5f9-e8e838d0f643.h5:
+  time (team time blocks)
+    train  162 trials,    227 s
+    valid   50 trials,     70 s
+    test    94 trials,    132 s
+  units region_kfold/fold0: train 41, val 0, test 0, drop 0
+d0c91c3c-8cbb-4929-8657-31f18bffc294.h5:
+  time (team time blocks)
+    train  238 trials,    333 s
+    valid   99 trials,    139 s
+    test   236 trials,    330 s
+  units region_kfold/fold0: train 61, val 0, test 0, drop 0
+d0ea3148-948d-4817-94f8-dcaf2342bbbe.h5:
+  time (team time blocks)
+    train  136 trials,    190 s
+    valid   50 trials,     70 s
+    test   101 trials,    141 s
+  units region_kfold/fold0: train 57, val 47, test 46, drop 2
+d16a9a8d-5f42-4b49-ba58-1746f807fcc1.h5:
+  time (team time blocks)
+    train   96 trials,    134 s
+    valid   53 trials,     74 s
+    test   105 trials,    147 s
+  units region_kfold/fold0: train 0, val 0, test 3, drop 0
+d23a44ef-1402-4ed7-97f5-47e9a7a504d9.h5:
+  time (team time blocks)
+    train  142 trials,    199 s
+    valid   43 trials,     60 s
+    test    91 trials,    127 s
+  units region_kfold/fold0: train 261, val 78, test 44, drop 15
+d23b005f-46f5-4fe1-870c-f55f6eb9533d.h5:
+  time (team time blocks)
+    train  182 trials,    255 s
+    valid   48 trials,     67 s
+    test   153 trials,    214 s
+  units region_kfold/fold0: train 128, val 47, test 0, drop 5
+d2832a38-27f6-452d-91d6-af72d794136c.h5:
+  time (team time blocks)
+    train  196 trials,    274 s
+    valid   90 trials,    126 s
+    test   205 trials,    287 s
+  units region_kfold/fold0: train 50, val 0, test 96, drop 2
+d2918f52-8280-43c0-924b-029b2317e62c.h5:
+  time (team time blocks)
+    train  246 trials,    344 s
+    valid   89 trials,    125 s
+    test   206 trials,    288 s
+  units region_kfold/fold0: train 196, val 0, test 20, drop 2
+d2f5a130-b981-4546-8858-c94ae1da75ff.h5:
+  time (team time blocks)
+    train  148 trials,    207 s
+    valid   57 trials,     80 s
+    test   128 trials,    179 s
+  units region_kfold/fold0: train 163, val 0, test 0, drop 0
+d32876dd-8303-4720-8e7e-20678dc2fd71.h5:
+  time (team time blocks)
+    train   30 trials,     42 s
+    valid   29 trials,     41 s
+    test    65 trials,     91 s
+  units region_kfold/fold0: train 32, val 0, test 0, drop 0
+d33baf74-263c-4b37-a0d0-b79dcb80a764.h5:
+  time (team time blocks)
+    train  149 trials,    209 s
+    valid   54 trials,     76 s
+    test   108 trials,    151 s
+  units region_kfold/fold0: train 282, val 67, test 150, drop 25
+d3a2b25e-46d3-4f0b-ade6-4e32255f4c35.h5:
+  time (team time blocks)
+    train  262 trials,    367 s
+    valid  121 trials,    169 s
+    test   257 trials,    360 s
+  units region_kfold/fold0: train 122, val 24, test 10, drop 5
+d57df551-6dcb-4242-9c72-b806cff5613a.h5:
+  time (team time blocks)
+    train  211 trials,    295 s
+    valid  117 trials,    164 s
+    test   215 trials,    301 s
+  units region_kfold/fold0: train 52, val 0, test 0, drop 1
+d71e565d-4ddb-42df-849e-f99cfdeced52.h5:
+  time (team time blocks)
+    train  186 trials,    260 s
+    valid   53 trials,     74 s
+    test   131 trials,    183 s
+  units region_kfold/fold0: train 148, val 0, test 24, drop 1
+d7e60cc3-6020-429e-a654-636c6cc677ea.h5:
+  time (team time blocks)
+    train  111 trials,    155 s
+    valid   54 trials,     76 s
+    test   112 trials,    157 s
+  units region_kfold/fold0: train 98, val 0, test 22, drop 1
+d832d9f7-c96a-4f63-8921-516ba4a7b61f.h5:
+  time (team time blocks)
+    train  153 trials,    214 s
+    valid   98 trials,    137 s
+    test   166 trials,    232 s
+  units region_kfold/fold0: train 12, val 0, test 0, drop 0
+d839491f-55d8-4cbe-a298-7839208ba12b.h5:
+  time (team time blocks)
+    train  143 trials,    200 s
+    valid   54 trials,     76 s
+    test   107 trials,    150 s
+  units region_kfold/fold0: train 108, val 0, test 5, drop 0
+d85c454e-8737-4cba-b6ad-b2339429d99b.h5:
+  time (team time blocks)
+    train  123 trials,    172 s
+    valid   60 trials,     84 s
+    test   121 trials,    169 s
+  units region_kfold/fold0: train 17, val 0, test 0, drop 0
+d901aff5-2250-467a-b4a1-0cb9729df9e2.h5:
+  time (team time blocks)
+    train  139 trials,    195 s
+    valid   60 trials,     84 s
+    test   136 trials,    190 s
+  units region_kfold/fold0: train 175, val 1, test 36, drop 3
+da188f2c-553c-4e04-879b-c9ea2d1b9a93.h5:
+  time (team time blocks)
+    train  267 trials,    374 s
+    valid  129 trials,    181 s
+    test   233 trials,    326 s
+  units region_kfold/fold0: train 194, val 0, test 11, drop 0
+loaded region_kfold/fold0: 621,733 units, 459 sessions
+c23b4118-db40-4333-af1d-933154b533c6.h5:
+  time (team time blocks)
+    train   83 trials,    116 s
+    valid   30 trials,     42 s
+    test    71 trials,     99 s
+  units region_kfold/fold0: train 78, val 0, test 1, drop 0
+c3d9b6fb-7fa9-4413-a364-92a54df0fc5d.h5:
+  time (team time blocks)
+    train  156 trials,    218 s
+    valid   64 trials,     90 s
+    test   131 trials,    183 s
+  units region_kfold/fold0: train 118, val 0, test 69, drop 4
+c4432264-e1ae-446f-8a07-6280abade813.h5:
+  time (team time blocks)
+    train  248 trials,    347 s
+    valid   83 trials,    116 s
+    test   215 trials,    301 s
+  units region_kfold/fold0: train 351, val 0, test 66, drop 4
+c46b8def-620d-4d70-9397-be5694255f73.h5: skipped (in session_exclusions.csv)
+c557324b-b95d-414c-888f-6ee1329a2329.h5:
+  time (team time blocks)
+    train  338 trials,    473 s
+    valid  163 trials,    228 s
+    test   294 trials,    412 s
+  units region_kfold/fold0: train 311, val 0, test 13, drop 1
+c6db3304-c906-400c-aa0f-45dd3945b2ea.h5:
+  time (team time blocks)
+    train  209 trials,    293 s
+    valid   97 trials,    136 s
+    test   191 trials,    267 s
+  units region_kfold/fold0: train 81, val 0, test 17, drop 4
+c728f6fd-58e2-448d-aefb-a72c637b604c.h5:
+  time (team time blocks)
+    train  160 trials,    224 s
+    valid   81 trials,    113 s
+    test   148 trials,    207 s
+  units region_kfold/fold0: train 166, val 2, test 14, drop 1
+c7bd79c9-c47e-4ea5-aea3-74dda991b48e.h5:
+  time (team time blocks)
+    train  431 trials,    603 s
+    valid  197 trials,    276 s
+    test   388 trials,    543 s
+  units region_kfold/fold0: train 207, val 0, test 27, drop 3
+c8d46ee6-eb68-4535-8756-7c9aa32f10e4.h5:
+  time (team time blocks)
+    train  133 trials,    186 s
+    valid   51 trials,     71 s
+    test   119 trials,    167 s
+  units region_kfold/fold0: train 131, val 0, test 0, drop 0
+c8e11fd8-d130-4f06-abba-9aa20240ce7c.h5:
+  time (team time blocks)
+    train   85 trials,    119 s
+    valid   60 trials,     84 s
+    test    98 trials,    137 s
+  units region_kfold/fold0: train 99, val 0, test 0, drop 0
+c958919c-2e75-435d-845d-5b62190b520e.h5:
+  time (team time blocks)
+    train  241 trials,    337 s
+    valid   96 trials,    134 s
+    test   182 trials,    255 s
+  units region_kfold/fold0: train 132, val 0, test 11, drop 1
+c99d53e6-c317-4c53-99ba-070b26673ac4.h5:
+  time (team time blocks)
+    train  194 trials,    272 s
+    valid   52 trials,     73 s
+    test   146 trials,    204 s
+  units region_kfold/fold0: train 57, val 7, test 3, drop 0
+ca4ecb4c-4b60-4723-9b9e-2c54a6290a53.h5: skipped (in session_exclusions.csv)
+caa5dddc-9290-4e27-9f5e-575ba3598614.h5:
+  time (team time blocks)
+    train  119 trials,    167 s
+    valid   44 trials,     62 s
+    test    98 trials,    137 s
+  units region_kfold/fold0: train 155, val 0, test 20, drop 11
+cae5cd75-55e5-4277-8db3-cf4d6c5ff918.h5:
+  time (team time blocks)
+    train   99 trials,    139 s
+    valid   48 trials,     67 s
+    test   101 trials,    141 s
+  units region_kfold/fold0: train 67, val 0, test 14, drop 1
+cb2ad999-a6cb-42ff-bf71-1774c57e5308.h5:
+  time (team time blocks)
+    train  246 trials,    344 s
+    valid  139 trials,    195 s
+    test   255 trials,    357 s
+  units region_kfold/fold0: train 109, val 33, test 58, drop 1
+cc45c568-c3b9-4f74-836e-c87762e898c8.h5:
+  time (team time blocks)
+    train  187 trials,    262 s
+    valid  105 trials,    147 s
+    test   197 trials,    276 s
+  units region_kfold/fold0: train 212, val 9, test 0, drop 0
+cde63527-7f5a-4cc3-8ac2-215d82e7da26.h5:
+  time (team time blocks)
+    train  167 trials,    234 s
+    valid   57 trials,     80 s
+    test   156 trials,    218 s
+  units region_kfold/fold0: train 77, val 0, test 3, drop 0
+cea755db-4eee-4138-bdd6-fc23a572f5a1.h5:
+  time (team time blocks)
+    train  230 trials,    322 s
+    valid  115 trials,    161 s
+    test   217 trials,    304 s
+  units region_kfold/fold0: train 134, val 0, test 0, drop 0
+cef05f87-161b-4031-932c-6f47daf89698.h5:
+  time (team time blocks)
+    train  135 trials,    189 s
+    valid   66 trials,     92 s
+    test   121 trials,    169 s
+  units region_kfold/fold0: train 86, val 0, test 27, drop 1
+loaded region_kfold/fold0: 621,733 units, 459 sessions
+af55d16f-0e31-4073-bdb5-26da54914aa2.h5: skipped (in session_exclusions.csv)
+b10ed1ba-2099-42c4-bee3-d053eb594f09.h5:
+  time (team time blocks)
+    train  257 trials,    360 s
+    valid  105 trials,    147 s
+    test   229 trials,    321 s
+  units region_kfold/fold0: train 73, val 0, test 51, drop 4
+b182b754-3c3e-4942-8144-6ee790926b58.h5:
+  time (team time blocks)
+    train   91 trials,    127 s
+    valid   46 trials,     64 s
+    test    85 trials,    119 s
+  units region_kfold/fold0: train 234, val 0, test 0, drop 0
+b22f694e-4a34-4142-ab9d-2556c3487086.h5:
+  time (team time blocks)
+    train  128 trials,    179 s
+    valid   41 trials,     57 s
+    test   123 trials,    172 s
+  units region_kfold/fold0: train 269, val 0, test 3, drop 0
+b39752db-abdb-47ab-ae78-e8608bbf50ed.h5:
+  time (team time blocks)
+    train  208 trials,    291 s
+    valid   79 trials,    111 s
+    test   178 trials,    249 s
+  units region_kfold/fold0: train 126, val 21, test 0, drop 0
+b52182e7-39f6-4914-9717-136db589706e.h5:
+  time (team time blocks)
+    train  180 trials,    252 s
+    valid   93 trials,    130 s
+    test   156 trials,    218 s
+  units region_kfold/fold0: train 132, val 0, test 26, drop 1
+b658bc7d-07cd-4203-8a25-7b16b549851b.h5:
+  time (team time blocks)
+    train  315 trials,    441 s
+    valid  132 trials,    185 s
+    test   281 trials,    393 s
+  units region_kfold/fold0: train 124, val 0, test 24, drop 0
+b69b86be-af7d-4ecf-8cbf-0cd356afa1bd.h5:
+  time (team time blocks)
+    train   80 trials,    112 s
+    valid   40 trials,     56 s
+    test    67 trials,     94 s
+  units region_kfold/fold0: train 278, val 72, test 10, drop 7
+b81e3e11-9a60-4114-b894-09f85074d9c3.h5:
+  time (team time blocks)
+    train  166 trials,    232 s
+    valid   92 trials,    129 s
+    test   193 trials,    270 s
+  units region_kfold/fold0: train 32, val 0, test 3, drop 1
+b887df2c-bb9c-44c9-a9c0-538da87b2cab.h5:
+  time (team time blocks)
+    train  140 trials,    196 s
+    valid   57 trials,     80 s
+    test   158 trials,    221 s
+  units region_kfold/fold0: train 138, val 0, test 0, drop 0
+b9c205c3-feac-485b-a89d-afc96d9cb280.h5:
+  time (team time blocks)
+    train  179 trials,    251 s
+    valid   71 trials,     99 s
+    test   140 trials,    196 s
+  units region_kfold/fold0: train 97, val 0, test 0, drop 0
+bb099402-fb31-4cfd-824e-1c97530a0875.h5:
+  time (team time blocks)
+    train  207 trials,    290 s
+    valid   71 trials,     99 s
+    test   152 trials,    213 s
+  units region_kfold/fold0: train 257, val 0, test 0, drop 0
+bb6a5aae-2431-401d-8f6a-9fdd6de655a9.h5:
+  time (team time blocks)
+    train  109 trials,    153 s
+    valid   52 trials,     73 s
+    test    94 trials,    132 s
+  units region_kfold/fold0: train 84, val 0, test 5, drop 0
+bb8d9451-fdbd-4f46-b52e-9290e8f84d2e.h5:
+  time (team time blocks)
+    train  116 trials,    162 s
+    valid   45 trials,     63 s
+    test   122 trials,    171 s
+  units region_kfold/fold0: train 243, val 0, test 46, drop 1
+bd07e3a7-09c3-4b67-996b-42b6d5cedf1c.h5:
+  time (team time blocks)
+    train  129 trials,    181 s
+    valid  102 trials,    143 s
+    test   121 trials,    169 s
+  units region_kfold/fold0: train 175, val 0, test 0, drop 0
+bd456d8f-d36e-434a-8051-ff3997253802.h5:
+  time (team time blocks)
+    train  230 trials,    322 s
+    valid   78 trials,    109 s
+    test   181 trials,    253 s
+  units region_kfold/fold0: train 185, val 30, test 12, drop 1
+bda2faf5-9563-4940-a80f-ce444259e47b.h5:
+  time (team time blocks)
+    train  138 trials,    193 s
+    valid   41 trials,     57 s
+    test   120 trials,    168 s
+  units region_kfold/fold0: train 192, val 0, test 0, drop 0
+be164a14-6e73-42c3-ab60-d29c48693c0f.h5:
+  time (team time blocks)
+    train  107 trials,    150 s
+    valid   46 trials,     64 s
+    test    93 trials,    130 s
+  units region_kfold/fold0: train 117, val 0, test 73, drop 1
+c02e5155-8e8f-427e-873d-d61490bbb9c3.h5:
+  time (team time blocks)
+    train  231 trials,    323 s
+    valid   88 trials,    123 s
+    test   229 trials,    321 s
+  units region_kfold/fold0: train 27, val 0, test 0, drop 0
+c16d3557-b2c1-4545-93d0-112ac0915d93.h5:
+  time (team time blocks)
+    train  130 trials,    182 s
+    valid   67 trials,     94 s
+    test   154 trials,    216 s
+  units region_kfold/fold0: train 366, val 41, test 51, drop 1
+loaded region_kfold/fold0: 621,733 units, 459 sessions
+dac3a4c1-b666-4de0-87e8-8c514483cacf.h5:
+  time (team time blocks)
+    train  154 trials,    216 s
+    valid   55 trials,     77 s
+    test   158 trials,    221 s
+  units region_kfold/fold0: train 110, val 10, test 21, drop 0
+db4df448-e449-4a6f-a0e7-288711e7a75a.h5:
+  time (team time blocks)
+    train  148 trials,    207 s
+    valid   44 trials,     62 s
+    test    85 trials,    119 s
+  units region_kfold/fold0: train 101, val 0, test 19, drop 0
+dc21e80d-97d7-44ca-a729-a8e3f9b14305.h5:
+  time (team time blocks)
+    train  213 trials,    298 s
+    valid   86 trials,    120 s
+    test   175 trials,    245 s
+  units region_kfold/fold0: train 35, val 0, test 0, drop 0
+dc962048-89bb-4e6a-96a9-b062a2be1426.h5:
+  time (team time blocks)
+    train  118 trials,    165 s
+    valid   57 trials,     80 s
+    test    82 trials,    115 s
+  units region_kfold/fold0: train 145, val 0, test 17, drop 0
+dcceebe5-4589-44df-a1c1-9fa33e779727.h5:
+  time (team time blocks)
+    train  207 trials,    290 s
+    valid   92 trials,    129 s
+    test   187 trials,    262 s
+  units region_kfold/fold0: train 12, val 0, test 1, drop 0
+dd4da095-4a99-4bf3-9727-f735077dba66.h5:
+  time (team time blocks)
+    train  166 trials,    232 s
+    valid   47 trials,     66 s
+    test    98 trials,    137 s
+  units region_kfold/fold0: train 182, val 100, test 222, drop 32
+dd87e278-999d-478b-8cbd-b5bf92b84763.h5:
+  time (team time blocks)
+    train  236 trials,    330 s
+    valid   83 trials,    116 s
+    test   205 trials,    287 s
+  units region_kfold/fold0: train 145, val 0, test 2, drop 1
+dda5fc59-f09a-4256-9fb5-66c67667a466.h5:
+  time (team time blocks)
+    train  179 trials,    251 s
+    valid   66 trials,     92 s
+    test   161 trials,    225 s
+  units region_kfold/fold0: train 160, val 12, test 14, drop 1
+de905562-31c6-4c31-9ece-3ee87b97eab4.h5:
+  time (team time blocks)
+    train  134 trials,    188 s
+    valid   57 trials,     80 s
+    test   102 trials,    143 s
+  units region_kfold/fold0: train 19, val 0, test 0, drop 0
+dfbe628d-365b-461c-a07f-8b9911ba83aa.h5:
+  time (team time blocks)
+    train  191 trials,    267 s
+    valid   87 trials,    122 s
+    test   195 trials,    273 s
+  units region_kfold/fold0: train 161, val 120, test 43, drop 27
+dfd8e7df-dc51-4589-b6ca-7baccfeb94b4.h5:
+  time (team time blocks)
+    train  135 trials,    189 s
+    valid   49 trials,     69 s
+    test   164 trials,    230 s
+  units region_kfold/fold0: train 91, val 0, test 0, drop 0
+e012d3e3-fdbc-4661-9ffa-5fa284e4e706.h5:
+  time (team time blocks)
+    train  189 trials,    265 s
+    valid   77 trials,    108 s
+    test   165 trials,    231 s
+  units region_kfold/fold0: train 123, val 0, test 35, drop 4
+e0928e11-2b86-4387-a203-80c77fab5d52.h5:
+  time (team time blocks)
+    train  133 trials,    186 s
+    valid   41 trials,     57 s
+    test   118 trials,    165 s
+  units region_kfold/fold0: train 92, val 0, test 0, drop 0
+e12fbe11-8a6b-4bf6-a955-e5f6cec31ef1.h5:
+  time (team time blocks)
+    train  270 trials,    378 s
+    valid  113 trials,    158 s
+    test   262 trials,    367 s
+  units region_kfold/fold0: train 155, val 0, test 66, drop 7
+e1931de1-cf7b-49af-af33-2ade15e8abe7.h5:
+  time (team time blocks)
+    train  229 trials,    321 s
+    valid   61 trials,     85 s
+    test   211 trials,    295 s
+  units region_kfold/fold0: train 149, val 0, test 21, drop 1
+e2b845a1-e313-4a08-bc61-a5f662ed295e.h5:
+  time (team time blocks)
+    train  111 trials,    155 s
+    valid   59 trials,     83 s
+    test   106 trials,    148 s
+  units region_kfold/fold0: train 276, val 0, test 22, drop 6
+e349a2e7-50a3-47ca-bc45-20d1899854ec.h5:
+  time (team time blocks)
+    train  361 trials,    505 s
+    valid  162 trials,    227 s
+    test   291 trials,    407 s
+  units region_kfold/fold0: train 194, val 0, test 4, drop 0
+e45481fa-be22-4365-972c-e7404ed8ab5a.h5:
+  time (team time blocks)
+    train  107 trials,    150 s
+    valid   57 trials,     80 s
+    test   117 trials,    164 s
+  units region_kfold/fold0: train 156, val 2, test 9, drop 0
+e49d8ee7-24b9-416a-9d04-9be33b655f40.h5:
+  time (team time blocks)
+    train  184 trials,    258 s
+    valid   60 trials,     84 s
+    test   141 trials,    197 s
+  units region_kfold/fold0: train 59, val 0, test 0, drop 0
+e535fb62-e245-4a48-b119-88ce62a6fe67.h5:
+  time (team time blocks)
+    train  155 trials,    217 s
+    valid   64 trials,     90 s
+    test    91 trials,    127 s
+  units region_kfold/fold0: train 95, val 0, test 11, drop 1
+loaded region_kfold/fold0: 621,733 units, 459 sessions
+e56541a5-a6d5-4750-b1fe-f6b5257bfe7c.h5:
+  time (team time blocks)
+    train  155 trials,    217 s
+    valid   36 trials,     50 s
+    test   139 trials,    195 s
+  units region_kfold/fold0: train 309, val 0, test 0, drop 0
+e5c75b62-6871-4135-b3d0-f6464c2d90c0.h5:
+  time (team time blocks)
+    train  172 trials,    241 s
+    valid   76 trials,    106 s
+    test   153 trials,    214 s
+  units region_kfold/fold0: train 87, val 2, test 4, drop 2
+e5c772cd-9c92-47ab-9525-d618b66a9b5d.h5:
+  time (team time blocks)
+    train  137 trials,    192 s
+    valid   47 trials,     66 s
+    test   152 trials,    213 s
+  units region_kfold/fold0: train 176, val 0, test 0, drop 0
+e5fae088-ed96-4d9b-82f9-dfd13c259d52.h5:
+  time (team time blocks)
+    train  180 trials,    252 s
+    valid   56 trials,     78 s
+    test   169 trials,    237 s
+  units region_kfold/fold0: train 63, val 4, test 65, drop 0
+e6043c7d-8f6e-4b66-8309-2ec0abac0f79.h5:
+  time (team time blocks)
+    train  274 trials,    384 s
+    valid  106 trials,    148 s
+    test   241 trials,    337 s
+  units region_kfold/fold0: train 45, val 12, test 0, drop 3
+e6594a5b-552c-421a-b376-1a1baa9dc4fd.h5:
+  time (team time blocks)
+    train  117 trials,    164 s
+    valid   28 trials,     39 s
+    test    91 trials,    127 s
+  units region_kfold/fold0: train 70, val 0, test 0, drop 0
+e6bdb1f4-b0bf-4451-8f23-4384f2102f91.h5:
+  time (team time blocks)
+    train  168 trials,    235 s
+    valid   80 trials,    112 s
+    test   153 trials,    214 s
+  units region_kfold/fold0: train 76, val 0, test 0, drop 0
+e6de6c35-1508-4471-b7c3-f12a5c7a6d39.h5:
+  time (team time blocks)
+    train  112 trials,    157 s
+    valid   67 trials,     94 s
+    test   156 trials,    218 s
+  units region_kfold/fold0: train 75, val 0, test 0, drop 0
+e8b4fda3-7fe4-4706-8ec2-91036cfee6bd.h5:
+  time (team time blocks)
+    train  168 trials,    235 s
+    valid   39 trials,     55 s
+    test   152 trials,    213 s
+  units region_kfold/fold0: train 158, val 0, test 17, drop 0
+e9fc0a2d-c69d-44d1-9fa3-314782387cae.h5:
+  time (team time blocks)
+    train  102 trials,    143 s
+    valid   34 trials,     48 s
+    test    81 trials,    113 s
+  units region_kfold/fold0: train 34, val 0, test 51, drop 0
+eacc49a9-f3a1-49f1-b87f-0972f90ee837.h5:
+  time (team time blocks)
+    train  266 trials,    372 s
+    valid  122 trials,    171 s
+    test   233 trials,    326 s
+  units region_kfold/fold0: train 158, val 51, test 67, drop 6
+ebc9392c-1ecb-4b4b-a545-4e3d70d23611.h5:
+  time (team time blocks)
+    train  165 trials,    231 s
+    valid   75 trials,    105 s
+    test    68 trials,     95 s
+  units region_kfold/fold0: train 277, val 0, test 4, drop 0
+ebce500b-c530-47de-8cb1-963c552703ea.h5: skipped (in session_exclusions.csv)
+ebe090af-5922-4fcd-8fc6-17b8ba7bad6d.h5:
+  time (team time blocks)
+    train  250 trials,    350 s
+    valid  127 trials,    178 s
+    test   306 trials,    428 s
+  units region_kfold/fold0: train 198, val 0, test 38, drop 3
+ebe2efe3-e8a1-451a-8947-76ef42427cc9.h5:
+  time (team time blocks)
+    train  144 trials,    202 s
+    valid   53 trials,     74 s
+    test   125 trials,    175 s
+  units region_kfold/fold0: train 105, val 0, test 0, drop 0
+ecb5520d-1358-434c-95ec-93687ecd1396.h5:
+  time (team time blocks)
+    train  120 trials,    168 s
+    valid   39 trials,     55 s
+    test   138 trials,    193 s
+  units region_kfold/fold0: train 110, val 0, test 18, drop 5
+edd22318-216c-44ff-bc24-49ce8be78374.h5:
+  time (team time blocks)
+    train  233 trials,    326 s
+    valid   72 trials,    101 s
+    test   180 trials,    252 s
+  units region_kfold/fold0: train 140, val 0, test 2, drop 0
+ee13c19e-2790-4418-97ca-48f02e8013bb.h5:
+  time (team time blocks)
+    train   99 trials,    139 s
+    valid   37 trials,     52 s
+    test    85 trials,    119 s
+  units region_kfold/fold0: train 66, val 0, test 12, drop 0
+ee212778-3903-4f5b-ac4b-a72f22debf03.h5:
+  time (team time blocks)
+    train  153 trials,    214 s
+    valid   54 trials,     76 s
+    test   110 trials,    154 s
+  units region_kfold/fold0: train 137, val 0, test 8, drop 1
+ee40aece-cffd-4edb-a4b6-155f158c666a.h5:
+  time (team time blocks)
+    train  205 trials,    287 s
+    valid   85 trials,    119 s
+    test   202 trials,    283 s
+  units region_kfold/fold0: train 296, val 108, test 54, drop 8
+loaded region_kfold/fold0: 621,733 units, 459 sessions
+ee8b36de-779f-4dea-901f-e0141c95722b.h5:
+  time (team time blocks)
+    train  172 trials,    241 s
+    valid   83 trials,    116 s
+    test   149 trials,    209 s
+  units region_kfold/fold0: train 192, val 26, test 1, drop 1
+eebacd5a-7dcd-4ba6-9dff-ec2a4d2f19e0.h5:
+  time (team time blocks)
+    train  196 trials,    274 s
+    valid   81 trials,    113 s
+    test   167 trials,    234 s
+  units region_kfold/fold0: train 120, val 0, test 35, drop 3
+eef82e27-c20e-48da-b4b7-c443031649e3.h5:
+  time (team time blocks)
+    train   85 trials,    119 s
+    valid   56 trials,     78 s
+    test    67 trials,     94 s
+  units region_kfold/fold0: train 9, val 105, test 29, drop 3
+ef38e503-dd79-4185-bf87-4712d4f274fe.h5:
+  time (team time blocks)
+    train  113 trials,    158 s
+    valid   48 trials,     67 s
+    test   112 trials,    157 s
+  units region_kfold/fold0: train 52, val 0, test 52, drop 0
+f10efe41-0dc0-44d0-8f26-5ff68dca23e9.h5:
+  time (team time blocks)
+    train  144 trials,    202 s
+    valid   66 trials,     92 s
+    test   139 trials,    195 s
+  units region_kfold/fold0: train 169, val 0, test 226, drop 31
+f1db6257-85ef-4385-b415-2d078ec75df2.h5:
+  time (team time blocks)
+    train  176 trials,    246 s
+    valid   56 trials,     78 s
+    test   167 trials,    234 s
+  units region_kfold/fold0: train 299, val 54, test 29, drop 4
+f25642c6-27a5-4a97-9ea0-06652db79fbd.h5:
+  time (team time blocks)
+    train  167 trials,    234 s
+    valid   36 trials,     50 s
+    test   108 trials,    151 s
+  units region_kfold/fold0: train 90, val 0, test 39, drop 6
+f27e6cd6-cdd3-4524-b8e3-8146046e2a7d.h5:
+  time (team time blocks)
+    train  112 trials,    157 s
+    valid   27 trials,     38 s
+    test   104 trials,    146 s
+  units region_kfold/fold0: train 129, val 0, test 0, drop 0
+f304211a-81b1-446f-a435-25e589fe3a5a.h5:
+  time (team time blocks)
+    train  210 trials,    294 s
+    valid   85 trials,    119 s
+    test   207 trials,    290 s
+  units region_kfold/fold0: train 55, val 0, test 13, drop 1
+f312aaec-3b6f-44b3-86b4-3a0c119c0438.h5:
+  time (team time blocks)
+    train  202 trials,    283 s
+    valid   69 trials,     97 s
+    test   165 trials,    231 s
+  units region_kfold/fold0: train 133, val 0, test 50, drop 0
+f359281f-6941-4bfd-90d4-940be22ed3c3.h5:
+  time (team time blocks)
+    train  102 trials,    143 s
+    valid   31 trials,     43 s
+    test    92 trials,    129 s
+  units region_kfold/fold0: train 63, val 0, test 0, drop 0
+f3ce3197-d534-4618-bf81-b687555d1883.h5:
+  time (team time blocks)
+    train  287 trials,    402 s
+    valid  103 trials,    144 s
+    test   263 trials,    368 s
+  units region_kfold/fold0: train 93, val 0, test 0, drop 0
+f4eb56a4-8bf8-4bbc-a8f3-6e6535134bad.h5:
+  time (team time blocks)
+    train  121 trials,    169 s
+    valid   46 trials,     64 s
+    test   116 trials,    162 s
+  units region_kfold/fold0: train 152, val 0, test 2, drop 0
+f4ffb731-8349-4fe4-806e-0232a84e52dd.h5:
+  time (team time blocks)
+    train  261 trials,    365 s
+    valid  125 trials,    175 s
+    test   272 trials,    381 s
+  units region_kfold/fold0: train 13, val 0, test 0, drop 0
+f5591ac5-311d-4fa8-9bad-029d7be9c491.h5:
+  time (team time blocks)
+    train  213 trials,    298 s
+    valid   87 trials,    122 s
+    test   197 trials,    276 s
+  units region_kfold/fold0: train 30, val 0, test 2, drop 1
+f56194bc-8215-4ae8-bc6a-89781ad8e050.h5:
+  time (team time blocks)
+    train  184 trials,    258 s
+    valid   70 trials,     98 s
+    test   199 trials,    279 s
+  units region_kfold/fold0: train 160, val 0, test 96, drop 10
+f7335a49-4a98-46d2-a8ce-d041d2eac1d6.h5:
+  time (team time blocks)
+    train   78 trials,    109 s
+    valid   35 trials,     49 s
+    test    60 trials,     84 s
+  units region_kfold/fold0: train 123, val 16, test 120, drop 4
+f8041c1e-5ef4-4ae6-afec-ed82d7a74dc1.h5:
+  time (team time blocks)
+    train  132 trials,    185 s
+    valid   66 trials,     92 s
+    test    90 trials,    126 s
+  units region_kfold/fold0: train 2, val 0, test 13, drop 1
+f819d499-8bf7-4da0-a431-15377a8319d5.h5:
+  time (team time blocks)
+    train   91 trials,    127 s
+    valid   53 trials,     74 s
+    test    90 trials,    126 s
+  units region_kfold/fold0: train 102, val 6, test 41, drop 1
+f84045b0-ce09-4ace-9d11-5ea491620707.h5:
+  time (team time blocks)
+    train  125 trials,    175 s
+    valid   62 trials,     87 s
+    test   126 trials,    176 s
+  units region_kfold/fold0: train 54, val 0, test 9, drop 1
+loaded region_kfold/fold0: 621,733 units, 459 sessions
+f88d4dd4-ccd7-400e-9035-fa00be3bcfa8.h5:
+  time (team time blocks)
+    train   91 trials,    127 s
+    valid   32 trials,     45 s
+    test    87 trials,    122 s
+  units region_kfold/fold0: train 288, val 0, test 0, drop 0
+f8d5c8b0-b931-4151-b86c-c471e2e80e5d.h5:
+  time (team time blocks)
+    train  211 trials,    295 s
+    valid   83 trials,    116 s
+    test   188 trials,    263 s
+  units region_kfold/fold0: train 232, val 7, test 9, drop 5
+f9860a11-24d3-452e-ab95-39e199f20a93.h5:
+  time (team time blocks)
+    train  104 trials,    146 s
+    valid   48 trials,     67 s
+    test    94 trials,    132 s
+  units region_kfold/fold0: train 147, val 0, test 17, drop 0
+f99ac31f-171b-4208-a55d-5644c0ad51c3.h5:
+  time (team time blocks)
+    train  149 trials,    209 s
+    valid   75 trials,    105 s
+    test   140 trials,    196 s
+  units region_kfold/fold0: train 179, val 0, test 110, drop 23
+fa1f26a1-eb49-4b24-917e-19f02a18ac61.h5:
+  time (team time blocks)
+    train  236 trials,    330 s
+    valid   66 trials,     92 s
+    test   158 trials,    221 s
+  units region_kfold/fold0: train 127, val 0, test 1, drop 1
+fa704052-147e-46f6-b190-a65b837e605e.h5:
+  time (team time blocks)
+    train  292 trials,    409 s
+    valid  134 trials,    188 s
+    test   263 trials,    368 s
+  units region_kfold/fold0: train 103, val 0, test 29, drop 4
+fa8ad50d-76f2-45fa-a52f-08fe3d942345.h5:
+  time (team time blocks)
+    train  109 trials,    153 s
+    valid   36 trials,     50 s
+    test   106 trials,    148 s
+  units region_kfold/fold0: train 8, val 0, test 0, drop 0
+fb70ebf7-8175-42b0-9b7a-7c6e8612226e.h5:
+  time (team time blocks)
+    train  211 trials,    295 s
+    valid   75 trials,    105 s
+    test   174 trials,    244 s
+  units region_kfold/fold0: train 210, val 0, test 50, drop 7
+fbd28ea6-3251-48e0-b215-2c51ec5185f7.h5:
+  time (team time blocks)
+    train   79 trials,    111 s
+    valid   57 trials,     80 s
+    test   129 trials,    181 s
+  units region_kfold/fold0: train 46, val 0, test 2, drop 0
+fc14c0d6-51cf-48ba-b326-56ed5a9420c3.h5:
+  time (team time blocks)
+    train  145 trials,    203 s
+    valid   56 trials,     78 s
+    test   142 trials,    199 s
+  units region_kfold/fold0: train 68, val 9, test 67, drop 9
+fc43390d-457e-463a-9fd4-b94a0a8b48f5.h5:
+  time (team time blocks)
+    train  150 trials,    210 s
+    valid   76 trials,    106 s
+    test   155 trials,    217 s
+  units region_kfold/fold0: train 127, val 5, test 3, drop 0
+fcd49e34-f07b-441c-b2ac-cb8c462ec5ac.h5:
+  time (team time blocks)
+    train  469 trials,    657 s
+    valid  221 trials,    309 s
+    test   428 trials,    599 s
+  units region_kfold/fold0: train 202, val 19, test 73, drop 10
+fd03d365-91df-41e2-ad81-9e0e4b9f5c7b.h5:
+  time (team time blocks)
+    train  120 trials,    168 s
+    valid   63 trials,     88 s
+    test    92 trials,    129 s
+  units region_kfold/fold0: train 160, val 25, test 31, drop 0
+fe1fd79f-b051-411f-a0a9-2530a02cc78d.h5:
+  time (team time blocks)
+    train  139 trials,    195 s
+    valid   76 trials,    106 s
+    test   123 trials,    172 s
+  units region_kfold/fold0: train 129, val 0, test 14, drop 0
+fece187f-b47f-4870-a1d6-619afe942a7d.h5:
+  time (team time blocks)
+    train  534 trials,    748 s
+    valid  250 trials,    350 s
+    test   518 trials,    725 s
+  units region_kfold/fold0: train 227, val 0, test 65, drop 14
+ff4187b5-4176-4e39-8894-53a24b7cf36b.h5:
+  time (team time blocks)
+    train  237 trials,    332 s
+    valid   72 trials,    101 s
+    test   183 trials,    256 s
+  units region_kfold/fold0: train 376, val 0, test 123, drop 19
+ff48aa1d-ef30-4903-ac34-8c41b738c1b9.h5:
+  time (team time blocks)
+    train  302 trials,    423 s
+    valid  126 trials,    176 s
+    test   262 trials,    367 s
+  units region_kfold/fold0: train 155, val 0, test 88, drop 18
+ff96bfe1-d925-4553-94b5-bf8297adf259.h5:
+  time (team time blocks)
+    train  105 trials,    147 s
+    valid   49 trials,     69 s
+    test    95 trials,    133 s
+  units region_kfold/fold0: train 163, val 39, test 29, drop 2
+ffef0311-8ffa-49e3-a857-b3adf6d86e12.h5:
+  time (team time blocks)
+    train  110 trials,    154 s
+    valid   88 trials,    123 s
+    test   178 trials,    249 s
+  units region_kfold/fold0: train 90, val 0, test 0, drop 0

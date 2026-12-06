@@ -109,11 +109,12 @@ def convert_session_aws(root, eid, good_only=True):
         raise RuntimeError("No valid units found in this session.")
 
     units = ArrayDict(
-        id=np.array([f"{p}_{c}" for p, c in zip(u["probe"], u["cluster_id"])], dtype=str),
+        id=u["unit_uuid"].to_numpy(dtype=str),
+        unit_uuid=u["unit_uuid"].to_numpy(dtype=str),
         probe=u["probe"].to_numpy(dtype=str),
         cluster_id=u["cluster_id"].to_numpy(dtype=np.int64),
         region=u["acronym"].fillna("unknown").to_numpy(dtype=str),
-        atlas_id=u["atlas_id"].to_numpy(dtype=np.int64),
+        atlas_id=u["atlas_id"].fillna(-1).to_numpy(dtype=np.int64),
         label=u["label"].to_numpy(dtype=np.float64),
         x=u["x"].to_numpy(dtype=np.float64),
         y=u["y"].to_numpy(dtype=np.float64),
